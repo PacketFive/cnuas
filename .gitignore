@@ -1,0 +1,124 @@
+# Prerequisites
+*.d
+
+# Object files
+*.o
+*.ko
+*.obj
+*.elf
+
+# Linker output
+*.ilk
+*.map
+*.exp
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Libraries
+*.lib
+*.a
+*.la
+*.lo
+
+# Shared objects (inc. Windows DLLs)
+*.dll
+*.so
+*.so.*
+*.dylib
+
+# Executables
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Kernel Module Compile Results
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
+
+# debug information files
+*.dwo
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build output
+switch/build/
+src/switch/build/
+bmc/firmware/orv3/build/
+
+# Bazel
+bazel-*
+
+# VM images (cnuas/vm/ — output of `vm-manager.sh create-base`).
+# Anchored to repo root so it doesn't accidentally match the Python
+# subpackage tools/src/cnuas_tools/vm/.
+/vm/
+
+# MkDocs build output
+site/
+
+# Next.js / Node
+node_modules/
+.next/
+/switch/
+.vagrant/
+
+# CnuasGPU build artefacts
+src/cnuasgpu/lib/test/cnuasrt_smoke
+src/cnuasgpu/lib/test/multi_gpu_smoke
+src/cnuasgpu/lib/test/compute_smoke
+src/cnuasgpu/tools/cnuassmi/cnuassmi
+
+out/
+
+# Stale pre-repo-split layout that some external scaffolder keeps
+# laying down (Phase 6.2f moved these into submodules):
+/BUILD.bazel.new
+/src/cli/
+/src/driver/
+/src/cnuaslink-cli/
+/src/cnuaslink-switch/
+/src/switch/
+/src/webui/
+.venv-cnuas/
+*.egg-info/
+
+# Facility twin generated stages
+facility/build/
+build/campus.usda
+
+# Emulated BMC flash images and run state
+build/openbmc/
+build/run/
+bmc/rmc/build/
+
+# Presentation figures rendered from the tracked facility plans
+presentation/figures/*.pdf
+
+# Datacentre simulation recording, a large binary published with the site
+# but not tracked. See docs/assets/media/README.md.
+docs/assets/media/*.mp4
+
+# Demonstration runtime state: pid files, logs and daemon sockets
+.demo-run/
+
+# Built RDMA example
+examples/rdma/msgstream
