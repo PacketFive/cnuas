@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cnuas"
+version = "0.1.0"
+description = "Unified CLI and REST API control plane for the Cnuas Virtual AI HPC Infrastructure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Packet Five Networks" }]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+cnuas = "cnuas.cli:run"
+cnuas-api = "cnuas.api.app:app"
+
+[project.urls]
+Homepage = "https://cnuas.io"
+Documentation = "https://cnuas.io/docs/"
+Source = "https://github.com/PacketFive/cnuas"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cnuas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
