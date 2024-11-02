@@ -1,0 +1,41 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "bzImage",
+    outs = ["bzImage.bin"],
+    cmd = """
+        REPO_ROOT=$$(pwd)
+        KDIR=$$REPO_ROOT/linux
+        if [ ! -f $$KDIR/.config ]; then
+            make -C $$KDIR defconfig
+            $$KDIR/scripts/config --file $$KDIR/.config \
+                --enable INFINIBAND \
+                --enable INFINIBAND_USER_ACCESS \
+                --enable INFINIBAND_USER_MAD \
+                --enable INFINIBAND_VIRT_DMA \
+                --disable SYSTEM_TRUSTED_KEYS \
+                --disable SYSTEM_REVOCATION_KEYS \
+                --set-str SYSTEM_TRUSTED_KEYS '' \
+                --set-str SYSTEM_REVOCATION_KEYS ''
+            yes '' | make -C $$KDIR olddefconfig
+        fi
+        make -C $$KDIR -j$$(nproc)
+        cp $$KDIR/arch/x86/boot/bzImage $@
+    """,
+    tags = ["manual", "no-sandbox", "local"],
+)
+
+genrule(
+    name = "modules_tar",
+    outs = ["modules.tar.gz"],
+    cmd = """
+        REPO_ROOT=$$(pwd)
+        KDIR=$$REPO_ROOT/linux
+        MODDIR=$$(mktemp -d)
+        make -C $$KDIR modules_install INSTALL_MOD_PATH=$$MODDIR -j$$(nproc)
+        find $$MODDIR -name '*.ko' -print0 | xargs -0 -P $$(nproc) strip --strip-debug 2>/dev/null || true
+        tar czf $@ -C $$MODDIR .
+        rm -rf $$MODDIR
+    """,
+    tags = ["manual", "no-sandbox", "local"],
+)

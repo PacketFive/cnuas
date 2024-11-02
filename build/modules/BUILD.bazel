@@ -1,0 +1,25 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "cnuas_modules",
+    outs = [
+        "cnuas_net.ko",
+        "cnuas_ib.ko",
+    ],
+    srcs = [
+        "//src/cnuasnic/kernel:driver_sources",
+    ],
+    cmd = """
+        REPO_ROOT=$$(pwd)
+        KDIR=$$REPO_ROOT/linux
+        DRVDIR=$$(mktemp -d)
+        for f in $(SRCS); do
+            cp $$f $$DRVDIR/
+        done
+        make -C $$KDIR M=$$DRVDIR modules
+        cp $$DRVDIR/cnuas_net.ko $(location cnuas_net.ko)
+        cp $$DRVDIR/cnuas_ib.ko $(location cnuas_ib.ko)
+        rm -rf $$DRVDIR
+    """,
+    tags = ["manual", "no-sandbox", "local"],
+)
