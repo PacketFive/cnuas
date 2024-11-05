@@ -1,0 +1,23 @@
+package(default_visibility = ["//visibility:public"])
+
+genrule(
+    name = "qemu_binary",
+    outs = ["qemu-system-x86_64"],
+    cmd = """
+        REPO_ROOT=$$(pwd)
+        QDIR=$$REPO_ROOT/qemu
+        if [ ! -d $$QDIR/build ]; then
+            mkdir -p $$QDIR/build
+            cd $$QDIR/build
+            ../configure \
+                --target-list=x86_64-softmmu \
+                --enable-kvm \
+                --enable-slirp \
+                --disable-docs \
+                --disable-werror
+        fi
+        make -C $$QDIR/build -j$$(nproc)
+        cp $$QDIR/build/qemu-system-x86_64 $@
+    """,
+    tags = ["manual", "no-sandbox", "local"],
+)

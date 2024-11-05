@@ -1,0 +1,28 @@
+load("@rules_pkg//pkg:deb.bzl", "pkg_deb")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+
+package(default_visibility = ["//visibility:public"])
+
+pkg_tar(
+    name = "cli_files",
+    srcs = ["//src/cnuasswitch/cli:cnuas-cli"],
+    package_dir = "/usr/local/bin",
+    strip_prefix = "/src/cnuasswitch/cli",
+)
+
+pkg_deb(
+    name = "cli_deb",
+    architecture = "amd64",
+    data = ":cli_files",
+    description = "Cnuas Switch CLI",
+    homepage = "https://github.com/PacketFive/cnuas",
+    maintainer = "PacketFive",
+    package = "cnuas-cli",
+    version = "0.1.0",
+    depends = [
+        "python3",
+        "python3-typer",
+        "python3-rich",
+        "python3-pydantic",
+    ],
+)
