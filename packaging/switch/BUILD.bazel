@@ -1,0 +1,39 @@
+load("@rules_pkg//pkg:deb.bzl", "pkg_deb")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+
+package(default_visibility = ["//visibility:public"])
+
+pkg_tar(
+    name = "switch_files",
+    srcs = ["//src/cnuasswitch/switch:cnuas-vswitchd"],
+    package_dir = "/usr/local/bin",
+    strip_prefix = "/src/cnuasswitch/switch",
+)
+
+pkg_tar(
+    name = "switch_systemd",
+    srcs = ["cnuas-vswitchd.service"],
+    package_dir = "/lib/systemd/system",
+)
+
+pkg_tar(
+    name = "switch_tar",
+    deps = [
+        ":switch_files",
+        ":switch_systemd",
+    ],
+)
+
+pkg_deb(
+    name = "switch_deb",
+    architecture = "amd64",
+    data = ":switch_tar",
+    description = "Cnuas Virtual Switch Daemon",
+    homepage = "https://github.com/PacketFive/cnuas",
+    maintainer = "PacketFive",
+    package = "cnuas-switch",
+    version = "0.1.0",
+    depends = ["libjansson4", "libcurl4"],
+    postinst = "postinst.sh",
+    prerm = "prerm.sh",
+)

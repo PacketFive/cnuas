@@ -1,0 +1,12 @@
+[Unit]
+Description=Cnuas Virtual Switch Daemon
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cnuas-vswitchd --run-dir /var/run/cnuas --foreground
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
