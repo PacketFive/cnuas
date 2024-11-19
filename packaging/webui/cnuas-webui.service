@@ -1,0 +1,13 @@
+[Unit]
+Description=Cnuas WebUI Backend
+After=network.target cnuas-vswitchd.service
+
+[Service]
+Type=simple
+Environment="CNUAS_MGMT_SOCKET=/var/run/cnuas/mgmt.sock"
+ExecStart=/usr/local/bin/cnuas-webui
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
