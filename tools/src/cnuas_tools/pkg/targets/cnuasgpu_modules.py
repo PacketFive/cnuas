@@ -1,4 +1,4 @@
-"""``cnuas-gpu-modules`` - pre-built CnuasGPU modules for 6.9.0-cnuas.
+"""``cnuas-gpu-modules`` - pre-built CnuasGPU modules for 6.12.0-cnuas.
 
 Replaces the deprecated ``cnuas-gpu-dkms`` target. The PCI module is
 auto-loaded in the guest image. The optional host character-device module is
@@ -14,7 +14,7 @@ from cnuas_tools.pkg.targets import BuildContext, BuildResult, Target, register
 
 class CnuasGpuModulesTarget(Target):
     name = "cnuas-gpu-modules"
-    description = "CnuasGPU PCI and host kernel modules (6.9.0-cnuas)"
+    description = "CnuasGPU PCI and host kernel modules (6.12.0-cnuas)"
 
     @property
     def version(self) -> str:
@@ -31,7 +31,7 @@ class CnuasGpuModulesTarget(Target):
             description="CnuasGPU PCIe and host character-device drivers (pre-built)",
             long_description=(
                 "PacketFive CnuasGPU kernel drivers, compiled against "
-                "the matching Cnuas-pinned Linux 6.9.0-cnuas kernel.\n"
+                "the matching Cnuas-pinned Linux 6.12.0-cnuas kernel.\n"
                 "\n"
                 "cnuasgpu.ko provides /dev/cnuasgpuN for QEMU PCIe devices. "
                 "cnuasgpu_host.ko optionally provides /dev/cnuasgpu_hostN "

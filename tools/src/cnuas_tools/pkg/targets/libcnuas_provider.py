@@ -234,7 +234,7 @@ class LibcnuasProviderTarget(Target):
                 "HCA.  libibverbs discovers this provider via "
                 "/etc/libibverbs.d/cnuas.driver and dlopen()s it when a "
                 "kernel verbs device reports driver_id == RDMA_DRIVER_CNUAS "
-                "(see PacketFive/linux@cnuas-v6.9.0).\n"
+                "(see PacketFive/linux@cnuas-v6.12.0).\n"
                 "\n"
                 "Pairs with cnuas-nic-modules (kernel side).  Without "
                 "this package ibv_devices reports an empty list even though "

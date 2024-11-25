@@ -4,7 +4,7 @@
 # cnuas/docs/Cnuas_VM_Lifecycle.md for the full design.
 
 name: cnuas-vm
-description: Cnuas golden image (Ubuntu 24.04 base + Cnuas .debs + pinned 6.9.0-cnuas kernel)
+description: Cnuas golden image (Ubuntu 24.04 base + Cnuas .debs + pinned 6.12.0-cnuas kernel)
 version: 0.2.0
 
 base:
@@ -42,9 +42,9 @@ packages:
     - cloud-init
     - kmod
   cnuas:
-    # Kernel first so module .debs find /lib/modules/6.9.0-cnuas/.
+    # Kernel first so module .debs find /lib/modules/6.12.0-cnuas/.
     - cnuas-linux-image
-    # Cnuas kernel modules (depend on linux-image-6.9.0-cnuas).
+    # Cnuas kernel modules (depend on linux-image-6.12.0-cnuas).
     - cnuas-gpu-modules
     - cnuas-nic-modules
     # Userspace.
@@ -80,9 +80,9 @@ udev:
     rule: 'KERNEL=="cnuasgpu[0-9]*", MODE="0660", GROUP="cnuas"'
 
 post_install:
-  - echo "Cnuas golden image (kernel 6.9.0-cnuas)" > /etc/motd
+  - echo "Cnuas golden image (kernel 6.12.0-cnuas)" > /etc/motd
   - mkdir -p /run/cnuas
-  # Remove the stock Ubuntu 6.8 kernel; we boot 6.9.0-cnuas only.
+  # Remove the stock Ubuntu 6.8 kernel; we boot 6.12.0-cnuas only.
   - apt-get -y purge 'linux-image-6.8*' 'linux-headers-6.8*' 'linux-modules-6.8*' 'linux-image-generic' || true
   # Enable serial console (ttyS0) on kernel cmdline so headless qemu
   # boots are visible via -serial file:... . Also keep tty0 for VGA

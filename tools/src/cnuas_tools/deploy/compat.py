@@ -11,7 +11,7 @@ Schema v1 (bundle):
         "schema": 1,
         "kind":   "bundle",
         "release": "v0.3.0",
-        "kernel_version": "6.9.0-cnuas+",
+        "kernel_version": "6.12.0-cnuas+",
         "qemu_tag": "cnuas-qemu-v0.2.0",
         "components": {
             "cnuasnic":    {"version": "0.1.0"},
@@ -33,7 +33,7 @@ Schema v1 (component):
         "kind":   "component",
         "component": "cnuasnic",
         "version": "0.1.0",
-        "kernel_version": "6.9.0-cnuas+",
+        "kernel_version": "6.12.0-cnuas+",
         "qemu_tag": "cnuas-qemu-v0.2.0",
         "cnuas_min": "0.3.0",
         "assets": [
