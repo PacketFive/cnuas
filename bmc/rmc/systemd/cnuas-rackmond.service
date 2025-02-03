@@ -1,0 +1,28 @@
+[Unit]
+Description=Cnuas ORV3 rack monitor
+# UART6 is the RS-485 segment to the power shelf, not a host console. A stock
+# OpenBMC image starts obmc-console-server on every probed tty, and a console
+# server that holds the port consumes the satellites' replies before this
+# daemon can read them, which looks exactly like a dead bus. The two cannot
+# share the port, so the console instance for it is displaced explicitly.
+Conflicts=obmc-console@ttyS5.service
+After=obmc-console@ttyS5.service
+# --dbus needs the bus and, to be useful, the mapper that indexes what it
+# publishes.
+Requires=dbus.service
+After=dbus.service xyz.openbmc_project.ObjectMapper.service
+
+[Service]
+Type=simple
+# The socket path is the one both cnuas-rackmond and cnuas-rackmon compile in
+# as their default, so `cnuas-rackmon status` works with no arguments. Naming
+# it anything else here silently breaks every documented client invocation:
+# the daemon comes up fine and only the CLI fails, which reads like a dead
+# daemon rather than a path mismatch.
+ExecStart=/usr/bin/cnuas-rackmond --bus /dev/ttyS5 --baud 19200 \
+    --timeout 2000 --interval 5 --socket /run/cnuas-rackmon.sock --dbus
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
