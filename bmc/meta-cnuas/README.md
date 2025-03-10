@@ -21,6 +21,7 @@ the rack over an isolated management network.
 All three are AST2600 based and boot the phosphor distro.
 
 `cnuas-rmc` carries its own device tree,
+[`aspeed-bmc-cnuas-rmc.dts`](recipes-kernel/linux/linux-aspeed/aspeed-bmc-cnuas-rmc.dts),
 because the thing that makes an RMC an RMC cannot be expressed by the evb tree:
 UART6 is the RS-485 multi-drop segment to the power shelf rather than a second
 host console.

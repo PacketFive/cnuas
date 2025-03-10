@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: GPL-2.0+
+// Copyright (c) 2025 PacketFive
+//
+// Cnuas Rack Management Controller.
+//
+// The RMC sits on the ORv3 power shelf and manages rack level physical
+// infrastructure. What distinguishes it from a sled BMC is the sideband it
+// owns: UART6 is not a host console here, it is the RS-485 multi-drop segment
+// carrying Modbus RTU to the six power supplies and six battery backup units,
+// which cnuas-rackmond sweeps.
+//
+// Under Cnuas that segment is a Renode model reached over a QEMU chardev; on
+// hardware it is a half-duplex transceiver on the shelf backplane. The two are
+// the same to software, which is the point of running the real firmware.
+/dts-v1/;
+
+#include "aspeed-g6.dtsi"
+#include <dt-bindings/gpio/aspeed-gpio.h>
+
+/ {
+	model = "Cnuas Rack Management Controller";
+	compatible = "packetfive,cnuas-rmc", "aspeed,ast2600";
+
+	aliases {
+		serial4 = &uart5;
+		serial5 = &uart6;
+	};
+
+	chosen {
+		stdout-path = "serial4:115200n8";
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x40000000>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-0 {
+			label = "bmc_heartbeat_amber";
+			gpios = <&gpio0 ASPEED_GPIO(P, 7) GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+};
+
+&uart5 {
+	status = "okay";
+};
+
+/*
+ * The RS-485 segment to the power shelf satellites. It must stay out of the
+ * console server's hands: a stock OpenBMC image starts obmc-console-server on
+ * every tty it probes, and a console server holding this port consumes the
+ * satellites' replies before the Modbus master sees them. The unit that owns
+ * this port declares Conflicts= against the console instance for that reason.
+ *
+ * On real hardware the transceiver's driver-enable line goes here as
+ * rts-gpios plus linux,rs485-enabled-at-boot-time. It is left out under
+ * emulation, where there is no transceiver to turn around and the property
+ * would only be a claim the platform cannot honour.
+ */
+&uart6 {
+	status = "okay";
+};
+
+&wdt1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_wdtrst1_default>;
+	aspeed,reset-type = "soc";
+	aspeed,external-signal;
+	aspeed,ext-push-pull;
+	aspeed,ext-active-high;
+	aspeed,ext-pulse-duration = <256>;
+};
+
+/*
+ * Management network. Only mac3 is wired, which is what puts the RMC on the
+ * rack's isolated out-of-band bridge and nowhere else.
+ */
+&mac3 {
+	status = "okay";
+	phy-mode = "rmii";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_rmii4_default>;
+
+	fixed-link {
+		speed = <100>;
+		full-duplex;
+	};
+};
+
+&mdio3 {
+	status = "okay";
+};
+
+&fmc {
+	status = "okay";
+
+	flash@0 {
+		status = "okay";
+		m25p,fast-read;
+		label = "bmc";
+		spi-max-frequency = <50000000>;
+#include "openbmc-flash-layout-64.dtsi"
+	};
+};
+
+&rtc {
+	status = "okay";
+};
