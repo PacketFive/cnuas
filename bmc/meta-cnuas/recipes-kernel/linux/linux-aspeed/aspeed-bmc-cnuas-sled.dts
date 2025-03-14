@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: GPL-2.0+
+// Copyright (c) 2025 PacketFive
+//
+// Cnuas compute sled BMC.
+//
+// A DC-SCM class BMC managing one compute blade. Where the rack management
+// controller owns the shelf's RS-485 sideband, this one owns a host: it drives
+// the blade's power button and reset, and reads back power-good and
+// POST-complete, exactly as it would on a real sled.
+//
+// Under Cnuas the blade is a QEMU x86-64 guest, so those four pins are the
+// seam between the two emulators. cnuas-tools sledbmc bridge watches the two
+// the BMC drives over this machine's QMP monitor and drives the two it reads.
+// The firmware is unchanged and unaware; that is the whole point.
+//
+// The names below are the contract between this device tree and that bridge.
+// libgpiod consumers on the BMC - x86-power-control among them - find these
+// lines by name, so the names must not be changed on one side alone.
+/dts-v1/;
+
+#include "aspeed-g6.dtsi"
+#include <dt-bindings/gpio/aspeed-gpio.h>
+
+/ {
+	model = "Cnuas Compute Sled BMC";
+	compatible = "packetfive,cnuas-sled", "aspeed,ast2600";
+
+	aliases {
+		serial0 = &uart1;
+		serial4 = &uart5;
+	};
+
+	chosen {
+		stdout-path = "serial4:115200n8";
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x40000000>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-0 {
+			label = "bmc_heartbeat_amber";
+			gpios = <&gpio0 ASPEED_GPIO(P, 7) GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+};
+
+/* BMC debug console. */
+&uart5 {
+	status = "okay";
+};
+
+/*
+ * Host serial. On a sled this is the blade's console arriving over the DC-SCM
+ * connector, published by obmc-console as Serial over LAN. Under Cnuas the
+ * blade's serial port is a host-side chardev bridged onto this tty.
+ */
+&uart1 {
+	status = "okay";
+};
+
+/*
+ * Host power control.
+ *
+ * POWER_OUT and RESET_OUT are outputs: the BMC pulses them low, the same
+ * momentary assertions an ATX front panel would make, and a hold of four
+ * seconds on POWER_OUT is the hard-off override. PS_PWROK and POST_COMPLETE
+ * are inputs reporting what the host is actually doing. Nothing here claims a
+ * default level, because on a sled the platform decides those and the BMC only
+ * observes them.
+ *
+ * Group I carries them because no aspeed peripheral claims those pins, so the
+ * same four offsets, 64 to 67 on gpiochip0, are free on a stock image too.
+ * That means the bridge can be exercised before this device tree is built.
+ */
+&gpio0 {
+	status = "okay";
+	gpio-line-names =
+		/* A */ "", "", "", "", "", "", "", "",
+		/* B */ "", "", "", "", "", "", "", "",
+		/* C */ "", "", "", "", "", "", "", "",
+		/* D */ "", "", "", "", "", "", "", "",
+		/* E */ "", "", "", "", "", "", "", "",
+		/* F */ "", "", "", "", "", "", "", "",
+		/* G */ "", "", "", "", "", "", "", "",
+		/* H */ "", "", "", "", "", "", "", "",
+		/* I */ "POWER_OUT", "RESET_OUT", "PS_PWROK", "POST_COMPLETE", "", "", "", "",
+		/* J */ "", "", "", "", "", "", "", "",
+		/* K */ "", "", "", "", "", "", "", "",
+		/* L */ "", "", "", "", "", "", "", "",
+		/* M */ "", "", "", "", "", "", "", "",
+		/* N */ "", "", "", "", "", "", "", "",
+		/* O */ "", "", "", "", "", "", "", "",
+		/* P */ "", "", "", "", "", "", "", "",
+		/* Q */ "", "", "", "", "", "", "", "",
+		/* R */ "", "", "", "", "", "", "", "",
+		/* S */ "", "", "", "", "", "", "", "",
+		/* T */ "", "", "", "", "", "", "", "",
+		/* U */ "", "", "", "", "", "", "", "",
+		/* V */ "", "", "", "", "", "", "", "",
+		/* W */ "", "", "", "", "", "", "", "",
+		/* X */ "", "", "", "", "", "", "", "",
+		/* Y */ "", "", "", "", "", "", "", "",
+		/* Z */ "", "", "", "", "", "", "", "";
+};
+
+&wdt1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_wdtrst1_default>;
+	aspeed,reset-type = "soc";
+	aspeed,external-signal;
+	aspeed,ext-push-pull;
+	aspeed,ext-active-high;
+	aspeed,ext-pulse-duration = <256>;
+};
+
+/*
+ * Management network. As on the RMC only mac3 is wired, which keeps the sled
+ * BMC on the rack's out-of-band bridge and off the blade's data fabric.
+ */
+&mac3 {
+	status = "okay";
+	phy-mode = "rmii";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_rmii4_default>;
+
+	fixed-link {
+		speed = <100>;
+		full-duplex;
+	};
+};
+
+&mdio3 {
+	status = "okay";
+};
+
+&fmc {
+	status = "okay";
+
+	flash@0 {
+		status = "okay";
+		m25p,fast-read;
+		label = "bmc";
+		spi-max-frequency = <50000000>;
+#include "openbmc-flash-layout-64.dtsi"
+	};
+};
+
+&rtc {
+	status = "okay";
+};

@@ -27,6 +27,7 @@ UART6 is the RS-485 multi-drop segment to the power shelf rather than a second
 host console.
 
 `cnuas-sled` likewise carries
+[`aspeed-bmc-cnuas-sled.dts`](recipes-kernel/linux/linux-aspeed/aspeed-bmc-cnuas-sled.dts).
 What it adds over the evb tree is `gpio-line-names` for the four host
 power-control signals, `POWER_OUT` and `RESET_OUT` on GPIO I0 and I1 and
 `PS_PWROK` and `POST_COMPLETE` on I2 and I3, plus UART1 for the host console.
@@ -39,6 +40,7 @@ the same pins from outside through QEMU's QMP monitor, so they cannot be
 renamed on one side alone.
 
 `cnuas-tor` carries
+[`aspeed-bmc-cnuas-tor.dts`](recipes-kernel/linux/linux-aspeed/aspeed-bmc-cnuas-tor.dts).
 Its distinctive sideband is I2C rather than a host or an RS-485 segment: nine
 QSFP-DD cages, the eight rack facing ones behind a PCA9548 because every CMIS
 module answers at 0x50 and they cannot share a segment, and the spine facing

@@ -1,0 +1,253 @@
+// SPDX-License-Identifier: GPL-2.0+
+// Copyright (c) 2025 PacketFive
+//
+// Cnuas top of rack switch BMC.
+//
+// The third of the rack's three BMC roles. The RMC owns the shelf's RS-485
+// sideband and the sled BMC owns a host; this one owns optics. Its distinctive
+// sideband is I2C: nine QSFP-DD cages, each with a CMIS management controller
+// that reports module temperature, supply voltage and per-lane optical power,
+// plus the low speed control lines every cage has.
+//
+// Nine because that is the CnuasSwitch data plane: CNUAS_NUM_FABRIC_PORTS is 8
+// and CNUAS_UPLINK_PORT is 8, so ports 0-7 face the rack and port 8 faces the
+// spine. The tenth port in cnuas_common.h is the console, which is not an
+// optical cage and has no module to poll.
+//
+// Under Cnuas each module is a Renode satellite (bmc/renode/platforms/
+// cnuas-optics.repl) reached over I2C; on hardware it is a pluggable
+// transceiver. As with the other two machines the firmware cannot tell the
+// difference, which is the point.
+/dts-v1/;
+
+#include "aspeed-g6.dtsi"
+#include <dt-bindings/gpio/aspeed-gpio.h>
+
+/ {
+	model = "Cnuas Top of Rack Switch BMC";
+	compatible = "packetfive,cnuas-tor", "aspeed,ast2600";
+
+	aliases {
+		serial4 = &uart5;
+	};
+
+	chosen {
+		stdout-path = "serial4:115200n8";
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x80000000 0x40000000>;
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led-0 {
+			label = "bmc_heartbeat_amber";
+			gpios = <&gpio0 ASPEED_GPIO(P, 7) GPIO_ACTIVE_LOW>;
+			linux,default-trigger = "heartbeat";
+		};
+	};
+};
+
+/* BMC debug console. There is no host on this machine, so there is no
+ * second console: the switch ASIC's own control plane is the BMC's peer over
+ * PCIe on hardware, and a UNIX socket to cnuas-vswitchd under Cnuas.
+ */
+&uart5 {
+	status = "okay";
+};
+
+/*
+ * Fabric optics. One PCA9548 fans the single bus out to the eight rack facing
+ * cages, which is how a switch escapes the CMIS address problem: every module
+ * answers at 0x50, so they cannot share a segment.
+ *
+ * The cages themselves are deliberately not described here. A transceiver is
+ * pluggable, and a static device node would claim a module is present when the
+ * cage may be empty, so the BMC would export sensors for optics nobody has
+ * installed. Presence is a GPIO, below; userspace binds and unbinds the CMIS
+ * driver as modules come and go, which is also what makes hot swap testable
+ * under emulation.
+ */
+&i2c4 {
+	status = "okay";
+
+	optics_mux: i2c-mux@70 {
+		compatible = "nxp,pca9548";
+		reg = <0x70>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		i2c-mux-idle-disconnect;
+
+		qsfp0: i2c@0 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0>;
+		};
+
+		qsfp1: i2c@1 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <1>;
+		};
+
+		qsfp2: i2c@2 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <2>;
+		};
+
+		qsfp3: i2c@3 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <3>;
+		};
+
+		qsfp4: i2c@4 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <4>;
+		};
+
+		qsfp5: i2c@5 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <5>;
+		};
+
+		qsfp6: i2c@6 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <6>;
+		};
+
+		qsfp7: i2c@7 {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <7>;
+		};
+	};
+};
+
+/*
+ * Uplink optics. The spine facing cage sits on its own segment rather than
+ * behind the mux, so a mux wedged by a misbehaving fabric module cannot take
+ * the rack's uplink diagnostics down with it.
+ */
+&i2c5 {
+	status = "okay";
+};
+
+/*
+ * Board sensors: inlet and ASIC-adjacent temperatures, and the hot swap
+ * controller that reports what the switch draws from the shelf. Those readings
+ * are what let the RMC's rack power total include the ToR rather than guess
+ * at it.
+ */
+&i2c6 {
+	status = "okay";
+};
+
+/*
+ * Optics and switch ASIC control.
+ *
+ * The per cage lines are the CMIS hardware signals: presence is asserted low
+ * by a module's ground pin, reset and low power mode are driven by the BMC.
+ * They are named per port so libgpiod consumers address them by port number
+ * rather than by offset, the same contract the sled BMC's power pins have with
+ * x86-power-control.
+ *
+ * Groups I through M are used because no aspeed peripheral claims them, so
+ * these offsets stay free on a stock image and the machine can be brought up
+ * before this tree is built.
+ */
+&gpio0 {
+	status = "okay";
+	gpio-line-names =
+		/* A */ "", "", "", "", "", "", "", "",
+		/* B */ "", "", "", "", "", "", "", "",
+		/* C */ "", "", "", "", "", "", "", "",
+		/* D */ "", "", "", "", "", "", "", "",
+		/* E */ "", "", "", "", "", "", "", "",
+		/* F */ "", "", "", "", "", "", "", "",
+		/* G */ "", "", "", "", "", "", "", "",
+		/* H */ "", "", "", "", "", "", "", "",
+		/* I */ "SWITCH_ASIC_RESET_N", "SWITCH_ASIC_PWRGOOD",
+			"SWITCH_ASIC_INT_N", "OPTICS_MUX_RESET_N",
+			"", "", "", "",
+		/* J */ "QSFP_PRESENT_0", "QSFP_PRESENT_1", "QSFP_PRESENT_2",
+			"QSFP_PRESENT_3", "QSFP_PRESENT_4", "QSFP_PRESENT_5",
+			"QSFP_PRESENT_6", "QSFP_PRESENT_7",
+		/* K */ "QSFP_RESET_0", "QSFP_RESET_1", "QSFP_RESET_2",
+			"QSFP_RESET_3", "QSFP_RESET_4", "QSFP_RESET_5",
+			"QSFP_RESET_6", "QSFP_RESET_7",
+		/* L */ "QSFP_LPMODE_0", "QSFP_LPMODE_1", "QSFP_LPMODE_2",
+			"QSFP_LPMODE_3", "QSFP_LPMODE_4", "QSFP_LPMODE_5",
+			"QSFP_LPMODE_6", "QSFP_LPMODE_7",
+		/* M */ "QSFP_PRESENT_8", "QSFP_RESET_8", "QSFP_LPMODE_8",
+			"", "", "", "", "",
+		/* N */ "", "", "", "", "", "", "", "",
+		/* O */ "", "", "", "", "", "", "", "",
+		/* P */ "", "", "", "", "", "", "", "",
+		/* Q */ "", "", "", "", "", "", "", "",
+		/* R */ "", "", "", "", "", "", "", "",
+		/* S */ "", "", "", "", "", "", "", "",
+		/* T */ "", "", "", "", "", "", "", "",
+		/* U */ "", "", "", "", "", "", "", "",
+		/* V */ "", "", "", "", "", "", "", "",
+		/* W */ "", "", "", "", "", "", "", "",
+		/* X */ "", "", "", "", "", "", "", "",
+		/* Y */ "", "", "", "", "", "", "", "",
+		/* Z */ "", "", "", "", "", "", "", "";
+};
+
+&wdt1 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_wdtrst1_default>;
+	aspeed,reset-type = "soc";
+	aspeed,external-signal;
+	aspeed,ext-push-pull;
+	aspeed,ext-active-high;
+	aspeed,ext-pulse-duration = <256>;
+};
+
+/*
+ * Management network. As on the RMC and the sled BMC only mac3 is wired. On a
+ * ToR that separation matters most: the BMC must not be reachable through the
+ * switch it manages, or losing the data plane would take the way to diagnose
+ * it with them.
+ */
+&mac3 {
+	status = "okay";
+	phy-mode = "rmii";
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_rmii4_default>;
+
+	fixed-link {
+		speed = <100>;
+		full-duplex;
+	};
+};
+
+&mdio3 {
+	status = "okay";
+};
+
+&fmc {
+	status = "okay";
+
+	flash@0 {
+		status = "okay";
+		m25p,fast-read;
+		label = "bmc";
+		spi-max-frequency = <50000000>;
+#include "openbmc-flash-layout-64.dtsi"
+	};
+};
+
+&rtc {
+	status = "okay";
+};
