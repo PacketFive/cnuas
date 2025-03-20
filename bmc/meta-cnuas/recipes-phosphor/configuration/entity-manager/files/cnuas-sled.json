@@ -1,0 +1,49 @@
+{
+    "$schema": "https://raw.githubusercontent.com/openbmc/entity-manager/master/schemas/global.json",
+    "Name": "Cnuas Compute Sled",
+    "Probe": "xyz.openbmc_project.FruDevice({'PRODUCT_PRODUCT_NAME': 'Cnuas Sled'})",
+    "Exposes": [
+        {
+            "Name": "Inlet Temp",
+            "Type": "TMP75",
+            "Bus": 7,
+            "Address": "0x4a",
+            "Thresholds": [
+                { "Direction": "greater than", "Name": "upper critical", "Severity": 1, "Value": 55 },
+                { "Direction": "greater than", "Name": "upper non critical", "Severity": 0, "Value": 45 }
+            ]
+        },
+        {
+            "Name": "CPU Temp",
+            "Type": "TMP75",
+            "Bus": 7,
+            "Address": "0x4b",
+            "Thresholds": [
+                { "Direction": "greater than", "Name": "upper critical", "Severity": 1, "Value": 95 },
+                { "Direction": "greater than", "Name": "upper non critical", "Severity": 0, "Value": 85 }
+            ]
+        },
+        {
+            "Name": "Fan 0",
+            "Type": "AspeedFan",
+            "Index": 0,
+            "Thresholds": [
+                { "Direction": "less than", "Name": "lower critical", "Severity": 1, "Value": 1000 }
+            ]
+        },
+        {
+            "Name": "Fan 1",
+            "Type": "AspeedFan",
+            "Index": 1,
+            "Thresholds": [
+                { "Direction": "less than", "Name": "lower critical", "Severity": 1, "Value": 1000 }
+            ]
+        },
+        {
+            "Name": "Sled Power",
+            "Type": "power",
+            "Comment": "Aggregate sled power draw fed from Cnuas emulator telemetry via the RMC. See bmc/renode for the PSU model.",
+            "PowerState": "On"
+        }
+    ]
+}
