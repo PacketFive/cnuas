@@ -1,0 +1,43 @@
+{
+    "gpio_configs": [
+        {
+            "Name": "PowerOut",
+            "LineName": "POWER_OUT",
+            "Type": "GPIO",
+            "Polarity": "ActiveLow"
+        },
+        {
+            "Name": "ResetOut",
+            "LineName": "RESET_OUT",
+            "Type": "GPIO",
+            "Polarity": "ActiveLow"
+        },
+        {
+            "Name": "PowerOk",
+            "LineName": "PS_PWROK",
+            "Type": "GPIO",
+            "Polarity": "ActiveHigh"
+        },
+        {
+            "Name": "PostComplete",
+            "LineName": "POST_COMPLETE",
+            "Type": "GPIO",
+            "Polarity": "ActiveLow"
+        }
+    ],
+    "timing_configs": {
+        "PowerPulseMs": 1000,
+        "ForceOffPulseMs": 6000,
+        "ResetPulseMs": 1000,
+        "PowerCycleMs": 5000,
+        "SioPowerGoodWatchdogMs": 1000,
+        "PowerOKWatchdogMs": 60000,
+        "GracefulPowerOffS": 300,
+        "WarmResetCheckMs": 500,
+        "PowerOffSaveMs": 7000,
+        "DbusGetPropertyRetry": 1000
+    },
+    "event_configs": {
+        "NMIWhenPoweredOff": false
+    }
+}
