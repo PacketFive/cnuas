@@ -1,0 +1,30 @@
+// Cnuas Battery Management System (BMS) satellite.
+//
+// Models the microcontroller on the rack battery backup unit. The RMC reaches
+// it over RS-485 running Modbus. In emulation the RS-485 segment is a TCP
+// socket bridged to the OpenBMC RMC (see scripts/cnuas-satellites.resc), so the
+// RMC firmware polls a real BMS firmware image running here.
+//
+// This is a skeleton. It defines a generic Cortex-M microcontroller with the
+// UART used for the RS-485 link. Replace cpuType and the firmware in the .resc
+// with the actual BMS target once selected. Validate in Renode before use.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x100000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+// RS-485 to the RMC (Modbus RTU). Bridged to a TCP socket in the .resc.
+rs485: UART.TrivialUart @ sysbus 0x40004400
+    -> nvic@38
+
+// TODO: model the cell stack, current sensor, and contactor GPIOs so the BMS
+// firmware reports realistic state of charge and state of health.
