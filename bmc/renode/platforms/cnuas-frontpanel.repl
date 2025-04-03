@@ -1,0 +1,28 @@
+// Cnuas front-panel and debug-card MCU satellite.
+//
+// Models the front-panel or debug-card microcontroller that drives status
+// LEDs, reads the service and identify buttons, and exposes a debug UART. The
+// BMC talks to it over I2C and a UART.
+//
+// The portable firmware under bmc/firmware/frontpanel runs on this Cortex-M0.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x40000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x8000
+
+// Debug UART, bridged to a TCP socket in the .resc.
+uart: UART.NS16550 @ sysbus 0x40004400
+    -> nvic@38
+
+// LED and button state lives in the MCU firmware. The virtual platform injects
+// button transitions over the CRC-protected UART protocol; a physical board
+// port can feed the same state machine from GPIO sampling.

@@ -1,0 +1,31 @@
+// Cnuas fan and thermal controller satellite.
+//
+// Models the microcontroller that drives the rack or sled fans and reports
+// tachometer readings. The sled or switch BMC reads and overrides its fan
+// curve over I2C. Virtual fans respond to a commanded PWM duty with a modeled
+// RPM.
+//
+// Skeleton: generic Cortex-M with PWM outputs and an I2C target. Replace
+// cpuType and firmware once the fan controller target is selected.
+//
+// TODO (Thermal Simulation): the RPM-to-temperature relationship here is a
+// placeholder. A physically grounded data-center thermal and airflow model is
+// tracked as a research item. See bmc/renode/README.md.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x40000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x8000
+
+// Management I2C to the BMC.
+i2c: I2C.DummyI2CSlave @ sysbus 0x40005400
+
+// TODO: model PWM channels and tach inputs for each virtual fan.
