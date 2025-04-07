@@ -1,0 +1,31 @@
+// Cnuas ORV3 satellite microcontroller.
+//
+// A minimal Cortex-M3 node standing in for the microcontroller on an ORV3 PSU
+// or BBU. One firmware image serves both roles; the strap block selects which
+// device the node becomes and which RS-485 unit address it answers on, exactly
+// as the RS485_Addr pins and shelf position do on real hardware.
+//
+// Addresses must match bmc/firmware/orv3/target/cortex-m/board.h and link.ld.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m3"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+flash: Memory.MappedMemory @ sysbus 0x00000000
+    size: 0x40000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x10000
+
+// Strap block. The .resc writes the magic, device type, unit address and slot
+// here before the CPU starts.
+straps: Memory.MappedMemory @ sysbus 0x30000000
+    size: 0x1000
+
+// The RS-485 transceiver. Electrically this is a half-duplex differential pair
+// shared by the whole shelf; in the emulation the shared wire is a Renode
+// UARTHub and this UART is one node on it.
+rs485: UART.NS16550 @ sysbus 0x40000000

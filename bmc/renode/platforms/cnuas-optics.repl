@@ -1,0 +1,28 @@
+// Cnuas QSFP-DD optics module satellite (CMIS).
+//
+// Models the management controller inside a QSFP-DD optical module. The switch
+// BMC polls it over the two-wire I2C management interface for diagnostic
+// monitoring (temperature, voltage, TX and RX power) and drives control bits
+// such as TX disable, following the CMIS memory map.
+//
+// Skeleton, and superseded. The module is now modelled in QEMU as
+// qemu/hw/i2c/cmis_module.c (-device cmis-module), because QEMU has no
+// I2C-over-TCP transport for a Renode satellite to bridge to; see
+// bmc/renode/README.md. This file is kept as a description of the module's
+// internals only. It is not what runs.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x4000
+
+// CMIS management interface, I2C address 0x50. Wired to the switch BMC.
+cmis: I2C.DummyI2CSlave @ sysbus 0x40005400
+
+// TODO: implement the CMIS page 0x00 identity and page 0x11 lane diagnostics
+// so the switch BMC reports realistic module DOM values.
