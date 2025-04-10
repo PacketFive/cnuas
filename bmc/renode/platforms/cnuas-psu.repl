@@ -1,0 +1,27 @@
+// Cnuas power supply unit (PSU) controller satellite.
+//
+// Models the microcontroller on a power-shelf PSU. The RMC reads it over
+// PMBus (an SMBus/I2C protocol). The PSU firmware reports input and output
+// voltage, current, and power, and accepts power-cap commands.
+//
+// Skeleton: generic Cortex-M with an I2C controller acting as the PMBus
+// target. Replace cpuType and firmware once the PSU target is selected.
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m0"
+    nvic: nvic
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    -> cpu@0
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x40000
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x8000
+
+// PMBus target. Wired to the RMC I2C master in the .resc.
+pmbus: I2C.DummyI2CSlave @ sysbus 0x40005400
+
+// TODO: implement the PMBus command set (READ_VIN, READ_IOUT, READ_POUT,
+// POWER_LIMIT) and feed values from Cnuas emulator telemetry.
