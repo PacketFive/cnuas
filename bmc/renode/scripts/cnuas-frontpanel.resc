@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+:name: Cnuas front-panel satellite
+:description: Runs the front-panel Cortex-M firmware and exposes its UART.
+
+mach create "cnuas-frontpanel"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-frontpanel.repl
+sysbus LoadELF @bmc/firmware/frontpanel/build/cnuas-frontpanel.elf
+emulation CreateServerSocketTerminal 3481 "frontpanel-uart" false
+connector Connect sysbus.uart frontpanel-uart
+start
