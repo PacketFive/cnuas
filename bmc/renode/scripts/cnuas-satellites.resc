@@ -1,0 +1,51 @@
+:name: Cnuas rack satellites
+:description: Brings up the Cnuas sideband microcontrollers as Renode machines
+              and bridges their buses to the OpenBMC RMC and switch BMCs.
+
+# This script starts one Renode machine per satellite microcontroller. Each
+# machine's external bus (RS-485, PMBus/I2C, or debug UART) is bridged to a TCP
+# socket. The OpenBMC images running on QEMU ast2600 connect to those sockets,
+# so the BMC firmware talks to real satellite firmware.
+#
+# Firmware paths are left as TODO. Supply the firmware image for each satellite
+# and uncomment the matching sysbus LoadELF line. Validate in Renode.
+
+# --- Battery Management System, RS-485 to the RMC -------------------------
+mach create "cnuas-bms"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-bms.repl
+# The RS-485 segment: a TCP server the RMC QEMU connects to with
+#   -serial tcp:127.0.0.1:3480
+emulation CreateServerSocketTerminal 3480 "bms-rs485"
+connector Connect sysbus.rs485 bms-rs485
+# TODO: sysbus LoadELF @firmware/cnuas-bms.elf
+
+# --- PSU controller, PMBus to the RMC ------------------------------------
+mach create "cnuas-psu"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-psu.repl
+# TODO: sysbus LoadELF @firmware/cnuas-psu.elf
+# TODO: bridge the PMBus target to the RMC I2C master.
+
+# --- Fan and thermal controller, I2C to the sled or switch BMC -----------
+mach create "cnuas-fan"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-fan.repl
+# TODO: sysbus LoadELF @firmware/cnuas-fan.elf
+
+# --- QSFP-DD optics (CMIS), I2C to the switch BMC ------------------------
+mach create "cnuas-optics"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-optics.repl
+# TODO: sysbus LoadELF @firmware/cnuas-optics.elf
+
+# --- Power sequencer and hot-swap, I2C and GPIO to the sled BMC ----------
+mach create "cnuas-seq"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-seq.repl
+# TODO: sysbus LoadELF @firmware/cnuas-seq.elf
+
+# --- Front-panel and debug-card MCU, UART and I2C to the BMC -------------
+mach create "cnuas-frontpanel"
+machine LoadPlatformDescription @bmc/renode/platforms/cnuas-frontpanel.repl
+sysbus LoadELF @bmc/firmware/frontpanel/build/cnuas-frontpanel.elf
+emulation CreateServerSocketTerminal 3481 "frontpanel-uart" false
+connector Connect sysbus.uart frontpanel-uart
+
+# Start all satellites.
+start

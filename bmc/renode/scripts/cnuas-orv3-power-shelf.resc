@@ -1,0 +1,156 @@
+:name: Cnuas ORV3 power shelf
+:description: ORV3 RS-485 rack-management segment with six PSUs and six BBUs, bridged to the OpenBMC RMC on QEMU.
+
+# Topology
+#
+#   OpenBMC RMC (QEMU ast2600, running rackmon)
+#            |
+#            |  TCP 127.0.0.1:3485   <- QEMU -serial tcp:127.0.0.1:3485
+#            |
+#     ======= Rs485Segment "rs485bus" ====================  <- the RS-485 pair
+#        |     |     |     |          |     |     |
+#      psu0 .. psu5              bbu0 .. bbu5
+#
+# Every node hears every frame. Only the node whose Modbus unit address matches
+# answers, which is what makes multi-drop work. Addresses follow the ORV3
+# scheme [T1 T0][R2 R1 R0][D2 D1 D0]: PSUs are 0xC0 + slot, BBUs are 0x40 + slot
+# for rack 0.
+#
+# Run from the repository root:
+#
+#   renode bmc/renode/scripts/cnuas-orv3-power-shelf.resc
+#
+# Build the firmware first with:
+#
+#   make -C bmc/firmware/orv3 firmware
+
+$fw ?= @bmc/firmware/orv3/build/cnuas-orv3.elf
+$plat ?= @bmc/renode/platforms/cnuas-orv3-satellite.repl
+$bridgePort ?= 3485
+
+# The RS-485 segment is not part of stock Renode; see the file header for why a
+# UARTHub plus a ServerSocketTerminal cannot be used here.
+include @bmc/renode/plugins/Rs485Segment.cs
+
+# The shared wire, with one leg terminated in a TCP socket for the RMC.
+emulation CreateRs485Segment "rs485bus" $bridgePort
+
+# --- Strap helper ---------------------------------------------------------
+# Selects the personality of a satellite before its CPU starts. Mirrors the
+# RS485_Addr straps and shelf position pins on real ORV3 hardware.
+#   $devType 0 PSU or 1 BBU, $unitAddr Modbus address, $slot shelf position
+#
+# The fifth word is not a strap. It is the rack load in milliamps, re-read by
+# the firmware on every plant tick, so it can be changed while the shelf runs:
+#
+#   mach set "psu0"; sysbus WriteDoubleWord 0x30000010 30000
+#
+# bmc/renode/tests/orv3_load_driver.py drives all twelve nodes from a profile.
+macro strap
+"""
+    sysbus WriteDoubleWord 0x30000000 0x4F525633
+    sysbus WriteDoubleWord 0x30000004 $devType
+    sysbus WriteDoubleWord 0x30000008 $unitAddr
+    sysbus WriteDoubleWord 0x3000000C $slot
+    sysbus WriteDoubleWord 0x30000010 $loadMa
+"""
+
+# Default rack load. The Cnuas reference rack draws about 6 kW off a 48 V
+# busbar, which is 125 A, shared across six PSUs in a 5+1 shelf. Roughly 21 A
+# each, so the shelf comes up carrying a believable idle rack rather than
+# reporting zero watts.
+$loadMa=21000
+
+# --- Power supply units, unit addresses 0xC0 to 0xC5 ----------------------
+
+mach create "psu0"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC0; $slot=0
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "psu1"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC1; $slot=1
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "psu2"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC2; $slot=2
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "psu3"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC3; $slot=3
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "psu4"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC4; $slot=4
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "psu5"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=0; $unitAddr=0xC5; $slot=5
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+# --- Battery backup units, unit addresses 0x40 to 0x45 -------------------
+
+mach create "bbu0"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x40; $slot=0
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "bbu1"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x41; $slot=1
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "bbu2"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x42; $slot=2
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "bbu3"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x43; $slot=3
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "bbu4"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x44; $slot=4
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+mach create "bbu5"
+machine LoadPlatformDescription $plat
+sysbus LoadELF $fw
+$devType=1; $unitAddr=0x45; $slot=5
+runMacro $strap
+connector Connect sysbus.rs485 rs485bus
+
+start
+
+echo "Cnuas ORV3 power shelf up: 6 PSU (0xC0-0xC5), 6 BBU (0x40-0x45)"
+echo "RS-485 segment reachable on TCP 127.0.0.1:3485"
+echo "Rack load seeded at 21.0 A per PSU; write 0x30000010 to change it"
