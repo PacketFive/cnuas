@@ -339,9 +339,12 @@ def paths_cmd() -> None:
 
 # Recommended kernel sysctls for the host that runs the VM lab.  The
 # defaults clamp UDS socket buffers at ~208 KiB per direction, which
-# is too small for bursts of jumbo frames between the switch and
-# any one vNIC.  Without these bumps, frames are silently dropped
-# at the switch <-> vNIC socket.
+# is too small for the multi-packet RoCEv2 datapath (a 64 KiB WRITE
+# burst from perftest fragments into 16 jumbo frames; tx_depth=128
+# means ~18 MiB of inflight traffic between the switch and any one
+# vNIC).  Without these bumps, frames are silently dropped at the
+# switch <-> vNIC socket, the responder NAKs out-of-sequence, and
+# multi-packet bandwidth tests fail with IBV_WC_REM_OP_ERR.
 _HOST_SYSCTLS: dict[str, int] = {
     "net.core.rmem_max": 16 * 1024 * 1024,
     "net.core.wmem_max": 16 * 1024 * 1024,
@@ -359,7 +362,7 @@ def host_tune(
     """Show (or apply with --apply) the host sysctls the VM lab needs.
 
     Required so the switch <-> vNIC UDS sockets can absorb a
-    burst of jumbo frames.  Run once per host boot, or persist
+    multi-packet RoCEv2 burst.  Run once per host boot, or persist
     by adding the lines below to /etc/sysctl.d/99-cnuas.conf .
     """
     import subprocess
