@@ -157,6 +157,7 @@ bare command above does not give it, and each has a script that supplies it:
 
 | Machine | Needs | Script |
 |---|---|---|
+| `cnuas-rmc` | UART6 wired to the Renode shelf's RS-485 listener, which means a sixth `-serial` | [`../scripts/run-rmc.sh`](../scripts/run-rmc.sh) |
 
 On `cnuas-rmc` the shelf readings then appear under
 `/redfish/v1/Chassis/chassis/Sensors`, 56 of them, without any manual step:
