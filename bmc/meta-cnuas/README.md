@@ -157,7 +157,9 @@ bare command above does not give it, and each has a script that supplies it:
 
 | Machine | Needs | Script |
 |---|---|---|
+| `cnuas-sled` | A blade on the power pins, over QMP | [`../scripts/run-sled.sh`](../scripts/run-sled.sh) |
 | `cnuas-rmc` | UART6 wired to the Renode shelf's RS-485 listener, which means a sixth `-serial` | [`../scripts/run-rmc.sh`](../scripts/run-rmc.sh) |
+| `cnuas-tor` | A PCA9548 on I2C bus 4, or the mux driver's probe fails and the eight cage busses never register, plus a `cmis-module` in each cage | [`../scripts/run-tor.sh`](../scripts/run-tor.sh) |
 
 On `cnuas-rmc` the shelf readings then appear under
 `/redfish/v1/Chassis/chassis/Sensors`, 56 of them, without any manual step:
