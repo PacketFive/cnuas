@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cnuas-facility"
+version = "0.1.0"
+description = "Procedural OpenUSD twin of a hyperscale AI datacenter campus for the Cnuas Virtual AI HPC Infrastructure"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Packet Five Networks" }]
+dependencies = [
+    "usd-core>=24.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+cnuas-facility = "cnuas_facility.cli:main"
+
+[project.urls]
+Homepage = "https://cnuas.io"
+Documentation = "https://cnuas.io/docs/"
+Source = "https://github.com/PacketFive/cnuas"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cnuas_facility"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
