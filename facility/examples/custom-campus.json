@@ -1,0 +1,107 @@
+{
+  "name": "ExampleAIWest",
+  "label": "Example AI West Campus",
+  "site_w": 700.0,
+  "site_d": 500.0,
+  "pue": 1.2,
+  "road_width_m": 9.0,
+  "loop_road_inset_m": 40.0,
+  "service_spine_x_m": 300.0,
+  "rack_types": [
+    {
+      "name": "CustomAI80kW",
+      "label": "Custom 80 kW direct-to-chip AI rack",
+      "width_m": 0.6,
+      "depth_m": 1.2,
+      "height_m": 2.2,
+      "power_kw": 80.0,
+      "cooling": "dtc",
+      "note": "Example user-defined rack; replace with the selected platform."
+    }
+  ],
+  "buildings": [
+    {
+      "name": "DC1",
+      "label": "DC1, first-phase AI building",
+      "shape": "I",
+      "origin_x": 70.0,
+      "origin_y": 100.0,
+      "halls_per_wing": 2,
+      "hall": {
+        "name": "DH",
+        "rows": 3,
+        "racks_per_row": 8,
+        "rack_type": "CustomAI80kW",
+        "width_m": 40.0,
+        "depth_m": 28.0,
+        "detailed": false,
+        "cnuas_racks": 0
+      },
+      "wing_depth_m": 38.0,
+      "spine_width_m": 32.0,
+      "wing_gap_m": 45.0,
+      "detailed_hall": "DH1",
+      "cnuas_racks": 2
+    }
+  ],
+  "lakes": [
+    {
+      "name": "RetentionPond",
+      "cx": 560.0,
+      "cy": 400.0,
+      "rx": 60.0,
+      "ry": 30.0,
+      "rotation_deg": 0.0
+    }
+  ],
+  "groves": [
+    {
+      "name": "NorthScreen",
+      "x": 50.0,
+      "y": 410.0,
+      "w": 240.0,
+      "d": 30.0,
+      "density": 0.006
+    }
+  ],
+  "yards": [
+    {
+      "name": "GeneratorYardDC1",
+      "label": "DC1 N+1 standby generation",
+      "kind": "generators",
+      "x": 350.0,
+      "y": 100.0,
+      "w": 200.0,
+      "d": 60.0,
+      "count": "auto",
+      "item": "Generator",
+      "rows": 2,
+      "building": "DC1"
+    },
+    {
+      "name": "CoolingYardDC1",
+      "label": "DC1 heat rejection yard",
+      "kind": "cooling",
+      "x": 350.0,
+      "y": 200.0,
+      "w": 180.0,
+      "d": 60.0,
+      "count": "auto",
+      "item": "IndirectEvapCooler",
+      "rows": 2,
+      "building": "DC1"
+    },
+    {
+      "name": "Substation",
+      "label": "Utility substation",
+      "kind": "substation",
+      "x": 350.0,
+      "y": 300.0,
+      "w": 150.0,
+      "d": 80.0,
+      "count": 0,
+      "item": "",
+      "rows": 1
+    }
+  ]
+}
