@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cnuas Rack UI</title>
+<style>
+:root {
+  --bg: #0b0f14;
+  --panel: #141b23;
+  --panel2: #1b242e;
+  --line: #26323f;
+  --text: #e6edf3;
+  --dim: #8b9bab;
+  --accent: #4cc2ff;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --bad: #f85149;
+  --psu: #2ea043;
+  --bbu: #a371f7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+header {
+  padding: 16px 24px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(180deg, #121a22, #0b0f14);
+}
+header h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+header .sub { color: var(--dim); font-size: 13px; }
+header .live { color: var(--dim); font-size: 12px; }
+header .nav { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 12px;
+  cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+dialog#about {
+  background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0; max-width: 620px; width: calc(100% - 32px);
+}
+dialog#about::backdrop { background: rgba(0,0,0,.6); }
+dialog#about .head {
+  padding: 18px 22px 12px; border-bottom: 1px solid var(--line);
+}
+dialog#about .head h2 { margin: 0 0 4px; font-size: 18px; }
+dialog#about .head p { margin: 0; color: var(--dim); font-size: 13px; }
+dialog#about .body { padding: 16px 22px 20px; }
+dialog#about h3 {
+  margin: 16px 0 6px; font-size: 11px; letter-spacing: .8px;
+  text-transform: uppercase; color: var(--dim);
+}
+dialog#about h3:first-child { margin-top: 0; }
+dialog#about a { color: var(--accent); }
+dialog#about ul { margin: 0; padding-left: 18px; }
+dialog#about li { margin: 2px 0; }
+dialog#about .pairs { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+dialog#about .pairs span:nth-child(odd) { color: var(--dim); }
+dialog#about .foot {
+  padding: 12px 22px 18px; display: flex; justify-content: flex-end;
+}
+dialog#about .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+dialog#about .chip {
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 12px; color: var(--dim);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+       background: var(--ok); margin-right: 6px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+main { padding: 20px 24px 48px; display: grid; gap: 20px;
+       grid-template-columns: minmax(340px, 480px) 1fr; align-items: start; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.card > h2 { margin: 0; padding: 12px 16px; font-size: 13px; font-weight: 600;
+             letter-spacing: .6px; text-transform: uppercase; color: var(--dim);
+             border-bottom: 1px solid var(--line); }
+.card > .body { padding: 16px; }
+.stack { display: grid; gap: 20px; }
+.card.wide { grid-column: 1 / -1; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.kpi .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.kpi .n { color: var(--dim); font-size: 11px; margin-top: 4px; }
+.racks { overflow-x: auto; }
+/* Drawn at its natural size rather than stretched to the card, so the units
+   and their labels stay the size the elevation was designed at. */
+.racks svg { display: block; margin: 0 auto; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+th { color: var(--dim); font-weight: 500; font-size: 11px;
+     text-transform: uppercase; letter-spacing: .5px; }
+tr:last-child td { border-bottom: none; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 20px; font-size: 11px;
+       border: 1px solid var(--line); background: var(--panel2); }
+.tag.ib { color: #7ee787; border-color: #235c30; background: #101f14; }
+.tag.eth { color: #79c0ff; border-color: #1f4a5c; background: #0f1e28; }
+.tag.ok { color: var(--ok); border-color: #235c30; background: #101f14; }
+.tag.bad { color: var(--bad); border-color: #5c2323; background: #23100f; }
+.note { color: var(--dim); font-size: 12px; margin-top: 10px; }
+.err { color: var(--warn); font-size: 12px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cnuas Rack UI</h1>
+  <span class="sub">Open Rack v3 emulation, live telemetry</span>
+  <span class="nav">
+    <a class="btn" href="/calculator">Power and sizing calculator</a>
+    <button class="btn" id="aboutBtn" type="button">About</button>
+    <span class="live"><span class="dot"></span><span id="clock">connecting</span></span>
+  </span>
+</header>
+
+<dialog id="about">
+  <div class="head">
+    <h2 id="aboutTitle">Cnuas</h2>
+    <p id="aboutTagline"></p>
+  </div>
+  <div class="body" id="aboutBody"></div>
+  <div class="foot"><button class="btn" id="aboutClose" type="button">Close</button></div>
+</dialog>
+
+<main>
+  <div class="card wide">
+    <h2>Rack elevation</h2>
+    <div class="body"><div class="racks" id="racks"></div></div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <h2>Battery backup</h2>
+      <div class="body"><div id="bbu"></div></div>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="card">
+      <h2>Power</h2>
+      <div class="body">
+        <div class="kpis" id="power"></div>
+        <div class="note" id="power-basis"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Power shelf, Modbus RTU over RS-485</h2>
+      <div class="body" id="psu"></div>
+    </div>
+    <div class="card">
+      <h2>Accelerators</h2>
+      <div class="body" id="gpu"></div>
+    </div>
+    <div class="card">
+      <h2>Fabric</h2>
+      <div class="body" id="fabric"></div>
+    </div>
+    <div class="card">
+      <h2>Control plane</h2>
+      <div class="body" id="health"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------------------------------------------------------------------------
+// Rack elevation, drawn in the same visual language as the Cnuas two-rack
+// diagram in the documentation: ORv3 frames, per-unit status indicators,
+// coloured port stubs for the two fabrics, and an inter-TOR cable between
+// racks. Everything that can be measured is measured.
+// ---------------------------------------------------------------------------
+
+const RACK_W = 380, UNIT_X = 10, UNIT_W = 360;
+const GREEN = "#22c55e", GREY = "#9ca3af", AMBER = "#f59e0b", RED = "#ef4444";
+
+function svgUnit(y, h, title, titleFill, sub, led, stubs) {
+  let s = `<rect x="${UNIT_X}" y="${y}" width="${UNIT_W}" height="${h}" `
+        + `fill="url(#bezel)" stroke="#000" rx="3"/>`
+        + `<text x="20" y="${y + 18}" fill="${titleFill}" font-weight="700">${esc(title)}</text>`;
+  if (sub) s += `<text x="20" y="${y + 29}" fill="#9ca3af" font-size="9">${esc(sub)}</text>`;
+  if (led) s += `<circle cx="355" cy="${y + 16}" r="3" fill="${led}"/>`;
+  for (const st of (stubs || [])) {
+    s += `<rect x="${st.x}" y="${y + h - 10}" width="10" height="5" fill="${st.fill}" rx="1"/>`;
+  }
+  return s;
+}
+
+// The elevation is sized from what is actually on the segment, so a rack
+// with fewer populated sleds does not leave a gap above its power shelf.
+function rackLayout(d) {
+  const ports = (d.switch_ports && d.switch_ports.available) ? d.switch_ports.ports : [];
+  const fabric = ports.filter(p => p.role === "FABRIC");
+  const perRack = Math.max(1, Math.ceil(fabric.length / Math.max(1, d.racks)));
+  const shelfY = 30 + 3 * 36 + perRack * 38 + 44;
+  return { ports, fabric, perRack, shelfY, height: shelfY + 74 };
+}
+
+function rackSvg(index, d) {
+  const shelf = d.shelf;
+  const shelfRack = (shelf.available && shelf.racks) ? shelf.racks[index] : null;
+  const psus = shelfRack ? shelfRack.psus : [];
+  const bbus = shelfRack ? shelfRack.bbus : [];
+  const layout = rackLayout(d);
+  const ports = layout.ports;
+  const fabricPorts = layout.fabric;
+  const health = {};
+  for (const c of (d.health.components || [])) health[c.name] = c.available;
+
+  // Feed state comes from the shelf's control channel, so a rack riding
+  // through on batteries or shed is visible on the elevation itself.
+  const ps = (d.power_state && d.power_state.available)
+    ? d.power_state.racks[index] : null;
+  const feed = !ps ? { label: "", fill: "#6b7280" }
+    : ps.state === "utility"
+      ? { label: "utility feed", fill: "#22c55e" }
+      : ps.state === "battery"
+        ? { label: `on batteries \u00b7 ${ps.soc.toFixed(0)}%`, fill: "#f59e0b" }
+        : { label: `shed at ${ps.soc.toFixed(0)}%`, fill: "#ef4444" };
+
+  const letter = String.fromCharCode(65 + index);
+  const swLed = health.cnuasswitch ? GREEN : RED;
+  const lkLed = health.cnuaslink ? GREEN : RED;
+
+  let y = 30, s = "";
+  s += `<rect x="0" y="0" width="${RACK_W}" height="${layout.height}" fill="url(#chassis)" `
+     + `stroke="#000" stroke-width="2" rx="6"/>`
+     + `<rect x="10" y="8" width="360" height="14" fill="#111" rx="2"/>`
+     + `<text x="16" y="19" fill="#999" font-size="10">`
+     + `Cnuas-R${index + 1} \u00b7 ORv3 \u00b7 24 OU</text>`
+     + `<text x="364" y="19" text-anchor="end" fill="${feed.fill}" `
+     + `font-size="10" font-weight="700">${feed.label}</text>`;
+
+  s += svgUnit(y, 32, `CnuasSwitch ${letter} \u00b7 cnuas-vswitchd`, "#dbeafe",
+               `TOR \u00b7 ${ports.length} ports \u00b7 DCB \u00b7 FDB-learning`, swLed,
+               [{ x: index === 0 ? 338 : 22, fill: "#fde047" }]);
+  y += 36;
+  s += svgUnit(y, 32, `CnuasLink ${letter} \u00b7 cnuasgpu-link-switchd`, "#fbcfe8",
+               "rack-local GPU peer fabric", lkLed, []);
+  y += 36;
+  s += svgUnit(y, 32, `Mgmt host \u00b7 ${esc(d.host.hostname || "cnuas")}`, "#fde68a",
+               `runs CnuasSwitch ${letter} + CnuasLink ${letter} daemons`,
+               d.health.status === "ok" ? GREEN : AMBER, []);
+
+  // Sleds. A sled is lit when an endpoint is attached to its fabric port,
+  // and its port stubs light when the frame counters are moving.
+  y += 38;
+  const gpus = (d.gpus && d.gpus.devices) ? d.gpus.devices.length : 0;
+  // The fabric's ports are divided between the racks rather than drawn on
+  // both, so no port appears twice on the elevation.
+  const perRack = layout.perRack;
+  const mine = fabricPorts.slice(index * perRack, (index + 1) * perRack);
+  const slots = perRack;
+  for (let i = 0; i < slots; i++) {
+    const port = mine[i];
+    const up = port && port.link_state === "UP";
+    const rate = port ? (port.frames_per_s || 0) : 0;
+    const moving = rate > 0;
+
+    const mac = port ? port.mac : "";
+    const traffic = moving ? ` \u00b7 ${Math.round(rate)} frame/s` : "";
+    const detail = up
+      ? `${mac} \u00b7 attached${gpus ? " \u00b7 " + gpus + "x CnuasGPU" : ""}${traffic}`
+      : `${mac || "no port"} \u00b7 no endpoint attached`;
+    const stubs = up
+      ? [{ x: 305, fill: moving ? "#93c5fd" : "#3b82f6" },
+         { x: 320, fill: "#ec4899" }]
+      : [];
+    s += svgUnit(y, 34, `sled-${letter.toLowerCase()}${i}`,
+                 up ? "#e5e7eb" : "#9ca3af", detail, up ? GREEN : GREY, stubs);
+    y += 38;
+  }
+
+  // Power shelf, drawn from the shelf the BMC reads rather than a fixed
+  // pair of supplies.
+  const shelfY = layout.shelfY;
+  s += `<rect x="10" y="${shelfY - 40}" width="360" height="34" fill="none" `
+     + `stroke="#333" stroke-dasharray="4 3" rx="3"/>`
+     + `<text x="190" y="${shelfY - 18}" text-anchor="middle" fill="#6b7280" `
+     + `font-size="9" font-style="italic">cable management</text>`;
+
+  const outKw = shelfRack ? (shelfRack.output_w / 1000).toFixed(2) : "0.00";
+  const addr = psus.length
+    ? `0x${psus[0].unit.toString(16)}-0x${psus[psus.length - 1].unit.toString(16)}`
+    : "no slots";
+  s += `<rect x="10" y="${shelfY}" width="360" height="62" fill="url(#bezel)" `
+     + `stroke="#000" rx="3"/>`
+     + `<text x="20" y="${shelfY + 24}" fill="#a3e635" font-weight="700">`
+     + `Power \u00b7 ${psus.length}x PSU (N+1) \u00b7 ${outKw} kW</text>`
+     + `<text x="350" y="${shelfY + 24}" text-anchor="end" fill="#6b7280" `
+     + `font-size="9">${addr}</text>`;
+  psus.forEach((psu, i) => {
+    const cx = 25 + i * 58;
+    const led = psu.output_w > 1 ? GREEN : AMBER;
+    s += `<circle cx="${cx}" cy="${shelfY + 44}" r="4" fill="${led}"/>`
+       + `<text x="${cx + 8}" y="${shelfY + 48}" fill="#a3e635" font-size="9">`
+       + `${Math.round(psu.output_w)}W</text>`;
+  });
+  bbus.forEach((bbu, i) => {
+    const cx = 25 + i * 58;
+    const led = bbu.soc >= 99 ? GREEN : (bbu.soc >= 50 ? AMBER : RED);
+    s += `<circle cx="${cx}" cy="${shelfY + 57}" r="3" fill="${led}"/>`
+       + `<text x="${cx + 8}" y="${shelfY + 60}" fill="#7dd3fc" font-size="8">`
+       + `BBU ${Math.round(bbu.soc)}%</text>`;
+  });
+
+  return `<g transform="translate(${20 + index * 420}, 70)">${s}</g>`;
+}
+
+function racksSvg(d) {
+  const n = d.racks;
+  const width = 20 + n * 420;
+  const rackH = rackLayout(d).height;
+  const ly = 70 + rackH + 36;
+  // Drawn at its natural size and then presented 15% larger, so the
+  // elevation reads across a room without the type reflowing.
+  const zoom = 1.15;
+  let s = `<svg viewBox="0 0 ${width} ${ly + 24}" width="${width * zoom}" `
+        + `height="${(ly + 24) * zoom}" `
+        + `font-family="Inter, Segoe UI, sans-serif" font-size="11">`
+        + `<defs>`
+        + `<linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">`
+        + `<stop offset="0%" stop-color="#3a3a3a"/>`
+        + `<stop offset="100%" stop-color="#1f1f1f"/></linearGradient>`
+        + `<linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">`
+        + `<stop offset="0%" stop-color="#2a2a2a"/>`
+        + `<stop offset="100%" stop-color="#101010"/></linearGradient>`
+        + `</defs>`;
+
+  s += `<text x="${width / 2}" y="24" text-anchor="middle" fill="#9fb0c0" `
+     + `font-size="11" font-weight="700">inter-TOR fabric link (RoCE/IB)</text>`;
+
+  for (let i = 0; i < n; i++) s += rackSvg(i, d);
+
+  // The inter-TOR cable, drawn only when there is a second rack to reach.
+  if (n > 1) {
+    // The stubs sit at local (338, 55) and (22, 55) inside racks that are
+    // translated to y = 70, so the cable is anchored at y = 125.
+    const x1 = 20 + 348, x2 = 20 + 420 + 22, y = 125;
+    s += `<path d="M ${x1},${y} C ${x1 + 30},${y - 40} ${x2 - 30},${y - 40} ${x2},${y}" `
+       + `fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>`;
+  }
+
+  // Legend, in the same terms as the documentation diagram.
+  const items = [
+    ["#3b82f6", "CnuasSwitch (RoCE/IB) port"],
+    ["#ec4899", "CnuasLink (GPU peer) port"],
+    ["#fde047", "Inter-TOR fabric port"],
+  ];
+  let lx = 24;
+  for (const [fill, label] of items) {
+    s += `<rect x="${lx}" y="${ly - 8}" width="14" height="6" fill="${fill}" rx="1"/>`
+       + `<text x="${lx + 20}" y="${ly - 2}" fill="#9fb0c0" font-size="10">${label}</text>`;
+    lx += 200;
+  }
+  s += `<circle cx="${lx + 4}" cy="${ly - 5}" r="4" fill="${GREEN}"/>`
+     + `<text x="${lx + 14}" y="${ly - 2}" fill="#9fb0c0" font-size="10">active</text>`
+     + `<circle cx="${lx + 64}" cy="${ly - 5}" r="4" fill="${GREY}"/>`
+     + `<text x="${lx + 74}" y="${ly - 2}" fill="#9fb0c0" font-size="10">idle</text>`;
+
+  return s + `</svg>`;
+}
+
+function render(d) {
+  $("clock").textContent = new Date(d.timestamp * 1000).toLocaleTimeString();
+
+  const shelf = d.shelf, p = d.power;
+
+  // Rack elevations
+  $("racks").innerHTML = racksSvg(d);
+
+  // Power KPIs
+  const eff = shelf.available && shelf.input_w
+    ? (shelf.output_w / shelf.input_w * 100).toFixed(1) : "0.0";
+  $("power").innerHTML = `
+    <div class="kpi"><div class="l">Rack input</div>
+      <div class="v">${(p.per_rack_w/1000).toFixed(2)} kW</div>
+      <div class="n">drawn from the facility feed</div></div>
+    <div class="kpi"><div class="l">Rack output</div>
+      <div class="v">${shelf.available ? (shelf.output_w/1000).toFixed(2) : "0.00"} kW</div>
+      <div class="n">delivered to the busbar</div></div>
+    <div class="kpi"><div class="l">Conversion efficiency</div>
+      <div class="v">${eff} %</div>
+      <div class="n">reported by the shelf firmware</div></div>
+    <div class="kpi"><div class="l">Measured total</div>
+      <div class="v">${(p.measured_total_w/1000).toFixed(2)} kW</div>
+      <div class="n">${d.racks} emulated rack(s)</div></div>
+    <div class="kpi"><div class="l">Rack utilisation</div>
+      <div class="v">${(p.utilisation*100).toFixed(0)} %</div>
+      <div class="n">of a ${(p.rated_w/d.racks/1000).toFixed(1)} kW rack rating</div></div>
+    <div class="kpi"><div class="l">Campus projection</div>
+      <div class="v">${p.campus_projected_mw.toFixed(1)} MW</div>
+      <div class="n">${p.campus_racks} racks at this utilisation,
+        against a ${p.campus_design_mw} MW design envelope</div></div>`;
+  $("power-basis").textContent = "Basis: " + p.basis + ".";
+
+  // PSU table
+  if (!shelf.available) {
+    $("psu").innerHTML = `<div class="err">Power shelf unreachable. ${esc(shelf.detail)}</div>`;
+  } else {
+    let rows = shelf.psus.map(x => `<tr>
+        <td><code>0x${x.unit.toString(16)}</code></td><td>${esc(x.model)}</td>
+        <td>${x.output_w.toFixed(0)} W</td><td>${x.input_w.toFixed(0)} W</td>
+        <td>${x.efficiency.toFixed(1)} %</td></tr>`).join("");
+    $("psu").innerHTML = `<table><thead><tr>
+        <th>Address</th><th>Model</th><th>Output</th><th>Input</th><th>Efficiency</th>
+      </tr></thead><tbody>${rows}</tbody></table>
+      <div class="note">Transport: ${esc(shelf.transport)}. Addresses are the ORv3
+        multi-drop unit identifiers, so every PSU shares one RS-485 segment.</div>`;
+
+    let brows = shelf.bbus.map(x => `<tr>
+        <td><code>0x${x.unit.toString(16)}</code></td><td>${esc(x.model)}</td>
+        <td>${x.soc.toFixed(0)} %</td><td>${x.volts.toFixed(2)} V</td>
+        <td>${x.temp_c.toFixed(1)} C</td></tr>`).join("");
+    $("bbu").innerHTML = `<table><thead><tr>
+        <th>Address</th><th>Model</th><th>Charge</th><th>Pack</th><th>Temp</th>
+      </tr></thead><tbody>${brows}</tbody></table>`;
+  }
+
+  // Accelerators
+  const g = d.gpus;
+  if (!g.available) {
+    $("gpu").innerHTML = `<div class="err">${esc(g.detail)}</div>`;
+  } else if (!g.devices.length) {
+    $("gpu").innerHTML = `<div class="note">No accelerators present.</div>`;
+  } else {
+    let rows = g.devices.map((x, i) => {
+      const total = x["memory.total"] ?? x.devmem_size ?? 0;
+      const used = x["memory.used"] ?? x.devmem_used ?? 0;
+      const sms = x.sm_count ?? 0, lanes = x.lanes_per_sm ?? 0;
+      return `<tr><td>${x.index ?? i}</td>
+        <td>${esc(x.name ?? ("CnuasGPU " + i))}</td>
+        <td>${sms} x ${lanes}</td>
+        <td>${used} / ${total} MiB</td></tr>`;
+    }).join("");
+    $("gpu").innerHTML = `<table><thead><tr>
+        <th>Index</th><th>Name</th><th>SMs x lanes</th><th>Memory</th>
+      </tr></thead><tbody>${rows}</tbody></table>
+      <div class="note">Reported by the ${esc(g.source)}. A lane is one
+        single precision element of a vector register and an SM is a unit of
+        independent scheduling, so the geometry is the one the selected
+        compute backend executes with.</div>`;
+  }
+
+  // Fabric
+  const f = d.fabric;
+  if (!f.available) {
+    $("fabric").innerHTML = `<div class="err">${esc(f.detail)}</div>`;
+  } else if (!f.devices.length) {
+    $("fabric").innerHTML = `<div class="note">No RDMA devices present.</div>`;
+  } else {
+    let rows = f.devices.map(x => {
+      const eth = /ethernet/i.test(x.link_layer);
+      const ports = x.ports.map(pt => {
+        const up = /ACTIVE/i.test(pt.state);
+        return `<span class="tag ${up ? 'ok' : 'bad'}">p${pt.port} ${esc(pt.state.replace(/^\d+:\s*/, ''))}</span>`;
+      }).join(" ");
+      const rate = x.ports.map(pt => pt.rate).filter(Boolean)[0] || "";
+      return `<tr><td><code>${esc(x.name)}</code></td>
+        <td><span class="tag ${eth ? 'eth' : 'ib'}">${esc(x.link_layer)}</span></td>
+        <td>${ports}</td><td>${esc(rate)}</td></tr>`;
+    }).join("");
+    $("fabric").innerHTML = `<table><thead><tr>
+        <th>Device</th><th>Link layer</th><th>Ports</th><th>Rate</th>
+      </tr></thead><tbody>${rows}</tbody></table>
+      <div class="note">InfiniBand ports carry a LID assigned by a subnet manager.
+        RoCE ports carry a GID and are reached over UDP port 4791.</div>`;
+  }
+
+  // Health
+  const h = d.health;
+  if (!h.available) {
+    $("health").innerHTML = `<div class="err">${esc(h.detail)}</div>`;
+  } else {
+    let rows = h.components.map(c => `<tr><td><code>${esc(c.name)}</code></td>
+        <td><span class="tag ${c.available ? 'ok' : 'bad'}">${c.available ? 'up' : 'down'}</span></td>
+        <td style="color:var(--dim)">${esc(c.detail)}</td></tr>`).join("");
+    const host = d.host.available
+      ? `<div class="note">Host <code>${esc(d.host.hostname)}</code>,
+         ${d.host.cpus} CPUs, load ${d.host.load[0].toFixed(2)},
+         memory ${d.host.mem_used_gb} of ${d.host.mem_total_gb} GB.</div>` : "";
+    $("health").innerHTML = `<table><tbody>${rows}</tbody></table>${host}`;
+  }
+}
+
+async function tick() {
+  try {
+    const r = await fetch("/api/rack", { cache: "no-store" });
+    render(await r.json());
+  } catch (e) {
+    $("clock").textContent = "reconnecting";
+  }
+}
+tick();
+setInterval(tick, 2000);
+
+// --- About ---------------------------------------------------------------
+
+let aboutLoaded = false;
+
+async function loadAbout() {
+  if (aboutLoaded) return;
+  const r = await fetch("/api/about", { cache: "no-store" });
+  const a = await r.json();
+  $("aboutTitle").textContent = a.product;
+  $("aboutTagline").textContent = a.tagline;
+  const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+  $("aboutBody").innerHTML = `
+    <h3>Author</h3>
+    <div class="pairs">
+      <span>Name</span><span>${esc(a.author.name)}</span>
+      <span>Contact</span><span><a href="mailto:${esc(a.author.email)}">${esc(a.author.email)}</a></span>
+    </div>
+    <h3>Published by</h3>
+    <div class="pairs">
+      <span>Organisation</span><span>${esc(a.organisation.name)}</span>
+      <span>Web</span><span>${link(a.organisation.url, a.organisation.url.replace(/^https?:\/\//, ""))}</span>
+      <span>Project</span><span>${link(a.project.url, a.project.url.replace(/^https?:\/\//, ""))}</span>
+      <span>Licence</span><span>${esc(a.licence)}</span>
+    </div>
+    <h3>Components</h3>
+    <ul>${a.components.map(c =>
+      `<li><code>${esc(c.name)}</code> <span style="color:var(--dim)">${esc(c.role)}</span></li>`).join("")}</ul>
+    <h3>Built on</h3>
+    <div class="chips">${a.built_on.map(b =>
+      `<span class="chip">${link(b.url, b.name)}</span>`).join("")}</div>`;
+  aboutLoaded = true;
+}
+
+$("aboutBtn").addEventListener("click", async () => {
+  await loadAbout();
+  $("about").showModal();
+});
+$("aboutClose").addEventListener("click", () => $("about").close());
+
+if (location.hash === "#about") {
+  loadAbout().then(() => $("about").showModal());
+}
+</script>
+</body>
+</html>
