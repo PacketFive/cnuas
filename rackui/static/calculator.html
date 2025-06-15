@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cnuas power and sizing calculator</title>
+<style>
+:root {
+  --bg: #0b0f14;
+  --panel: #141b23;
+  --panel2: #1b242e;
+  --line: #26323f;
+  --text: #e6edf3;
+  --dim: #8b9bab;
+  --accent: #4cc2ff;
+  --ok: #3fb950;
+  --warn: #d29922;
+  --bad: #f85149;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+header {
+  padding: 16px 24px; border-bottom: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(180deg, #121a22, #0b0f14);
+}
+header h1 { margin: 0; font-size: 20px; letter-spacing: .3px; }
+header .sub { color: var(--dim); font-size: 13px; }
+header .nav { margin-left: auto; display: flex; gap: 10px; }
+.btn {
+  background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 12px; font: inherit; font-size: 12px;
+  cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+main { padding: 20px 24px 56px; display: grid; gap: 20px; max-width: 1500px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  overflow: hidden;
+}
+.card > h2 {
+  margin: 0; padding: 12px 16px; font-size: 12px; letter-spacing: .8px;
+  text-transform: uppercase; color: var(--dim);
+  border-bottom: 1px solid var(--line); background: var(--panel2);
+}
+.card > .body { padding: 16px; }
+.split { display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 20px; }
+@media (max-width: 1080px) { .split { grid-template-columns: 1fr; } }
+.field { margin-bottom: 14px; }
+.field label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; margin-bottom: 4px;
+}
+.field label .val { color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=number], select {
+  width: 100%; background: var(--panel2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
+  font: inherit; font-size: 13px;
+}
+.hint { color: var(--dim); font-size: 12px; margin: -8px 0 14px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile {
+  background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 8px; padding: 12px 14px;
+}
+.tile .k { color: var(--dim); font-size: 11px; letter-spacing: .6px; text-transform: uppercase; }
+.tile .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.tile .n { color: var(--dim); font-size: 12px; }
+.tile.hero .v { color: var(--accent); }
+.tile.warn { border-color: var(--warn); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--dim); font-weight: 500; font-size: 11px;
+     letter-spacing: .6px; text-transform: uppercase; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--dim); font-size: 12px; margin-top: 12px; }
+.bar { height: 10px; border-radius: 5px; background: var(--panel2); display: flex;
+       overflow: hidden; margin: 10px 0 6px; }
+.bar span { display: block; height: 100%; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block;
+            margin-right: 5px; vertical-align: -1px; }
+code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+h3 { margin: 18px 0 8px; font-size: 12px; letter-spacing: .8px;
+     text-transform: uppercase; color: var(--dim); }
+h3:first-child { margin-top: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Power and sizing calculator</h1>
+  <span class="sub">What a datacentre draws, and what it takes to emulate one</span>
+  <span class="nav"><a class="btn" href="/">Back to the Rack UI</a></span>
+</header>
+
+<main>
+
+<div class="card">
+  <h2>Facility power</h2>
+  <div class="body split">
+    <div>
+      <div class="field">
+        <label>Data halls <span class="val" id="v_halls">4</span></label>
+        <input type="range" id="halls" min="1" max="40" value="4">
+      </div>
+      <div class="field">
+        <label>Racks per hall <span class="val" id="v_rph">240</span></label>
+        <input type="range" id="rph" min="10" max="600" step="10" value="240">
+      </div>
+      <div class="field">
+        <label>Rack type</label>
+        <select id="rackType"></select>
+      </div>
+      <p class="hint" id="rackNote"></p>
+      <div class="field">
+        <label>Rack utilisation <span class="val" id="v_util">85%</span></label>
+        <input type="range" id="util" min="10" max="100" value="85">
+      </div>
+      <p class="hint">The fraction of design power a rack actually draws. A
+      training fleet sits high and flat; an inference fleet does not.</p>
+      <div class="field">
+        <label>Cooling</label>
+        <select id="cooling">
+          <option value="air">Air, hot and cold aisle</option>
+          <option value="rdhx">Rear door heat exchanger</option>
+          <option value="dtc" selected>Direct to chip liquid</option>
+          <option value="immersion">Immersion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><input type="checkbox" id="pueAuto" checked>
+          Take the PUE from the cooling approach</label>
+      </div>
+      <div class="field">
+        <label>Design PUE <span class="val" id="v_pue">1.15</span></label>
+        <input type="range" id="pue" min="105" max="200" value="115" disabled>
+      </div>
+      <p class="hint">Clear the box to state a PUE the site is designed to
+      rather than the one its cooling implies.</p>
+      <div class="field">
+        <label>Ancillary load, offices and telecommunications rooms (kW)</label>
+        <input type="number" id="anc" min="0" step="50" value="500">
+      </div>
+    </div>
+
+    <div>
+      <div class="tiles">
+        <div class="tile hero"><div class="k">Total facility</div>
+          <div class="v" id="o_total">-</div><div class="n">at the utility feed</div></div>
+        <div class="tile"><div class="k">IT load</div>
+          <div class="v" id="o_it">-</div><div class="n" id="o_racks">-</div></div>
+        <div class="tile hero"><div class="k">Design PUE</div>
+          <div class="v" id="o_pue">-</div><div class="n" id="o_pue_src">-</div></div>
+        <div class="tile"><div class="k">Efficiency, DCiE</div>
+          <div class="v" id="o_dcie">-</div><div class="n" id="o_dcie_n">-</div></div>
+        <div class="tile"><div class="k">Heat rejected</div>
+          <div class="v" id="o_heat">-</div><div class="n">all IT power leaves as heat</div></div>
+      </div>
+
+      <div class="bar" id="o_bar"></div>
+      <div class="legend">
+        <span><i style="background:#4cc2ff"></i>IT</span>
+        <span><i style="background:#3fb950"></i>Mechanical</span>
+        <span><i style="background:#d29922"></i>Electrical loss</span>
+        <span><i style="background:#a371f7"></i>Other</span>
+        <span><i style="background:#8b9bab"></i>Ancillary</span>
+      </div>
+
+      <h3>Where the power goes</h3>
+      <table><tbody id="o_break"></tbody></table>
+
+      <h3>Plant that follows from it</h3>
+      <table><tbody id="o_plant"></tbody></table>
+
+      <h3>Efficiency</h3>
+      <table><tbody id="o_eff"></tbody></table>
+
+      <p class="note">Facility power is IT power multiplied by PUE, and heat
+      rejection duty is taken as equal to the IT load. Design PUE is the
+      figure the cooling approach implies; effective PUE is what the site
+      achieves once the ancillary load is counted, so the two differ whenever
+      there is load that is neither equipment nor cooling. Plant counts are N+1 on
+      3 MW generators, 3.5 MW coolers and 2 MW coolant distribution units.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Emulation sizing</h2>
+  <div class="body split">
+    <div>
+      <h3>The machines you have</h3>
+      <div class="grid2">
+        <div class="field">
+          <label>Cores per host</label>
+          <input type="number" id="cores" min="2" step="2" value="64">
+        </div>
+        <div class="field">
+          <label>RAM per host (GiB)</label>
+          <input type="number" id="ram" min="4" step="16" value="512">
+        </div>
+        <div class="field">
+          <label>Disk per host (GiB)</label>
+          <input type="number" id="disk" min="30" step="100" value="4000">
+        </div>
+        <div class="field">
+          <label>Hosts available</label>
+          <input type="number" id="hosts" min="1" step="1" value="1">
+        </div>
+      </div>
+
+      <h3>The rack you want to emulate</h3>
+      <div class="field">
+        <label>Sleds per rack <span class="val" id="v_sleds">8</span></label>
+        <input type="range" id="sleds" min="1" max="8" value="8">
+      </div>
+      <p class="hint">Eight is the ceiling. A Cnuas virtual switch has eight
+      fabric ports, so a rack is eight sleds and a top of rack switch.</p>
+      <div class="grid2">
+        <div class="field">
+          <label>Guest RAM per sled (GiB)</label>
+          <input type="number" id="gram" min="1" step="1" value="4">
+        </div>
+        <div class="field">
+          <label>GPU device memory (GiB)</label>
+          <input type="number" id="devmem" min="0" step="1" value="0.25">
+        </div>
+        <div class="field">
+          <label>vCPUs per sled</label>
+          <input type="number" id="vcpus" min="1" step="1" value="4">
+        </div>
+        <div class="field">
+          <label>Disk per sled (GiB)</label>
+          <input type="number" id="sdisk" min="1" step="1" value="12">
+        </div>
+      </div>
+      <div class="field">
+        <label>vCPU per core <span class="val" id="v_over">4.0</span></label>
+        <input type="range" id="over" min="10" max="80" value="40">
+      </div>
+      <p class="hint">Emulated sleds are idle most of the time, so more than
+      one vCPU per core is normal. Bring it to 1.0 when every sled is expected
+      to be busy at once.</p>
+      <div class="field">
+        <label><input type="checkbox" id="bmcs"> Run OpenBMC on every sled</label>
+      </div>
+      <div class="field">
+        <label>Racks you want <span class="val" id="v_target">100</span></label>
+        <input type="range" id="target" min="1" max="2000" value="100">
+      </div>
+    </div>
+
+    <div>
+      <div class="tiles">
+        <div class="tile hero"><div class="k">Racks per host</div>
+          <div class="v" id="s_rph">-</div><div class="n" id="s_limit">-</div></div>
+        <div class="tile"><div class="k">On the hosts you have</div>
+          <div class="v" id="s_onhand">-</div><div class="n" id="s_sleds">-</div></div>
+        <div class="tile" id="s_hosts_tile"><div class="k">Hosts for the target</div>
+          <div class="v" id="s_hosts">-</div><div class="n" id="s_deliver">-</div></div>
+        <div class="tile"><div class="k">Fleet memory</div>
+          <div class="v" id="s_ram">-</div><div class="n" id="s_cores">-</div></div>
+      </div>
+
+      <h3>What one rack costs</h3>
+      <table><tbody id="s_rack"></tbody></table>
+
+      <h3>What one instance costs before any rack</h3>
+      <table><tbody id="s_inst"></tbody></table>
+
+      <p class="note" id="s_note"></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Joining instances</h2>
+  <div class="body">
+    <p>A single Cnuas instance is bounded by the machine it runs on. Past that
+    point racks are added by adding machines, and the instances are joined
+    through their switch uplinks so the result is one fabric and one
+    datacentre.</p>
+    <p>Each switch carries eight fabric ports for sleds and an uplink port.
+    <code>scripts/demo/uplink_bridge.py</code> carries that uplink to another
+    host over TCP, framing each Ethernet frame with its length so the datagram
+    boundaries survive the byte stream.</p>
+    <table>
+      <thead><tr><th>On the first host</th><th>On the second</th></tr></thead>
+      <tbody><tr>
+        <td><code>uplink_bridge.py --run-dir .demo-run/cnuas --listen 3487</code></td>
+        <td><code>uplink_bridge.py --run-dir .demo-run/cnuas --connect host-a:3487</code></td>
+      </tr></tbody>
+    </table>
+    <p class="note">Learning, flooding and subnet management then run across the
+    join as they do inside one instance. Beyond a handful of instances, join
+    each one to a spine host rather than to every other one, which is the
+    same leaf and spine reasoning that applies to the hardware.</p>
+  </div>
+</div>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 2) => Number(n).toLocaleString(undefined,
+  { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = s => String(s).replace(/[&<>"']/g,
+  c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// --- Facility power ------------------------------------------------------
+
+let rackTypes = [];
+
+async function loadModel() {
+  const r = await fetch("/api/calculator/model", { cache: "no-store" });
+  const m = await r.json();
+  rackTypes = m.rack_types || [];
+  $("rackType").innerHTML = rackTypes.map(t =>
+    `<option value="${esc(t.name)}">${esc(t.label)} &middot; ${t.power_kw} kW</option>`).join("");
+  const gb = rackTypes.findIndex(t => t.name === "GB200_NVL72");
+  if (gb >= 0) $("rackType").selectedIndex = gb;
+  showRackNote();
+}
+
+function showRackNote() {
+  const t = rackTypes.find(t => t.name === $("rackType").value);
+  $("rackNote").textContent = t && t.note ? t.note : "";
+  if (t) {
+    const map = { air: "air", rdhx: "rdhx", dtc: "dtc", immersion: "immersion" };
+    if (map[t.cooling]) $("cooling").value = map[t.cooling];
+  }
+}
+
+async function power() {
+  const auto = $("pueAuto").checked;
+  $("pue").disabled = auto;
+  const pueRaw = auto ? 0 : Number($("pue").value);
+  const q = new URLSearchParams({
+    halls: $("halls").value,
+    racks_per_hall: $("rph").value,
+    rack_type: $("rackType").value,
+    utilisation: (Number($("util").value) / 100).toFixed(2),
+    cooling: $("cooling").value,
+    pue: pueRaw > 0 ? (pueRaw / 100).toFixed(2) : "0",
+    ancillary_kw: $("anc").value || "0",
+  });
+  $("v_halls").textContent = $("halls").value;
+  $("v_rph").textContent = $("rph").value;
+  $("v_util").textContent = $("util").value + "%";
+  $("v_pue").textContent = auto ? "from cooling" : (pueRaw / 100).toFixed(2);
+
+  const r = await fetch("/api/calculator/power?" + q, { cache: "no-store" });
+  const d = await r.json();
+  if (!d.available) return;
+
+  $("o_total").textContent = fmt(d.total_mw, 1) + " MW";
+  $("o_it").textContent = fmt(d.it_mw, 1) + " MW";
+  $("o_racks").textContent = d.racks.toLocaleString() + " racks at "
+    + d.rack_power_kw + " kW";
+  $("o_pue").textContent = fmt(d.pue, 2);
+  const coolingLabel = {
+    air: "hot and cold aisle air",
+    rdhx: "rear door heat exchangers",
+    dtc: "direct to chip liquid",
+    immersion: "immersion",
+  };
+  $("o_pue_src").textContent = d.pue_source === "given"
+    ? "as stated" : "implied by " + (coolingLabel[d.pue_source] || d.pue_source);
+  $("o_dcie").textContent = fmt(d.dcie * 100, 1) + " %";
+  $("o_dcie_n").textContent = "effective PUE " + fmt(d.effective_pue, 2)
+    + ", overhead " + fmt(d.overhead_ratio * 100, 0) + " %";
+  $("o_heat").textContent = fmt(d.heat_mw, 1) + " MW";
+
+  const parts = [
+    ["IT", d.it_mw, "#4cc2ff"],
+    ["Mechanical", d.mechanical_mw, "#3fb950"],
+    ["Electrical loss", d.electrical_mw, "#d29922"],
+    ["Other", d.other_mw, "#a371f7"],
+    ["Ancillary", d.ancillary_mw, "#8b9bab"],
+  ];
+  $("o_bar").innerHTML = parts.map(([, v, c]) =>
+    `<span style="width:${(v / d.total_mw * 100).toFixed(2)}%;background:${c}"></span>`).join("");
+  $("o_break").innerHTML = parts.map(([k, v]) =>
+    `<tr><td>${k}</td><td class="num">${fmt(v, 2)} MW</td>
+     <td class="num" style="color:var(--dim)">${fmt(v / d.total_mw * 100, 1)} %</td></tr>`).join("")
+    + `<tr><td><strong>Total</strong></td>
+       <td class="num"><strong>${fmt(d.total_mw, 2)} MW</strong></td><td></td></tr>`;
+
+  $("o_eff").innerHTML = `
+    <tr><td>Design PUE, from the cooling approach</td>
+        <td class="num">${fmt(d.pue, 2)}</td></tr>
+    <tr><td>Effective PUE, ancillary load included</td>
+        <td class="num">${fmt(d.effective_pue, 2)}</td></tr>
+    <tr><td>DCiE, share of power reaching the equipment</td>
+        <td class="num">${fmt(d.dcie * 100, 1)} %</td></tr>
+    <tr><td>Overhead carried per watt of equipment</td>
+        <td class="num">${fmt(d.overhead_ratio * 100, 0)} %</td></tr>`;
+
+  $("o_plant").innerHTML = `
+    <tr><td>Standby generators, N+1 at 3 MW</td><td class="num">${d.plant.generators}</td></tr>
+    <tr><td>Heat rejection units, N+1 at 3.5 MW</td><td class="num">${d.plant.coolers}</td></tr>
+    <tr><td>Coolant distribution units, N+1 at 2 MW</td><td class="num">${d.plant.cdus || "not used"}</td></tr>
+    <tr><td>Facility power per rack</td><td class="num">${fmt(d.kw_per_rack_facility, 1)} kW</td></tr>`;
+}
+
+// --- Emulation sizing ----------------------------------------------------
+
+async function sizing() {
+  $("v_sleds").textContent = $("sleds").value;
+  $("v_over").textContent = (Number($("over").value) / 10).toFixed(1);
+  $("v_target").textContent = $("target").value;
+
+  const q = new URLSearchParams({
+    cores: $("cores").value || "1",
+    ram_gib: $("ram").value || "1",
+    disk_gib: $("disk").value || "30",
+    hosts_available: $("hosts").value || "1",
+    sleds_per_rack: $("sleds").value,
+    guest_ram_gib: $("gram").value || "1",
+    devmem_gib: $("devmem").value || "0",
+    vcpus: $("vcpus").value || "1",
+    sled_disk_gib: $("sdisk").value || "1",
+    sled_bmcs: $("bmcs").checked ? "true" : "false",
+    oversubscription: (Number($("over").value) / 10).toFixed(1),
+    target_racks: $("target").value,
+  });
+
+  const r = await fetch("/api/calculator/sizing?" + q, { cache: "no-store" });
+  const d = await r.json();
+  if (!d.available) return;
+
+  const cap = d.capacity, fleet = d.fleet;
+  $("s_rph").textContent = cap.racks;
+  $("s_limit").textContent = cap.racks > 0
+    ? cap.limited_by + " runs out first"
+    : "this host cannot carry one rack";
+  $("s_rph").parentElement.classList.toggle("warn", cap.racks === 0);
+
+  $("s_onhand").textContent = d.on_hand.racks.toLocaleString();
+  $("s_sleds").textContent = d.on_hand.sleds.toLocaleString() + " sleds on "
+    + d.on_hand.hosts + " host(s)";
+  $("s_hosts").textContent = fleet.hosts.toLocaleString();
+  $("s_deliver").textContent = fleet.hosts > 0
+    ? fleet.racks_delivered.toLocaleString() + " racks delivered"
+    : "not reachable with this host";
+  $("s_ram").textContent = fleet.total_ram_gib >= 1024
+    ? fmt(fleet.total_ram_gib / 1024, 1) + " TiB"
+    : fmt(fleet.total_ram_gib, 0) + " GiB";
+  $("s_cores").textContent = fleet.total_cores.toLocaleString() + " cores, "
+    + fmt(fleet.total_disk_gib / 1024, 1) + " TiB disk";
+
+  const pr = d.per_rack;
+  $("s_rack").innerHTML = `
+    <tr><td>Sleds</td><td class="num">${pr.sleds}</td></tr>
+    <tr><td>Memory</td><td class="num">${fmt(pr.ram_gib, 1)} GiB</td></tr>
+    <tr><td>vCPUs</td><td class="num">${pr.vcpus}</td></tr>
+    <tr><td>Disk</td><td class="num">${fmt(pr.disk_gib, 0)} GiB</td></tr>`;
+
+  const io = d.instance_overhead;
+  $("s_inst").innerHTML = `
+    <tr><td>Memory, shelf daemon, Rack UI and controller</td>
+        <td class="num">${fmt(io.ram_gib, 1)} GiB</td></tr>
+    <tr><td>Disk, images and build products</td>
+        <td class="num">${fmt(io.disk_gib, 0)} GiB</td></tr>
+    <tr><td>Reserved for the operating system</td>
+        <td class="num">${fmt(io.host_reserve_gib, 0)} GiB</td></tr>`;
+
+  $("s_note").textContent = fleet.hosts > 1
+    ? `Reaching ${fleet.target_racks} racks takes ${fleet.hosts} hosts, each running `
+      + `its own Cnuas instance, joined through their switch uplinks as below.`
+    : "One host carries this. No join is needed.";
+}
+
+for (const id of ["halls", "rph", "util", "pue", "pueAuto", "anc", "cooling"]) {
+  $(id).addEventListener("input", power);
+}
+$("rackType").addEventListener("change", () => { showRackNote(); power(); });
+for (const id of ["cores", "ram", "disk", "hosts", "sleds", "gram", "devmem",
+                  "vcpus", "sdisk", "over", "bmcs", "target"]) {
+  $(id).addEventListener("input", sizing);
+}
+
+loadModel().then(power);
+sizing();
+</script>
+</body>
+</html>
