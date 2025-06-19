@@ -1,0 +1,74 @@
+{
+  "name": "cnuas-analytic",
+  "version": "0.1.0",
+  "description": "Uncalibrated architectural defaults. These values produce deterministic virtual-time estimates, not physical hardware predictions.",
+  "components": {
+    "bmc-rs485": {
+      "fixed_latency_ns": 0.0,
+      "bandwidth_gbps": 1.536e-05,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "ORV3 Modbus RTU at 19200 baud, represented as 15360 payload bit/s for ten serial bits per eight-bit byte."
+    },
+    "cnuasgpu-compute": {
+      "fixed_latency_ns": 0.0,
+      "clock_mhz": 1000.0,
+      "compute_tops": 0.512,
+      "lanes": 16,
+      "resource_mode": "overlap",
+      "evidence": "analytic",
+      "notes": "Illustrative 1 GHz virtual clock over the specified 512 FP32 lanes. This is not a measured throughput."
+    },
+    "cnuasgpu-memory": {
+      "fixed_latency_ns": 500.0,
+      "bandwidth_gbps": 512.0,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "Virtual HBM service profile. Bandwidth is an explicit modelling assumption, not a hardware measurement."
+    },
+    "cnuaslink": {
+      "fixed_latency_ns": 50.0,
+      "bandwidth_gbps": 400.0,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "Illustrative four-lane virtual fabric profile, not a measured physical link."
+    },
+    "cnuasnic": {
+      "fixed_latency_ns": 100.0,
+      "bandwidth_gbps": 100.0,
+      "packet_rate_mpps": 148.8095238095,
+      "resource_mode": "overlap",
+      "evidence": "analytic",
+      "notes": "Illustrative 100 Gbit/s line-rate profile with minimum Ethernet framing. Not a hardware measurement."
+    },
+    "cnuasswitch": {
+      "fixed_latency_ns": 80.0,
+      "bandwidth_gbps": 100.0,
+      "packet_rate_mpps": 148.8095238095,
+      "resource_mode": "overlap",
+      "evidence": "analytic",
+      "notes": "Illustrative cut-through virtual switch profile, not a hardware measurement."
+    },
+    "facility-control": {
+      "fixed_latency_ns": 1000000.0,
+      "packet_rate_mpps": 1e-06,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "One-second telemetry cadence for facility roll-up and OpenUSD attributes."
+    },
+    "guest-cpu-icount-shift0": {
+      "fixed_latency_ns": 0.0,
+      "instruction_rate_mips": 1000.0,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "QEMU icount shift 0 maps one executed guest instruction to one nanosecond of virtual time."
+    },
+    "pcie-gen5-x16": {
+      "fixed_latency_ns": 0.0,
+      "bandwidth_gbps": 504.1230769231,
+      "resource_mode": "serial",
+      "evidence": "analytic",
+      "notes": "32 GT/s by 16 lanes after 128b/130b encoding and before packet overhead. Not achievable payload bandwidth."
+    }
+  }
+}
