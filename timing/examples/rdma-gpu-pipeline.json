@@ -1,0 +1,29 @@
+{
+  "stages": [
+    {
+      "name": "guest-submit",
+      "component": "guest-cpu-icount-shift0",
+      "work": {"instructions": 2500}
+    },
+    {
+      "name": "nic-tx",
+      "component": "cnuasnic",
+      "work": {"bytes": 4096, "packets": 4}
+    },
+    {
+      "name": "fabric-hop",
+      "component": "cnuasswitch",
+      "work": {"bytes": 4096, "packets": 4}
+    },
+    {
+      "name": "gpu-dma",
+      "component": "pcie-gen5-x16",
+      "work": {"bytes": 4096}
+    },
+    {
+      "name": "gpu-kernel",
+      "component": "cnuasgpu-compute",
+      "work": {"operations": 1048576}
+    }
+  ]
+}
