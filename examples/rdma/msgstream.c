@@ -704,3 +704,364 @@ static void teardown(struct ctx *c)
 	free(c->write_buf);
 }
 
+/* ------------------------------------------------------------------ */
+/* Roles                                                               */
+/* ------------------------------------------------------------------ */
+
+static int run_server(struct ctx *c)
+{
+	struct ibv_wc wc;
+	int sock;
+
+	banner("Bootstrap");
+	say("  queue pairs cannot find each other on their own, so the\n"
+	    "  addresses are traded over an ordinary TCP socket first\n");
+
+	sock = tcp_exchange(c, &c->local, &c->remote);
+	if (sock < 0)
+		return -1;
+
+	say("  peer queue pair   : 0x%06x\n", c->remote.qp_num);
+	if (c->port_attr.link_layer == IBV_LINK_LAYER_ETHERNET) {
+		char g[64];
+		gid_to_str(c->remote.gid, g, sizeof(g));
+		say("  peer GID          : %s\n", g);
+	} else {
+		say("  peer LID          : 0x%04x\n", c->remote.lid);
+	}
+
+	banner("Connecting");
+	if (qp_to_init(c) || qp_to_rtr(c) || qp_to_rts(c)) {
+		fprintf(stderr, "queue pair transition failed\n");
+		close(sock);
+		return -1;
+	}
+	say("  queue pair is RESET -> INIT -> RTR -> RTS, connected\n");
+
+	/* Receives must be posted before the peer is allowed to send. */
+	if (post_recv(c, 0)) {
+		fprintf(stderr, "ibv_post_recv failed\n");
+		close(sock);
+		return -1;
+	}
+
+	{
+		char go = 'g';
+		if (write(sock, &go, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+
+	banner("Receiving");
+	/*
+	 * Arrival gaps are measured with this host's own clock. A one way
+	 * time cannot be quoted here, because the sender stamped its
+	 * message with a different machine's clock and the two have no
+	 * common epoch. What is reported is therefore local and true.
+	 */
+	printf("  %-5s %-14s %s\n", "seq", "gap", "payload");
+	printf("  ----- -------------- ----------------------------------------\n");
+
+	uint64_t prev_ns = 0;
+
+	for (int i = 0; ; i++) {
+		struct msg m;
+		uint64_t t_now;
+
+		if (wait_completion(c, &wc, 30))
+			break;
+
+		t_now = now_ns();
+		memcpy(&m, c->msg_buf, sizeof(m));
+
+		if (prev_ns == 0)
+			printf("  %-5u %-14s %s\n", m.seq, "first", m.text);
+		else
+			printf("  %-5u %10.1f ms  %s\n", m.seq,
+			       (double)(t_now - prev_ns) / 1e6, m.text);
+		prev_ns = t_now;
+		fflush(stdout);
+
+		if (m.seq + 1 >= m.total)
+			break;
+
+		if (post_recv(c, (uint64_t)i + 1)) {
+			fprintf(stderr, "ibv_post_recv failed\n");
+			break;
+		}
+	}
+
+	banner("One sided RDMA WRITE");
+	say("  the client is now writing directly into this process's memory\n"
+	    "  no receive was posted here and no completion will be raised here\n");
+
+	{
+		char go = 'w';
+		if (write(sock, &go, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+	{
+		char ack = 0;
+		if (read(sock, &ack, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+
+	printf("  memory now reads  : \033[1;32m\"%s\"\033[0m\n", c->write_buf);
+	say("  the CPU on this side was never interrupted to make that true\n");
+
+	close(sock);
+	banner("Done");
+	return 0;
+}
+
+static int run_client(struct ctx *c)
+{
+	struct ibv_wc wc;
+	int sock;
+
+	banner("Bootstrap");
+	say("  trading queue pair addresses with %s over TCP %d\n",
+	    c->server_host, c->tcp_port);
+
+	sock = tcp_exchange(c, &c->local, &c->remote);
+	if (sock < 0)
+		return -1;
+
+	say("  peer queue pair   : 0x%06x\n", c->remote.qp_num);
+	if (c->port_attr.link_layer == IBV_LINK_LAYER_ETHERNET) {
+		char g[64];
+		gid_to_str(c->remote.gid, g, sizeof(g));
+		say("  peer GID          : %s\n", g);
+	} else {
+		say("  peer LID          : 0x%04x\n", c->remote.lid);
+	}
+
+	banner("Connecting");
+	if (qp_to_init(c) || qp_to_rtr(c) || qp_to_rts(c)) {
+		fprintf(stderr, "queue pair transition failed\n");
+		close(sock);
+		return -1;
+	}
+	say("  queue pair is RESET -> INIT -> RTR -> RTS, connected\n");
+
+	/* Wait until the server has posted a receive. */
+	{
+		char go = 0;
+		if (read(sock, &go, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+
+	banner("Sending");
+	/*
+	 * The time reported is from posting the work request to reaping
+	 * its completion, measured on this host alone. For a reliable
+	 * connection that completion means the far side acknowledged the
+	 * message, so it is a genuine round trip through the fabric.
+	 */
+	printf("  %-5s %-14s %s\n", "seq", "post->ack", "payload");
+	printf("  ----- -------------- ----------------------------------------\n");
+
+	for (int i = 0; i < c->count; i++) {
+		struct msg m;
+		uint64_t t0, t1;
+
+		memset(&m, 0, sizeof(m));
+		m.seq = (uint32_t)i;
+		m.total = (uint32_t)c->count;
+		snprintf(m.text, sizeof(m.text),
+			 "message %d of %d from client over %s",
+			 i + 1, c->count,
+			 c->port_attr.link_layer == IBV_LINK_LAYER_ETHERNET
+				 ? "RoCEv2" : "InfiniBand");
+		m.t_send_ns = now_ns();
+
+		memcpy(c->msg_buf, &m, sizeof(m));
+
+		t0 = now_ns();
+		if (post_send_msg(c, (uint64_t)i)) {
+			fprintf(stderr, "ibv_post_send failed\n");
+			break;
+		}
+		if (wait_completion(c, &wc, 30))
+			break;
+		t1 = now_ns();
+
+		printf("  %-5d %10.1f us  %s\n", i, (double)(t1 - t0) / 1000.0,
+		       m.text);
+		fflush(stdout);
+
+		/* Let the far side re-post a receive before the next send. */
+		usleep(120000);
+	}
+
+	/* Wait for the server to reach the one sided stage. */
+	{
+		char go = 0;
+		if (read(sock, &go, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+
+	banner("One sided RDMA WRITE");
+	{
+		char payload[WRITE_SLOT_LEN];
+		snprintf(payload, sizeof(payload),
+			 "written straight into remote memory over %s",
+			 c->port_attr.link_layer == IBV_LINK_LAYER_ETHERNET
+				 ? "RoCEv2" : "InfiniBand");
+
+		say("  target address    : 0x%llx\n",
+		    (unsigned long long)c->remote.write_addr);
+		say("  remote key        : 0x%08x\n", c->remote.write_rkey);
+
+		if (post_rdma_write(c, payload, 9999)) {
+			fprintf(stderr, "ibv_post_send (RDMA_WRITE) failed\n");
+			close(sock);
+			return -1;
+		}
+		if (wait_completion(c, &wc, 30)) {
+			close(sock);
+			return -1;
+		}
+		printf("  wrote             : \033[1;32m\"%s\"\033[0m\n", payload);
+		say("  the remote CPU did no work and posted nothing\n");
+	}
+
+	{
+		char ack = 'a';
+		if (write(sock, &ack, 1) != 1) {
+			close(sock);
+			return -1;
+		}
+	}
+
+	close(sock);
+	banner("Done");
+	return 0;
+}
+
+/* ------------------------------------------------------------------ */
+
+static void usage(const char *p)
+{
+	printf("usage: %s --server [options]\n"
+	       "       %s --client <host> [options]\n\n"
+	       "  -d, --device <name>   RDMA device (default: first found)\n"
+	       "  -i, --ib-port <n>     device port (default 1)\n"
+	       "  -g, --gid-index <n>   GID index (default: auto-detect RoCEv2)\n"
+	       "  -n, --count <n>       messages to send (default %d)\n"
+	       "  -p, --port <n>        TCP bootstrap port (default %d)\n"
+	       "  -q, --quiet           less explanatory output\n"
+	       "  -l, --list            list RDMA devices and exit\n",
+	       p, p, DEFAULT_COUNT, DEFAULT_TCP_PORT);
+}
+
+static void list_devices(void)
+{
+	struct ibv_device **list;
+	int n = 0;
+
+	list = ibv_get_device_list(&n);
+	if (!list || n == 0) {
+		printf("no RDMA devices found\n");
+		return;
+	}
+	printf("%-16s %-18s %s\n", "device", "link layer", "state");
+	printf("---------------- ------------------ ------------\n");
+	for (int i = 0; i < n; i++) {
+		struct ibv_context *ctx = ibv_open_device(list[i]);
+		struct ibv_port_attr pa;
+
+		if (!ctx)
+			continue;
+		if (ibv_query_port(ctx, 1, &pa) == 0)
+			printf("%-16s %-18s %s\n",
+			       ibv_get_device_name(list[i]),
+			       link_layer_name(pa.link_layer),
+			       ibv_port_state_str(pa.state));
+		ibv_close_device(ctx);
+	}
+	ibv_free_device_list(list);
+}
+
+int main(int argc, char **argv)
+{
+	struct ctx c;
+	int rc;
+
+	memset(&c, 0, sizeof(c));
+	c.ib_port = 1;
+	c.gid_index = -1;
+	c.count = DEFAULT_COUNT;
+	c.tcp_port = DEFAULT_TCP_PORT;
+	c.is_server = -1;
+
+	/*
+	 * Line buffer stdout so a live demonstration shows each message as
+	 * it arrives, including when the output is piped to a log or a tee.
+	 */
+	setvbuf(stdout, NULL, _IOLBF, 0);
+
+	static struct option opts[] = {
+		{ "server",    no_argument,       0, 's' },
+		{ "client",    required_argument, 0, 'c' },
+		{ "device",    required_argument, 0, 'd' },
+		{ "ib-port",   required_argument, 0, 'i' },
+		{ "gid-index", required_argument, 0, 'g' },
+		{ "count",     required_argument, 0, 'n' },
+		{ "port",      required_argument, 0, 'p' },
+		{ "quiet",     no_argument,       0, 'q' },
+		{ "list",      no_argument,       0, 'l' },
+		{ "help",      no_argument,       0, 'h' },
+		{ 0, 0, 0, 0 }
+	};
+
+	for (;;) {
+		int idx = 0;
+		int ch = getopt_long(argc, argv, "sc:d:i:g:n:p:qlh", opts, &idx);
+		if (ch == -1)
+			break;
+		switch (ch) {
+		case 's': c.is_server = 1; break;
+		case 'c': c.is_server = 0; c.server_host = optarg; break;
+		case 'd': c.dev_name = optarg; break;
+		case 'i': c.ib_port = atoi(optarg); break;
+		case 'g': c.gid_index = atoi(optarg); break;
+		case 'n': c.count = atoi(optarg); break;
+		case 'p': c.tcp_port = atoi(optarg); break;
+		case 'q': c.quiet = 1; g_quiet = 1; break;
+		case 'l': list_devices(); return 0;
+		case 'h': usage(argv[0]); return 0;
+		default: usage(argv[0]); return 1;
+		}
+	}
+
+	if (c.is_server < 0) {
+		usage(argv[0]);
+		return 1;
+	}
+
+	if (!c.quiet)
+		printf("\n\033[1m""msgstream\033[0m  %s\n",
+		       c.is_server ? "server" : "client");
+
+	if (setup(&c)) {
+		teardown(&c);
+		return 1;
+	}
+
+	print_fabric_report(&c);
+
+	rc = c.is_server ? run_server(&c) : run_client(&c);
+
+	teardown(&c);
+	return rc ? 1 : 0;
+}
