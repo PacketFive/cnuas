@@ -1,0 +1,20 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+package(default_visibility = ["//visibility:public"])
+
+py_test(
+    name = "switch_tests",
+    srcs = glob(["test_*.py"]) + ["conftest.py", "endpoint.py"],
+    main = "//tests:test_runner.py",
+    args = [
+        "$(location :test_classification.py)",
+        "$(location :test_eth_forwarding.py)",
+        "$(location :test_ib_forwarding.py)",
+        "$(location :test_mgmt_api.py)",
+        "$(location :test_dcb.py)",
+    ],
+    data = [
+        "//src/cnuasswitch/switch:cnuas-vswitchd",
+    ],
+    tags = ["manual"],
+)
