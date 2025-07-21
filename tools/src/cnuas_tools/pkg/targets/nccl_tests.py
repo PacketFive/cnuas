@@ -9,7 +9,7 @@ Why an L1 gate and not a runtime gate:
 
 * NCCL's reductions are CUDA kernels.  Without a real GPU + CUDA
   driver each ``all_reduce`` would either hang at ``cudaSetDevice``
-  or produce garbage.  cnuas1 has a real NVIDIA GPU; the lightweight
+  or produce garbage.  cnuas1 has a real RTX 5050; the lightweight
   vm-a/vm-b guests do not.  See ``cnuasnic-nccl`` todo for the
   L2/L3 plan once GPU passthrough is wired.
 * For L1 we only verify that NCCL builds, links the libraries we
@@ -26,7 +26,7 @@ Build deps (the recipe surfaces friendly errors if any are missing):
   ``/usr/lib/x86_64-linux-gnu/libnccl.so``)
 * ``libibverbs-dev`` (already required by ``cnuas-libcnuas-provider``)
 
-The recipe pins to upstream tag ``v2.13.10`` for reproducibility;
+The recipe pins to upstream tag ``v2.13.13`` for reproducibility;
 override with ``CNUAS_NCCL_TESTS_REF`` if you need a newer cut.
 """
 
@@ -44,7 +44,7 @@ from cnuas_tools.run import run
 log = get_logger(__name__)
 
 NCCL_TESTS_REPO = "https://github.com/NVIDIA/nccl-tests.git"
-NCCL_TESTS_REF = os.environ.get("CNUAS_NCCL_TESTS_REF", "v2.13.10")
+NCCL_TESTS_REF = os.environ.get("CNUAS_NCCL_TESTS_REF", "v2.13.13")
 
 BIN_DIR = "/usr/lib/cnuas-nccl-tests"
 LINK_DIR = "/usr/bin"
