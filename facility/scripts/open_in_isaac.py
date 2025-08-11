@@ -7,7 +7,7 @@ suite. Run it with Isaac's interpreter, not the system one:
     ./python.sh /path/to/cnuas/facility/scripts/open_in_isaac.py \\
         --stage /path/to/cnuas/facility/build/campus.usda
 
-On Isaac Sim 4.5 the launcher is ``isaacsim.simulation_app``; on 4.2 it is
+On Isaac Sim 5.x the launcher is ``isaacsim.simulation_app``; on 4.x it is
 ``omni.isaac.kit``. Both are tried, so this works either way.
 
 Without ``--headless`` the viewport opens and stays open until the window is
@@ -24,10 +24,10 @@ from pathlib import Path
 
 def _simulation_app(headless: bool):
     try:
-        from isaacsim.simulation_app import SimulationApp  # Isaac Sim 4.5
+        from isaacsim.simulation_app import SimulationApp  # Isaac Sim 5.x
     except ImportError:
         try:
-            from omni.isaac.kit import SimulationApp  # Isaac Sim 4.2
+            from omni.isaac.kit import SimulationApp  # Isaac Sim 4.x
         except ImportError:
             sys.exit(
                 "Isaac Sim was not found. Run this with Isaac's own interpreter, "

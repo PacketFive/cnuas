@@ -104,8 +104,8 @@ cd /path/to/isaac-sim
 ```
 
 The script loads the stage, prints the campus power figures read back off the
-`/World` prim, and holds the viewport open. It handles both the Isaac Sim 4.5
-and 4.2 launcher modules. For an unattended render:
+`/World` prim, and holds the viewport open. It handles both the Isaac Sim 5.x
+and 4.x launcher modules. For an unattended render:
 
 ```bash
 ./python.sh .../open_in_isaac.py --screenshot /tmp/campus.png
