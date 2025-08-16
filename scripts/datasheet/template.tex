@@ -1,0 +1,158 @@
+% Cnuas datasheet template for pandoc + xelatex.
+% Produces a branded PDF: logo banner on page one, running header and a
+% footer carrying the company, project, document id, revision and page count.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage[margin=20mm,top=26mm,bottom=24mm,headheight=16mm,headsep=6mm]{geometry}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}  % allow long URLs to break across lines
+\usepackage{fvextra}
+\usepackage{caption}
+
+\definecolor{cnuasdark}{HTML}{022C22}
+\definecolor{cnuasgreen}{HTML}{10B981}
+\definecolor{cnuasrule}{HTML}{6EE7B7}
+\definecolor{cnuasgrey}{HTML}{4B5563}
+\definecolor{cnuaslight}{HTML}{F0FDF4}
+
+\setmainfont{DejaVu Serif}[Scale=0.92]
+\setsansfont{DejaVu Sans}[Scale=0.90]
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\renewcommand{\familydefault}{\sfdefault}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{nosep,leftmargin=14pt}
+
+% ---------------------------------------------------------------- headings
+\titleformat{\section}{\Large\bfseries\color{cnuasdark}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\large\bfseries\color{cnuasdark}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{cnuasgrey}}{\thesubsubsection}{0.6em}{}
+
+% Section numbers come from the Markdown headings themselves.
+\setcounter{secnumdepth}{0}
+
+% ------------------------------------------------------------------ tables
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+
+% ------------------------------------------------------------- admonitions
+\newenvironment{cnuasnote}[1]{\begin{tcolorbox}[colback=cnuaslight,
+  colframe=cnuasgreen,boxrule=0.8pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  arc=2pt,title={\footnotesize\bfseries #1},fonttitle=\color{white}]}
+  {\end{tcolorbox}}
+
+% ------------------------------------------------- pandoc support macros
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\pandocbounded}[1]{#1}
+% Bound every image to the text block so wide diagrams cannot overflow.
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>0.72\textheight 0.72\textheight
+  \else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+$highlighting-macros$
+
+% -------------------------------------------------- code block appearance
+% Redefined after the pandoc macros above, which define Shaded themselves.
+\definecolor{shadecolor}{HTML}{F6F8FA}
+% Pandoc only emits its highlighting macros when the document contains
+% highlighted code, so make sure Shaded exists before redefining it.
+\makeatletter
+\@ifundefined{Shaded}{\newenvironment{Shaded}{}{}}{}
+\makeatother
+\renewenvironment{Shaded}{\begin{tcolorbox}[colback=shadecolor,
+  colframe=cnuasrule,boxrule=0.4pt,left=5pt,right=5pt,top=3pt,bottom=3pt,
+  arc=1pt]}{\end{tcolorbox}}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},
+  fontsize=\footnotesize,breaklines,breakanywhere}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize,
+  breaklines,breakanywhere}
+
+% ---------------------------------------------------------- header, footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\color{cnuasrule}\hrule height 0.6pt}
+
+\fancyhead[L]{\footnotesize\color{cnuasgrey}$title-plain$}
+\fancyhead[R]{\raisebox{-2mm}{\includegraphics[height=9mm]{$logo$}}}
+\fancyfoot[L]{\footnotesize\color{cnuasgrey}$company$\;\textbar\;$project$}
+\fancyfoot[C]{\footnotesize\color{cnuasgrey}$docid$\;Rev\;$revision$}
+\fancyfoot[R]{\footnotesize\color{cnuasgrey}Page \thepage\ of \pageref{LastPage}}
+
+\fancypagestyle{cnuasfirst}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize\color{cnuasgrey}$company$\;\textbar\;$project$}%
+  \fancyfoot[C]{\footnotesize\color{cnuasgrey}$docid$\;Rev\;$revision$}%
+  \fancyfoot[R]{\footnotesize\color{cnuasgrey}Page \thepage\ of \pageref{LastPage}}%
+  \renewcommand{\footrule}{\color{cnuasrule}\hrule height 0.6pt}%
+}
+
+% ------------------------------------------------------------------ banner
+\newcommand{\cnuasbanner}{%
+  \begin{minipage}[c]{0.62\textwidth}
+    {\color{cnuasgrey}\footnotesize $product$\par}
+    \vspace{2pt}
+    {\color{cnuasdark}\huge\bfseries $title-plain$\par}
+    \vspace{4pt}
+    {\color{cnuasgrey}\footnotesize $subtitle$\par}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.34\textwidth}\raggedleft
+    \includegraphics[height=18mm]{$logo$}
+  \end{minipage}
+  \vspace{4pt}
+  {\color{cnuasgreen}\hrule height 1.6pt}
+  \vspace{2pt}
+  {\color{cnuasrule}\hrule height 0.6pt}
+  \vspace{8pt}
+  \begin{tcolorbox}[colback=cnuaslight,colframe=cnuasrule,boxrule=0.4pt,
+    left=6pt,right=6pt,top=4pt,bottom=4pt,arc=1pt]
+    \footnotesize
+    \textbf{Document} $docid$ \quad\textbullet\quad
+    \textbf{Revision} $revision$ \quad\textbullet\quad
+    \textbf{Issued} $date$ \quad\textbullet\quad
+    \textbf{Status} $status$
+  \end{tcolorbox}
+  \vspace{4pt}
+}
+
+\begin{document}
+\thispagestyle{cnuasfirst}
+\cnuasbanner
+
+$body$
+
+\vfill
+{\color{cnuasrule}\hrule height 0.6pt}
+\vspace{4pt}
+{\footnotesize\color{cnuasgrey}
+$company$, $company-address$.\par
+$project$ is published at \url{$project-url$} under the
+$licence$; read it at \url{$licence-url$}.\par
+$product$ is emulation software. It is not affiliated with, endorsed by, or
+derived from any hardware vendor, and every device it models is a software
+artefact. The work is published by its authors in a personal capacity and is
+not sponsored or endorsed by any employer.\par
+Specifications describe the referenced revision of the software and may change
+without notice. Contact \href{mailto:$contact$}{$contact$}.\par}
+\end{document}
