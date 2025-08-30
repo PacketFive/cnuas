@@ -1,0 +1,55 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+#
+# Append AI-assistance attribution trailers to a commit message.
+#
+# Every AI assisted commit carries an Assisted-by: trailer naming the model
+# family, and a Reviewed-by: trailer naming the human reviewer. Typing them by
+# hand is easy to forget, and a trailer written without a blank line above it is
+# silently not a trailer at all.
+#
+# Attribution must be truthful, so this hook is opt in. It does nothing unless
+# ASSISTED is set in the environment:
+#
+#     ASSISTED=1 git commit -m "docs: ..."
+#     ASSISTED=Cursor:GPT-5 git commit -m "..."
+#
+# Enable the hook once per clone:
+#
+#     git config core.hooksPath scripts/git-hooks
+#
+# Verify a commit picked the trailers up with:
+#
+#     git log -1 --format='%(trailers)'
+
+set -eu
+
+MSG_FILE="$1"
+SOURCE="${2-}"
+
+[ -n "${ASSISTED-}" ] || exit 0
+
+# Never touch a message the user is not authoring fresh, such as a merge, a
+# squash, or an existing commit being reworded.
+case "$SOURCE" in
+merge | squash | commit) exit 0 ;;
+esac
+
+AGENT="$ASSISTED"
+if [ "$AGENT" = "1" ] || [ "$AGENT" = "true" ] || [ "$AGENT" = "yes" ]; then
+	AGENT="Copilot-CLI:Claude-Opus"
+fi
+
+REVIEWER="${REVIEWED_BY:-Weqaar Janjua <weqaar.janjua@packetfive.com>}"
+
+if grep -qi '^Assisted-by:' "$MSG_FILE"; then
+	exit 0
+fi
+
+# git interpret-trailers inserts the blank separator line that makes these
+# parse as trailers rather than as body text.
+git interpret-trailers \
+	--in-place \
+	--trailer "Assisted-by=$AGENT" \
+	--trailer "Reviewed-by=$REVIEWER" \
+	"$MSG_FILE"
