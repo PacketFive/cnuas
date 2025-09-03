@@ -1,0 +1,188 @@
+epic,task,status,milestone,repo
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Deterministic integer-picosecond virtual clock and event scheduler,Available,VT1,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Versioned cross-component profiles for NIC switch GPU link BMC PCIe and facility,Available,VT2,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Target-specific calibration fitting and held-out error reporting,Available,VT3,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,QEMU icount deterministic TCG experiment mode,Available,VT4,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Physical hardware calibration datasets and validated target profiles,Planned,VT5,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Runtime telemetry adapters and automatic trace ingestion,Planned,VT6,PacketFive/cnuas
+Cnuas Timing: Calibrated Virtual-time and Performance Model,Dedicated calibrated virtual-time research paper,Available,VT7,PacketFive/cnuas
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),RoCEv2 TX path,Available,H1,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),RoCEv2 RX path,Available,H2,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),RC reliability + RDMA READ,Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),RC atomics (CMP_SWP FETCH_ADD),Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Multi-packet WRITE/READ honouring path MTU,Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Real ICRC compute + validate on RX,Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Shared Receive Queue (SRQ),Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),UD QPs + IB multicast,Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Per-port IB link layer + dual port_immutable,Available,I1,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),LRH + IB opcodes; parallel IB skb builder,Available,I2-I3,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Wire IB skb through QEMU vNIC + switch pipeline,Available,I4,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),QP0 MAD plumbing; SMA GET/SET; directed-route SMPs,Available,I5a-I5c,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),SM wire-format + kernel SMI groundwork,Available,I5f,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),LRH-aware RX dispatcher,Available,I6,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),End-to-end test gate,Available,I7,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),NCCL / UCX build+link gates,Available,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),DMA-BUF MR import and I/O-safe CnuasGPU BAR access,Planned,PM2,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Userspace verbs fast path,Planned,H5,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Native IB LRH-only TX path for RC QPs,Planned,H1.5,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),SA path-record responder on QP1,Planned,I5f-SA,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),PMA + perfquery support,Planned,I5g,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),opensm-in-VM compatibility lab,Planned,I5h,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),RoCE/IB HowTo rewrite,Planned,I8,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Debug ib_umad umadN creation,Planned,,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),UCCL-P2P RDMA transfer engine smoke,Blocked,UCCL1,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),UCCL collective (AllReduce) host-mem smoke,Blocked,UCCL2,PacketFive/CnuasNIC
+CnuasGPU: Virtual GPU + Runtime,GPU driver scaffold + /dev/cnuasgpuN char device,Available,Phase 2,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,ioctl set (INFO/ALLOC/FREE/MEMCPY/LINK),Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,libcnuasdev low-level driver shim,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,libcnuasrt CUDA-style runtime,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Vector add compute primitive,Available,5b,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Tile-based SGEMM (AVX2/FMA),Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,AVX-512 SGEMM,Available,6.3,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Multi-GPU verification,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,cnuassmi (cnuas-smi) CLI,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Compute-backend refactor and dispatch loader,Available,6.1,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Split backends into .so + dlopen loader,Available,6.1c,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Device-backend refactor,Planned,6.2,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,CnuasIR object format and reference parser,Available,6.4a,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,CnuasIR packer disassembler and validator tools,Available,6.4b,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,CnuasIR interpreter and kernel launch API,Available,6.4c,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Host device backend for standalone Soft-GPU,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Vectorised activations for AVX2 and AVX-512,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,ggml backend libggml-cnuas.so for llama.cpp and Ollama,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Lifetime-safe allocation and subrange DMA-BUF export,Planned,PM1,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,libcnuaspeermem export and standard verbs registration API,Planned,PM3,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Tile/accumulate primitive exposing the TTU,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,TVP (Tile Vector Processor) lanes,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,CCP (Cluster Control Processor) command processor,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,LSU (Load Store Unit) operand movement,Available,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,TCP (Tile Control Processor) as an addressable block,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,SFU (Special Function Unit) as an addressable block,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,TF32 matrix multiply with FP32 accumulation,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,BF16 matrix multiply entry point and conversion,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,2:4 structured sparsity metadata layout and sparse entry point,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Quantised dequantise-to-SGEMM compute paths,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Host character device for the ioctl ABI,In Progress,HDEV1,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Configurable zero-copy pinned allocations and DMA-BUF sharing,In Progress,HDEV2,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Ordered batched asynchronous queue and pollable completions,In Progress,HDEV3,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Loaded host-device feature matrix under QEMU KASAN and lock debugging,In Progress,HDEV4,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,vLLM integration,Planned,,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Documentation pass,Planned,6.6,PacketFive/CnuasGPU
+Interconnect Research: CXL before UALink,CXL specification and device-profile assessment with QEMU/Linux reuse,Planned,CXL1,PacketFive/cnuas
+Interconnect Research: CXL before UALink,CXL guest enumeration and scoped memory-interaction prototype,Planned,CXL2,PacketFive/cnuas
+Interconnect Research: CXL before UALink,CXL reproducible acceptance evidence and fidelity boundaries,Planned,CXL3,PacketFive/cnuas
+Interconnect Research: CXL before UALink,UALink accelerator-peer attachment after CXL research,Planned,,PacketFive/CnuasGPU
+Cnuas Peer Memory,Guest CnuasGPU to CnuasNIC RDMA transfer validation,Planned,PM4,PacketFive/cnuas
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Experimental FPGA design and interface assessment,In Progress,6.5-design,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,FPGA RTL implementation and staged validation,Planned,6.5,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Board preparation and Linux on the U54 cores,Planned,6.5.0,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Minimum PCIe bitstream with BAR0 readback,Planned,6.5.1,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Firmware daemon on the U54 cores serving CCP and TCP,Planned,6.5.2,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Vector add on fabric as the first TVP lane in RTL,Planned,6.5.3,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,SAXPY scale dot and SGEMM on fabric TVP lanes,Planned,6.5.4,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,CnuasIR execution on the U54 cores,Planned,6.5.5,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,CnuasIR in fabric,Planned,6.5.6,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,TTU in fabric on the MACC array,Planned,,PacketFive/CnuasGPU
+CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,FPGA bitstream release after validation and licensing review,Planned,,PacketFive/CnuasGPU
+CnuasSwitch: Virtual TOR Switch,10-port switch daemon,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,RoCEv2 + native IB forwarding,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,DCB PFC/ETS/ECN,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,Ethernet FDB + IB LFT,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,Switch-side SMA,Available,I5d,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,In-switch Subnet Manager,Available,I5e,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,SM SMP wire-format fix,Available,I5f,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,OpenTelemetry export,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,JSON management API,Available,,PacketFive/CnuasSwitch
+CnuasSwitch: Virtual TOR Switch,Switch-side SA/PMA alignment,Planned,I5g,PacketFive/CnuasSwitch
+CnuasLink: GPU Fabric Interconnect,GPU fabric switch daemon,Available,P1,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,8-port frame-based protocol,Available,,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,FDB learning + discovery + keepalive,Available,,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,CnuasGPU to switch wiring,Available,P2,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,Link state in sysfs + cnuassmi,Available,P2.1,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,cnuaslink-cli management CLI,Available,P4,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,Collective offload end-to-end,Planned,,PacketFive/CnuasLink
+CnuasLink: GPU Fabric Interconnect,Bandwidth / latency modelling,Planned,,PacketFive/CnuasLink
+Platform Tooling & VM Lifecycle,VM lifecycle CLI,Available,6.2e,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Package + image build subcommands,Available,6.2c-6.2d,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Kernel port to v6.12 + binary packaging,Available,6.2f,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Deployment tooling,Available,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Self-hosted apt repository and offline install,Planned,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Repo split into submodules,Available,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,QEMU fork tagged for consumers,Available,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,CI strategy (Azure DevOps),Available,6.0e,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Build system (Bazel + Make),Available,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,PCI vendor/device ID allocation request,Planned,,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Upstreaming tracks 1 to 5,Planned,,PacketFive/cnuas
+Documentation,Design docs,Available,6.0,PacketFive/cnuas
+Documentation,Component + platform datasheets,Available,,PacketFive/cnuas
+Documentation,Live version wiring from git tags,Available,,PacketFive/cnuas
+Documentation,Version pinning reference,Available,,PacketFive/cnuas
+Documentation,Convert ASCII diagrams to mermaid,In Progress,,PacketFive/cnuas
+Documentation,Product roadmap,In Progress,,PacketFive/cnuas
+Documentation,Vector redraw of the finished logo mark for poster scale,Planned,,PacketFive/cnuas
+Deferred design decisions,Math mode selection API,Planned,,PacketFive/cnuas
+Deferred design decisions,Host matrix engine (AMX/SME) exposure,Planned,,PacketFive/cnuas
+Deferred design decisions,Mixed-precision GEMM via cnuasSgemmEx,Planned,,PacketFive/cnuas
+Deferred design decisions,NUMA-aware backend selection,Planned,,PacketFive/cnuas
+Deferred design decisions,CnuasIR JIT for AVX2 / AVX-512 / SVE / RVV,Planned,,PacketFive/cnuas
+Deferred design decisions,Asynchronous compute queues and streams,Planned,,PacketFive/cnuas
+Deferred design decisions,Growable host arena,Planned,,PacketFive/cnuas
+Deferred design decisions,Shared device memory IPC across processes,Planned,,PacketFive/cnuas
+Deferred design decisions,pcie_fpga backend versus a capability bit,Planned,,PacketFive/cnuas
+Deferred design decisions,Heterogeneous multi-device backends,Planned,,PacketFive/cnuas
+Deferred design decisions,Fabric compute scope for the first FPGA target,Planned,,PacketFive/cnuas
+Deferred design decisions,Bitstream distribution as tagged releases,Planned,,PacketFive/cnuas
+Deferred design decisions,PolarFire SoC Discovery Kit as a second target,Planned,,PacketFive/cnuas
+Deferred design decisions,Zephyr or bare metal on the U54,Planned,,PacketFive/cnuas
+Deferred design decisions,Container CI jobs versus raw VM agents,Planned,,PacketFive/cnuas
+Deferred design decisions,Outbound allow-list for CI agents,Planned,,PacketFive/cnuas
+Deferred design decisions,CI parallel job capacity,Planned,,PacketFive/cnuas
+Deferred design decisions,Cross-architecture CI for ARM64 and RISC-V64,Planned,,PacketFive/cnuas
+Deferred design decisions,DKMS support for non-Cnuas kernels,Planned,,PacketFive/cnuas
+Deferred design decisions,Multi-machine image distribution,Planned,,PacketFive/cnuas
+Deferred design decisions,Golden image signing,Planned,,PacketFive/cnuas
+Deferred design decisions,--prefix flag for libvirt domain names,Planned,,PacketFive/cnuas
+Deferred design decisions,libvirt-python bindings instead of subprocess,Planned,,PacketFive/cnuas
+Facility Digital Twin,Campus buildings and room programme generator,Available,,PacketFive/cnuas
+Facility Digital Twin,Detailed data hall with the emulated racks,Available,,PacketFive/cnuas
+Facility Digital Twin,Plant yards sized from the load,Available,,PacketFive/cnuas
+Facility Digital Twin,Power roll-up to a grid connection,Available,,PacketFive/cnuas
+Facility Digital Twin,OpenUSD emission in Z-up metres,Available,,PacketFive/cnuas
+Facility Digital Twin,Custom JSON campus specification spatial validation and beginner-to-Isaac workflow,Available,F1,PacketFive/cnuas
+Facility Digital Twin,Live rack power from the ORV3 shelf,Available,,PacketFive/cnuas
+Facility Digital Twin,Runtime load input to the PSU model,Available,,PacketFive/cnuas
+Facility Digital Twin,Workload profiles driving the shelf,Available,,PacketFive/cnuas
+Facility Digital Twin,Cooling plant that responds to measured heat,Planned,,PacketFive/cnuas
+Facility Digital Twin,Workloads on emulated blades driving the draw,Planned,,PacketFive/cnuas
+Facility Digital Twin,Grid frequency and generator start sequencing,Planned,,PacketFive/cnuas
+Accelerator Software Stack,CnuasML NVML-style management library,Planned,8.8,PacketFive/CnuasGPU
+Accelerator Software Stack,Cnuasdebug low-level inspection tool,Planned,8.8,PacketFive/CnuasGPU
+Accelerator Software Stack,cnuas_gpu_tools.py device inspection script,Planned,8.8,PacketFive/CnuasGPU
+CnuasBMC: OCP Rack Management,PCIe Link Capabilities on CnuasNIC and CnuasGPU (Gen5 x16 configurable),Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Management plane design (fidelity tiers topology protocol surface),Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,meta-cnuas OpenBMC layer (cnuas-sled/tor/rmc machines),In Progress,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Renode satellite skeletons (BMS PSU fan optics sequencer front panel),In Progress,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,UART front-panel satellite firmware and protocol,Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Isolated management bridge and one real OpenBMC on QEMU ast2600,Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Redfish power wired to VM lifecycle and Serial over LAN,Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,cnuas bmc/power/rack command groups and Redfish aggregation,In Progress,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Cnuas machine device trees and branded firmware image,Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,BMS over RS-485 with real firmware in Renode,Available,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,Thermal Simulation model for fans and airflow (research),Planned,,PacketFive/cnuas
+CnuasBMC: OCP Rack Management,DC-SCM root of trust and SPDM attestation bench (optional),Planned,,PacketFive/cnuas
+Accelerator Software Stack,CnuasBLAS v0.1 over the shipped SGEMM and vector kernels,Available,8.1,PacketFive/CnuasGPU
+Accelerator Software Stack,Userspace CnuasLink transport wrapper in CnuasDev,Available,8.2a,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasCCL rank bootstrap protocol,Available,8.2b,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasCCL v0.1 broadcast AllReduce and AllGather,Available,8.2c,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasIR scalar subset completion as the compiler target,Available,8.3a,PacketFive/CnuasGPU
+Accelerator Software Stack,cnuascc front end device C subset parser and type checker,Available,8.3b,PacketFive/CnuasGPU
+Accelerator Software Stack,cnuascc code generator emitting CnuasIR objects scalar subset,Available,8.3c,PacketFive/CnuasGPU
+Accelerator Software Stack,Activation set in the compute backend ABI 0.2 the TVP layer,Available,8.3d,PacketFive/CnuasGPU
+Accelerator Software Stack,Host device backend needing no kernel module or guest,Available,8.3e,PacketFive/CnuasGPU
+Accelerator Software Stack,All six activations vectorised for AVX2 and AVX-512,Available,8.3f,PacketFive/CnuasGPU
+Accelerator Software Stack,ggml backend so unpatched llama.cpp or Ollama runs on CnuasGPU,Available,8.3g,PacketFive/CnuasGPU
+Accelerator Software Stack,Transposed matrix multiply through the stack compute ABI 0.3,Available,8.3h,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasSHMEM one sided put get and atomics,Blocked,8.4,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasBLAS v0.2 kernels generated through cnuascc,Blocked,8.5,PacketFive/CnuasGPU
+Accelerator Software Stack,CnuasDNN CnuasFFT CnuasSPARSE and CnuasSOLVER,Blocked,8.6,PacketFive/CnuasGPU
+Accelerator Software Stack,cnuas-prof profiler and cnuas-dcgmi telemetry,Blocked,8.7,PacketFive/CnuasGPU
