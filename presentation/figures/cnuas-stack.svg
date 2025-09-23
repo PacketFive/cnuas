@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" role="img" aria-label="What is running on the machine">
+<rect x="0" y="0" width="1160" height="640" fill="#0d1117"/>
+<text x="28" y="34" font-family="Inter,Helvetica,Arial,sans-serif" font-size="20" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">What is running on the machine</text>
+<text x="28" y="56" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Host daemons carry the fabric and the power domain, guests carry the workload, firmware carries the management plane</text>
+<rect x="30" y="84" width="1100" height="42" fill="#161d29" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="580" y="111" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">One workstation, server or laptop</text>
+<rect x="30" y="140" width="700" height="176" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="46" y="164" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5fbf8f" text-anchor="start" font-weight="600" font-style="normal">Guest machines, one per sled</text>
+<rect x="46" y="178" width="156" height="124" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="124" y="198" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">Sled 0</text>
+<text x="124" y="218" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">application</text>
+<text x="124" y="232" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">libibverbs</text>
+<text x="124" y="246" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">verbs provider</text>
+<text x="124" y="260" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">cnuas_ib, cnuas_net</text>
+<text x="124" y="274" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">cnuasgpu driver</text>
+<text x="124" y="288" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">CnuasNIC, CnuasGPU</text>
+<rect x="214" y="178" width="156" height="124" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="292" y="198" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">Sled 1</text>
+<text x="292" y="218" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">application</text>
+<text x="292" y="232" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">libibverbs</text>
+<text x="292" y="246" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">verbs provider</text>
+<text x="292" y="260" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">cnuas_ib, cnuas_net</text>
+<text x="292" y="274" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">cnuasgpu driver</text>
+<text x="292" y="288" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">CnuasNIC, CnuasGPU</text>
+<rect x="382" y="178" width="156" height="124" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="460" y="198" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">Sled 2</text>
+<text x="460" y="218" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">application</text>
+<text x="460" y="232" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">libibverbs</text>
+<text x="460" y="246" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">verbs provider</text>
+<text x="460" y="260" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">cnuas_ib, cnuas_net</text>
+<text x="460" y="274" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">cnuasgpu driver</text>
+<text x="460" y="288" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">CnuasNIC, CnuasGPU</text>
+<rect x="550" y="178" width="156" height="124" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="628" y="198" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">Sled 3</text>
+<text x="628" y="218" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">application</text>
+<text x="628" y="232" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">libibverbs</text>
+<text x="628" y="246" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">verbs provider</text>
+<text x="628" y="260" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">cnuas_ib, cnuas_net</text>
+<text x="628" y="274" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">cnuasgpu driver</text>
+<text x="628" y="288" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">CnuasNIC, CnuasGPU</text>
+<rect x="750" y="140" width="380" height="176" fill="#111823" stroke="#9b8cd9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="766" y="164" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9b8cd9" text-anchor="start" font-weight="600" font-style="normal">Firmware, on emulated processors</text>
+<rect x="766" y="178" width="348" height="28" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="778" y="190" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">OpenBMC, rack controller</text>
+<text x="778" y="201" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">reads the shelf, serves Redfish</text>
+<rect x="766" y="211" width="348" height="28" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="778" y="223" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">OpenBMC, sled controller</text>
+<text x="778" y="234" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">power, reset and console for a blade</text>
+<rect x="766" y="244" width="348" height="28" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="778" y="256" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">ORv3 supply firmware</text>
+<text x="778" y="267" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">six units answering Modbus</text>
+<rect x="766" y="277" width="348" height="28" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="778" y="289" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">ORv3 battery firmware</text>
+<text x="778" y="300" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">six units, charge and discharge</text>
+<rect x="30" y="332" width="1100" height="128" fill="#111823" stroke="#4fb3d9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="46" y="356" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">Host daemons</text>
+<rect x="46" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="130" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">cnuas-vswitchd</text>
+<text x="130" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">top of rack switch,</text>
+<text x="130" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">RoCE and InfiniBand</text>
+<rect x="226" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="310" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">cnuasgpu-link-switchd</text>
+<text x="310" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">accelerator peer</text>
+<text x="310" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">fabric</text>
+<rect x="406" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="490" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">orv3_shelfd</text>
+<text x="490" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">the RS-485 segment</text>
+<text x="490" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">and its units</text>
+<rect x="586" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="670" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">cnuas-api</text>
+<text x="670" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">REST surface over</text>
+<text x="670" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">every component</text>
+<rect x="766" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="850" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">rackui</text>
+<text x="850" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">the live rack view</text>
+<text x="850" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">and the calculators</text>
+<rect x="946" y="370" width="168" height="74" fill="#131c26" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="1030" y="390" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">Soft-GPU</text>
+<text x="1030" y="406" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">the accelerator, as a</text>
+<text x="1030" y="419" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">host process</text>
+<rect x="30" y="476" width="545" height="66" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="46" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">cnuas</text>
+<text x="96" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">one command surface over the fabric, the accelerators,</text>
+<text x="46" y="520" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">the guests, the power shelf and the facility model</text>
+<rect x="585" y="476" width="545" height="66" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="601" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">cnuas-facility</text>
+<text x="700" y="500" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">turns what the rack is doing into what a site</text>
+<text x="601" y="520" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">would draw, and writes it as an OpenUSD stage</text>
+<text x="30" y="578" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Nothing here needs an accelerator, an RDMA adapter, a managed switch or a service processor to be present.</text>
+<text x="30" y="600" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The interfaces above the line are the ones real software already uses, which is what makes work done here transfer.</text>
+</svg>
