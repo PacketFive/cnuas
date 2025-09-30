@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" role="img" aria-label="Anatomy of a hyperscale site">
+<rect x="0" y="0" width="1160" height="640" fill="#0d1117"/>
+<text x="28" y="34" font-family="Inter,Helvetica,Arial,sans-serif" font-size="20" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Anatomy of a hyperscale site</text>
+<text x="28" y="56" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The same site drawn at four scales, and the spaces that are not white space</text>
+<rect x="40" y="92" width="236" height="150" fill="#111823" stroke="#4fb3d9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="54" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">Campus</text>
+<text x="54" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">several buildings, a substation,</text>
+<text x="54" y="158" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">water and a generator yard</text>
+<rect x="56" y="196" width="30" height="30" fill="#16241a" stroke="#2c4a36" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="96" y="196" width="30" height="30" fill="#16241a" stroke="#2c4a36" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="136" y="196" width="30" height="30" fill="#16241a" stroke="#2c4a36" stroke-width="1.2" rx="4" opacity="1.0"/>
+<ellipse cx="208" cy="211" rx="26" ry="13" fill="#123040" stroke="#1d4c63"/>
+<path d="M 294 167 L 287 162.8 L 287 171.2 Z" fill="#4fb3d9"/>
+<line x1="280" y1="167" x2="288" y2="167" stroke="#4fb3d9" stroke-width="1.6"/>
+<rect x="312" y="92" width="236" height="150" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="326" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#5fbf8f" text-anchor="start" font-weight="600" font-style="normal">Building</text>
+<text x="326" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">office and gray space at the front,</text>
+<text x="326" y="158" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">data halls behind</text>
+<rect x="328" y="196" width="60" height="30" fill="#1a2230" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="394" y="196" width="28" height="30" fill="#152033" stroke="#2a3a52" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="428" y="196" width="28" height="30" fill="#152033" stroke="#2a3a52" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="462" y="196" width="28" height="30" fill="#152033" stroke="#2a3a52" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="496" y="196" width="28" height="30" fill="#152033" stroke="#2a3a52" stroke-width="1.2" rx="4" opacity="1.0"/>
+<path d="M 566 167 L 559 162.8 L 559 171.2 Z" fill="#5fbf8f"/>
+<line x1="552" y1="167" x2="560" y2="167" stroke="#5fbf8f" stroke-width="1.6"/>
+<rect x="584" y="92" width="236" height="150" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="598" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#e0a45e" text-anchor="start" font-weight="600" font-style="normal">Data hall</text>
+<text x="598" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">rows of racks, contained aisles,</text>
+<text x="598" y="158" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">one power and cooling domain</text>
+<rect x="600" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="624" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="648" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="672" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="696" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="720" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="744" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="768" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="792" y="196" width="16" height="30" fill="#1c2740" stroke="#2f4666" stroke-width="1.2" rx="4" opacity="1.0"/>
+<path d="M 838 167 L 831 162.8 L 831 171.2 Z" fill="#e0a45e"/>
+<line x1="824" y1="167" x2="832" y2="167" stroke="#e0a45e" stroke-width="1.6"/>
+<rect x="856" y="92" width="236" height="150" fill="#111823" stroke="#d96a5b" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="870" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#d96a5b" text-anchor="start" font-weight="600" font-style="normal">Rack</text>
+<text x="870" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">compute, fabric, power,</text>
+<text x="870" y="158" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">and a management controller</text>
+<rect x="952" y="192" width="44" height="38" fill="#1b1f2a" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<line x1="956" y1="196" x2="992" y2="196" stroke="#33455f" stroke-width="2"/>
+<line x1="956" y1="204" x2="992" y2="204" stroke="#33455f" stroke-width="2"/>
+<line x1="956" y1="212" x2="992" y2="212" stroke="#33455f" stroke-width="2"/>
+<line x1="956" y1="220" x2="992" y2="220" stroke="#33455f" stroke-width="2"/>
+<line x1="956" y1="228" x2="992" y2="228" stroke="#33455f" stroke-width="2"/>
+<text x="40" y="300" font-family="Inter,Helvetica,Arial,sans-serif" font-size="15" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">The spaces inside the fence</text>
+<text x="40" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">White space earns the money. Everything else exists so that it can.</text>
+<rect x="40" y="344" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="40" y="344" width="5" height="46" fill="#5fbf8f" stroke="#5fbf8f" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="56" y="364" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Data hall</text>
+<text x="56" y="380" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">White space. Rows of racks in hot and cold aisles.</text>
+<rect x="600" y="344" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="600" y="344" width="5" height="46" fill="#e0a45e" stroke="#e0a45e" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="616" y="364" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Electrical room</text>
+<text x="616" y="380" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Switchgear, transformers and distribution for one hall.</text>
+<rect x="40" y="400" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="40" y="400" width="5" height="46" fill="#e0a45e" stroke="#e0a45e" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="56" y="420" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Battery or UPS room</text>
+<text x="56" y="436" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Carries the load between a utility loss and the generators.</text>
+<rect x="600" y="400" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="600" y="400" width="5" height="46" fill="#e0a45e" stroke="#e0a45e" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="616" y="420" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Generator yard</text>
+<text x="616" y="436" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Standby sets, sized to the whole IT load and its cooling.</text>
+<rect x="40" y="456" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="40" y="456" width="5" height="46" fill="#4fb3d9" stroke="#4fb3d9" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="56" y="476" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Chiller plant</text>
+<text x="56" y="492" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Rejects the heat. Every watt in becomes a watt to remove.</text>
+<rect x="600" y="456" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="600" y="456" width="5" height="46" fill="#9b8cd9" stroke="#9b8cd9" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="616" y="476" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Meet me room</text>
+<text x="616" y="492" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Where carriers land and cross connect. The site's front door.</text>
+<rect x="40" y="512" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="40" y="512" width="5" height="46" fill="#9b8cd9" stroke="#9b8cd9" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="56" y="532" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Entrance room</text>
+<text x="56" y="548" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Carrier fibre entry, separated for physical diversity.</text>
+<rect x="600" y="512" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="600" y="512" width="5" height="46" fill="#9b8cd9" stroke="#9b8cd9" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="616" y="532" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Telecommunications room</text>
+<text x="616" y="548" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Distribution to halls. Structured cabling terminates here.</text>
+<rect x="40" y="568" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="40" y="568" width="5" height="46" fill="#7d8b99" stroke="#7d8b99" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="56" y="588" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Gray space</text>
+<text x="56" y="604" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Everything mechanical and electrical. Not white space.</text>
+<rect x="600" y="568" width="540" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<rect x="600" y="568" width="5" height="46" fill="#7d8b99" stroke="#7d8b99" stroke-width="0" rx="2" opacity="1.0"/>
+<text x="616" y="588" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Offices and NOC</text>
+<text x="616" y="604" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The people, the security desk and the operations floor.</text>
+</svg>
