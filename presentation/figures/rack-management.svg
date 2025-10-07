@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" role="img" aria-label="What manages a rack">
+<rect x="0" y="0" width="1160" height="600" fill="#0d1117"/>
+<text x="28" y="34" font-family="Inter,Helvetica,Arial,sans-serif" font-size="20" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">What manages a rack</text>
+<text x="28" y="56" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Two management domains, three transports, one operator interface</text>
+<rect x="40" y="96" width="220" height="92" fill="#111823" stroke="#9b8cd9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="150" y="122" font-family="Inter,Helvetica,Arial,sans-serif" font-size="13" fill="#9b8cd9" text-anchor="middle" font-weight="600" font-style="normal">Fleet management</text>
+<text x="150" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">inventory, power, health,</text>
+<text x="150" y="156" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">firmware, telemetry</text>
+<text x="150" y="178" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#9b8cd9" text-anchor="middle" font-weight="normal" font-style="normal">Redfish over HTTPS</text>
+<rect x="340" y="96" width="240" height="92" fill="#111823" stroke="#4fb3d9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="460" y="122" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">Rack management controller</text>
+<text x="460" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">owns the power domain</text>
+<text x="460" y="156" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">polls the shelf, publishes sensors</text>
+<text x="460" y="178" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#4fb3d9" text-anchor="middle" font-weight="normal" font-style="normal">OpenBMC on a service processor</text>
+<rect x="660" y="96" width="240" height="92" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="780" y="122" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">Sled management controller</text>
+<text x="780" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">owns one blade</text>
+<text x="780" y="156" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">power, reset, console, sensors</text>
+<text x="780" y="178" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#5fbf8f" text-anchor="middle" font-weight="normal" font-style="normal">OpenBMC on a service processor</text>
+<rect x="960" y="96" width="160" height="92" fill="#111823" stroke="#243040" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="1040" y="122" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12.5" fill="#d8e2ec" text-anchor="middle" font-weight="600" font-style="normal">Microserver</text>
+<text x="1040" y="142" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">the machine that</text>
+<text x="1040" y="156" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">does the work</text>
+<line x1="260" y1="142" x2="328" y2="142" stroke="#9b8cd9" stroke-width="1.6"/>
+<path d="M 336 142 L 329 137.8 L 329 146.2 Z" fill="#9b8cd9"/>
+<line x1="580" y1="142" x2="648" y2="142" stroke="#9b8cd9" stroke-width="1.6"/>
+<path d="M 656 142 L 649 137.8 L 649 146.2 Z" fill="#9b8cd9"/>
+<line x1="900" y1="142" x2="948" y2="142" stroke="#5fbf8f" stroke-width="1.6"/>
+<path d="M 956 142 L 949 137.8 L 949 146.2 Z" fill="#5fbf8f"/>
+<text x="904" y="132" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">GPIO, serial, PECI</text>
+<text x="40" y="246" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">The power domain, on a multi drop RS-485 segment</text>
+<text x="40" y="266" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">One pair of wires, one controller, many units, each answering at its own address.</text>
+<line x1="120" y1="392" x2="1080" y2="392" stroke="#e0a45e" stroke-width="3"/>
+<text x="600" y="380" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10.5" fill="#e0a45e" text-anchor="middle" font-weight="normal" font-style="normal">RS-485, Modbus remote terminal unit</text>
+<rect x="40" y="354" width="76" height="76" fill="#111823" stroke="#4fb3d9" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="78" y="380" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">RMC</text>
+<text x="78" y="398" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">master</text>
+<text x="78" y="414" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">polls</text>
+<line x1="116" y1="392" x2="120" y2="392" stroke="#e0a45e" stroke-width="3"/>
+<line x1="180" y1="392" x2="180" y2="352" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="150" y="296" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="180" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 0</text>
+<text x="180" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc0</text>
+<line x1="258" y1="392" x2="258" y2="432" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="228" y="432" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="258" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 1</text>
+<text x="258" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc1</text>
+<line x1="336" y1="392" x2="336" y2="352" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="306" y="296" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="336" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 2</text>
+<text x="336" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc2</text>
+<line x1="414" y1="392" x2="414" y2="432" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="384" y="432" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="414" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 3</text>
+<text x="414" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc3</text>
+<line x1="492" y1="392" x2="492" y2="352" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="462" y="296" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="492" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 4</text>
+<text x="492" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc4</text>
+<line x1="570" y1="392" x2="570" y2="432" stroke="#e0a45e" stroke-width="1.4"/>
+<rect x="540" y="432" width="60" height="56" fill="#111823" stroke="#e0a45e" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="570" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">PSU 5</text>
+<text x="570" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0xc5</text>
+<line x1="648" y1="392" x2="648" y2="352" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="618" y="296" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="648" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 0</text>
+<text x="648" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x40</text>
+<line x1="726" y1="392" x2="726" y2="432" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="696" y="432" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="726" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 1</text>
+<text x="726" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x41</text>
+<line x1="804" y1="392" x2="804" y2="352" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="774" y="296" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="804" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 2</text>
+<text x="804" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x42</text>
+<line x1="882" y1="392" x2="882" y2="432" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="852" y="432" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="882" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 3</text>
+<text x="882" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x43</text>
+<line x1="960" y1="392" x2="960" y2="352" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="930" y="296" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="960" y="320" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 4</text>
+<text x="960" y="338" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x44</text>
+<line x1="1038" y1="392" x2="1038" y2="432" stroke="#5fbf8f" stroke-width="1.4"/>
+<rect x="1008" y="432" width="60" height="56" fill="#111823" stroke="#5fbf8f" stroke-width="1.4" rx="4" opacity="1.0"/>
+<text x="1038" y="456" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#5fbf8f" text-anchor="middle" font-weight="600" font-style="normal">BBU 5</text>
+<text x="1038" y="474" font-family="Inter,Helvetica,Arial,sans-serif" font-size="10" fill="#7d8b99" text-anchor="middle" font-weight="normal" font-style="normal">0x45</text>
+<text x="40" y="544" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Every unit answers only when it is addressed, so one pair of wires reaches the whole shelf.</text>
+<text x="40" y="566" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">This is the interface a rack management stack has to speak, and it is the interface Cnuas implements.</text>
+</svg>
