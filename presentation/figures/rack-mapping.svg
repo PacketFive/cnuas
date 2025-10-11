@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 574" width="1160" role="img" aria-label="The same rack, twice">
+<rect x="0" y="0" width="1160" height="574" fill="#0d1117"/>
+<text x="28" y="34" font-family="Inter,Helvetica,Arial,sans-serif" font-size="20" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">The same rack, twice</text>
+<text x="28" y="56" font-family="Inter,Helvetica,Arial,sans-serif" font-size="12" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Every physical element has an emulated counterpart that speaks the same interface</text>
+<rect x="40" y="92" width="520" height="40" fill="#161d29" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="300" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" fill="#e0a45e" text-anchor="middle" font-weight="600" font-style="normal">Open Rack v3, in a data hall</text>
+<rect x="600" y="92" width="520" height="40" fill="#161d29" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="860" y="118" font-family="Inter,Helvetica,Arial,sans-serif" font-size="14" fill="#4fb3d9" text-anchor="middle" font-weight="600" font-style="normal">Cnuas, on one machine</text>
+<rect x="40" y="146" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="167" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Top of rack switch</text>
+<text x="56" y="183" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">RoCE and InfiniBand for the compute fabric</text>
+<rect x="600" y="146" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="167" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">CnuasSwitch, a virtual switch daemon</text>
+<line x1="566" y1="169" x2="588" y2="169" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 169 L 589 164.8 L 589 173.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="198" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="219" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Accelerator peer fabric</text>
+<text x="56" y="235" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The private mesh between accelerators</text>
+<rect x="600" y="198" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="219" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">CnuasLink, a peer fabric daemon</text>
+<line x1="566" y1="221" x2="588" y2="221" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 221 L 589 216.8 L 589 225.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="250" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="271" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Accelerator</text>
+<text x="56" y="287" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The part of the rack the workload actually runs on</text>
+<rect x="600" y="250" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="271" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">CnuasGPU, an emulated device and a Soft-GPU</text>
+<line x1="566" y1="273" x2="588" y2="273" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 273 L 589 268.8 L 589 277.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="302" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="323" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Network adapter</text>
+<text x="56" y="339" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">What an application opens when it asks for a device</text>
+<rect x="600" y="302" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="323" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">CnuasNIC, with a kernel driver and a verbs provider</text>
+<line x1="566" y1="325" x2="588" y2="325" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 325 L 589 320.8 L 589 329.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="354" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="375" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Server sled</text>
+<text x="56" y="391" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">A blade carrying processors, memory and adapters</text>
+<rect x="600" y="354" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="375" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">A guest machine, with its own devices</text>
+<line x1="566" y1="377" x2="588" y2="377" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 377 L 589 372.8 L 589 381.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="406" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="427" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Power shelf and batteries</text>
+<text x="56" y="443" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Six supplies and six battery units on a shared bar</text>
+<rect x="600" y="406" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="427" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">Emulated firmware on the same protocol</text>
+<line x1="566" y1="429" x2="588" y2="429" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 429 L 589 424.8 L 589 433.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="458" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="479" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">Management controller</text>
+<text x="56" y="495" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">The firmware that owns power, health and console</text>
+<rect x="600" y="458" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="479" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">OpenBMC, unmodified, on an emulated processor</text>
+<line x1="566" y1="481" x2="588" y2="481" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 481 L 589 476.8 L 589 485.2 Z" fill="#9b8cd9"/>
+<rect x="40" y="510" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="56" y="531" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8e2ec" text-anchor="start" font-weight="600" font-style="normal">The building</text>
+<text x="56" y="547" font-family="Inter,Helvetica,Arial,sans-serif" font-size="9.5" fill="#7d8b99" text-anchor="start" font-weight="normal" font-style="normal">Halls, rooms, plant, and the grid connection they need</text>
+<rect x="600" y="510" width="520" height="46" fill="#111823" stroke="#243040" stroke-width="1.2" rx="4" opacity="1.0"/>
+<text x="616" y="531" font-family="Inter,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4fb3d9" text-anchor="start" font-weight="600" font-style="normal">A campus twin in OpenUSD</text>
+<line x1="566" y1="533" x2="588" y2="533" stroke="#9b8cd9" stroke-width="1.4"/>
+<path d="M 596 533 L 589 528.8 L 589 537.2 Z" fill="#9b8cd9"/>
+</svg>
