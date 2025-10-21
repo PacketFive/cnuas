@@ -1,0 +1,9 @@
+common --enable_bzlmod
+build --incompatible_strict_action_env
+build --color=yes
+build --show_timestamps
+test --test_output=errors
+test --test_summary=detailed
+
+build:ci --verbose_failures
+build:ci --announce_rc
