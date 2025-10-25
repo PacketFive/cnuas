@@ -1,0 +1,64 @@
+package(default_visibility = ["//visibility:public"])
+
+# Switch (RoCE/IB virtual TOR — CnuasSwitch)
+alias(
+    name = "switch",
+    actual = "//src/cnuasswitch/switch:cnuas-vswitchd",
+)
+
+# CnuasLink Switch (NVSwitch-equivalent — CnuasLink)
+alias(
+    name = "cnuaslink-switch",
+    actual = "//src/cnuaslink/switch:cnuasgpu-link-switchd",
+)
+
+# CLIs
+alias(
+    name = "cli",
+    actual = "//src/cnuasswitch/cli:cnuas-cli",
+)
+
+alias(
+    name = "cnuaslink-cli",
+    actual = "//src/cnuaslink/cli:cnuaslink-cli",
+)
+
+alias(
+    name = "webui-backend",
+    actual = "//src/cnuasswitch/webui/backend:cnuas-webui",
+)
+
+filegroup(
+    name = "all-binaries",
+    srcs = [
+        ":cli",
+        ":cnuaslink-cli",
+        ":cnuaslink-switch",
+        ":switch",
+        ":webui-backend",
+    ],
+)
+
+filegroup(
+    name = "all-debs",
+    srcs = [
+        "//packaging/cli:cli_deb",
+        "//packaging/switch:switch_deb",
+        "//packaging/webui:webui_deb",
+    ],
+)
+
+alias(
+    name = "bzImage",
+    actual = "//build/kernel:bzImage",
+)
+
+alias(
+    name = "qemu",
+    actual = "//build/qemu:qemu_binary",
+)
+
+alias(
+    name = "kernel-modules",
+    actual = "//build/modules:cnuas_modules",
+)
