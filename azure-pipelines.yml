@@ -1,0 +1,218 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-24.04'
+
+variables:
+  BAZEL_VERSION: '9.1.0'
+
+stages:
+  - stage: Build
+    jobs:
+      - job: SwitchAndPackages
+        displayName: 'Build Switch + CLI + WebUI + Packages'
+        timeoutInMinutes: 30
+        steps:
+          - checkout: self
+            submodules: false
+
+          - script: |
+              sudo wget -q -O /usr/local/bin/bazel \
+                https://github.com/bazelbuild/bazelisk/releases/latest/download/bazelisk-linux-amd64
+              sudo chmod +x /usr/local/bin/bazel
+              bazel --version
+            displayName: 'Install Bazel'
+
+          - script: |
+              sudo apt-get update -q
+              sudo apt-get install -y -q libjansson-dev libcurl4-openssl-dev
+            displayName: 'Install system deps'
+
+          - script: |
+              bazel build --config=ci //:all-binaries
+            displayName: 'Build binaries'
+
+          - script: |
+              bazel build --config=ci //:all-debs
+            displayName: 'Build .deb packages'
+
+          - script: |
+              ls -lh bazel-bin/packaging/*/*.deb
+            displayName: 'List artifacts'
+
+          - publish: 'bazel-bin/packaging/switch/cnuas-switch_0.1.0_amd64.deb'
+            artifact: 'cnuas-switch-deb'
+            displayName: 'Publish switch .deb'
+
+          - publish: 'bazel-bin/packaging/cli/cnuas-cli_0.1.0_amd64.deb'
+            artifact: 'cnuas-cli-deb'
+            displayName: 'Publish CLI .deb'
+
+          - publish: 'bazel-bin/packaging/webui/cnuas-webui_0.1.0_amd64.deb'
+            artifact: 'cnuas-webui-deb'
+            displayName: 'Publish WebUI .deb'
+
+  - stage: Test
+    dependsOn: Build
+    jobs:
+      - job: SwitchTests
+        displayName: 'Switch Functional Tests'
+        timeoutInMinutes: 15
+        steps:
+          - checkout: self
+            submodules: false
+
+          - script: |
+              sudo apt-get update -q
+              sudo apt-get install -y -q libjansson-dev libcurl4-openssl-dev python3-pip python3-pytest
+            displayName: 'Install deps'
+
+          - script: |
+              cd src/cnuasswitch/switch && make
+            displayName: 'Build switch (Make)'
+
+          - script: |
+              python3 -m pytest tests/ -v --tb=short --junitxml=$(Build.ArtifactStagingDirectory)/test-results.xml
+            displayName: 'Run tests'
+
+          - task: PublishTestResults@2
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: '$(Build.ArtifactStagingDirectory)/test-results.xml'
+              testRunTitle: 'Switch Tests'
+            condition: always()
+
+      - job: Orv3Firmware
+        displayName: 'ORV3 Power Shelf Firmware'
+        timeoutInMinutes: 15
+        steps:
+          - checkout: self
+            submodules: false
+
+          - script: |
+              sudo apt-get update -q
+              sudo apt-get install -y -q gcc-arm-none-eabi
+            displayName: 'Install ARM toolchain'
+
+          # Keeps the emulated PSU and BBU registers byte-compatible with the
+          # rackmon maps they are generated from.
+          - script: |
+              python3 scripts/gen-orv3-regmap.py --check
+            displayName: 'Check ORV3 register maps are in sync'
+
+          # Runs on the host, so the ORV3 Modbus behaviour stays covered even
+          # though CI carries no Renode.
+          - script: |
+              make -C bmc/firmware/orv3 test
+            displayName: 'Run ORV3 PSU/BBU unit tests'
+
+          - script: |
+              make -C bmc/firmware/orv3 firmware
+            displayName: 'Build Cortex-M satellite firmware'
+
+      - job: FacilityTwin
+        displayName: 'Facility Twin (OpenUSD)'
+        timeoutInMinutes: 15
+        steps:
+          - checkout: self
+            submodules: false
+
+          - script: |
+              python3 -m pip install --upgrade pip
+              python3 -m pip install pytest usd-core
+            displayName: 'Install usd-core and pytest'
+
+          # The space planner and the power model are pure Python, and USD
+          # emission runs headless with no GPU, so the whole generator is
+          # covered on a plain hosted agent.
+          - script: |
+              PYTHONPATH=facility/src python3 -m pytest facility/tests -q
+            displayName: 'Test campus planner, power model and USD emission'
+
+          # Proves the campus actually generates end to end, not just that its
+          # parts pass in isolation.
+          - script: |
+              PYTHONPATH=facility/src python3 -m cnuas_facility.cli build \
+                --out $(Build.ArtifactStagingDirectory)/campus.usda
+            displayName: 'Generate the reference campus'
+
+          - publish: $(Build.ArtifactStagingDirectory)/campus.usda
+            artifact: campus-usd
+            displayName: 'Publish the campus stage'
+
+      - job: DocFormat
+        displayName: 'Document Formatting'
+        timeoutInMinutes: 5
+        steps:
+          - checkout: self
+            submodules: true
+
+          - script: |
+              python3 scripts/check-doc-format.py
+            displayName: 'Check document formatting'
+
+      - job: Docs
+        displayName: 'Datasheets + MkDocs Site'
+        timeoutInMinutes: 30
+        steps:
+          - checkout: self
+            submodules: true
+
+          - script: |
+              sudo apt-get update -q
+              sudo apt-get install -y -q pandoc texlive-xetex texlive-fonts-recommended
+              python3 -m pip install --quiet mkdocs mkdocs-material pymdown-extensions
+            displayName: 'Install pandoc, xelatex and mkdocs'
+
+          # This has to run before mkdocs, not after. docs/datasheets/index.md
+          # links every sheet as ../pdf/<Name>_Datasheet.pdf, and the
+          # docs/hooks/datasheet_pdfs.py hook registers those from
+          # out/datasheets/. MkDocs validates internal links against its file
+          # set, so with no PDFs built the strict run aborts with one broken
+          # link per sheet rather than merely publishing without downloads.
+          - script: |
+              python3 scripts/datasheet/build.py
+            displayName: 'Render branded datasheet PDFs'
+
+          - script: |
+              mkdocs build --strict
+            displayName: 'Build the site, strict'
+
+          - publish: out/datasheets
+            artifact: datasheets-pdf
+            displayName: 'Publish the datasheet PDFs'
+
+      - job: CnuasIRTools
+        displayName: 'CnuasIR Toolchain'
+        timeoutInMinutes: 10
+        steps:
+          - checkout: self
+            submodules: true
+
+          # The suite cross checks its decoder against objdump. Without a
+          # RISC-V toolchain that group skips rather than fails, which would
+          # quietly drop the only external oracle the decoder is held to.
+          - script: |
+              sudo apt-get update -q
+              sudo apt-get install -y -q binutils-riscv64-unknown-elf
+            displayName: 'Install the RISC-V binutils oracle'
+
+          - script: |
+              make -C src/cnuasgpu/tools check
+            displayName: 'CnuasIR packer, validator and disassembler'
+
+      - job: HostLibraries
+        displayName: 'CnuasGPU Host Libraries'
+        timeoutInMinutes: 15
+        steps:
+          - checkout: self
+            submodules: true
+
+          # Only the tests needing neither a device nor a guest. The
+          # gated ones are covered by the nightly e2e stage.
+          - script: |
+              make -C src/cnuasgpu/lib check
+            displayName: 'Host tests, compute, CnuasIR, CnuasBLAS, CnuasLink, CnuasCCL'
