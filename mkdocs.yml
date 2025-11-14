@@ -1,0 +1,74 @@
+site_name: Cnuas Virtual AI HPC Infrastructure
+site_description: Documentation for Cnuas, a software-emulated virtual AI and HPC infrastructure
+site_url: https://cnuas.io/docs/
+repo_url: https://github.com/PacketFive/cnuas
+repo_name: PacketFive/cnuas
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+hooks:
+  - hooks/versions.py
+  - hooks/openapi.py
+  - hooks/simulation_video.py
+
+extra:
+  social:
+    - icon: fontawesome/solid/globe
+      link: https://cnuas.io
+      name: cnuas.io
+    - icon: fontawesome/brands/github
+      link: https://github.com/PacketFive/cnuas
+      name: Cnuas on GitHub
+
+extra_javascript:
+  - https://unpkg.com/mermaid@10/dist/mermaid.min.js
+
