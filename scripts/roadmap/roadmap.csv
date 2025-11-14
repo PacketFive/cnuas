@@ -62,10 +62,10 @@ CnuasGPU: Virtual GPU + Runtime,TF32 matrix multiply with FP32 accumulation,Plan
 CnuasGPU: Virtual GPU + Runtime,BF16 matrix multiply entry point and conversion,Planned,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,2:4 structured sparsity metadata layout and sparse entry point,Planned,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,Quantised dequantise-to-SGEMM compute paths,Planned,,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,Host character device for the ioctl ABI,In Progress,HDEV1,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,Configurable zero-copy pinned allocations and DMA-BUF sharing,In Progress,HDEV2,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,Ordered batched asynchronous queue and pollable completions,In Progress,HDEV3,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,Loaded host-device feature matrix under QEMU KASAN and lock debugging,In Progress,HDEV4,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Host character device for the ioctl ABI,Available,HDEV1,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Configurable zero-copy pinned allocations and DMA-BUF sharing,Available,HDEV2,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Ordered batched asynchronous queue and pollable completions,Available,HDEV3,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Loaded host-device feature matrix under QEMU KASAN and lock debugging,Available,HDEV4,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,vLLM integration,Planned,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,Documentation pass,Planned,6.6,PacketFive/CnuasGPU
 Interconnect Research: CXL before UALink,CXL specification and device-profile assessment with QEMU/Linux reuse,Planned,CXL1,PacketFive/cnuas
