@@ -32,6 +32,9 @@ theme:
   icon:
     repo: fontawesome/brands/github
 
+nav:
+  - Design:
+      - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
 
 markdown_extensions:
   - admonition
