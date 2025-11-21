@@ -34,6 +34,7 @@ theme:
 
 nav:
   - Design:
+      - CnuasGPU: CnuasGPU_Design.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
 
 markdown_extensions:
