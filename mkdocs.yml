@@ -35,6 +35,7 @@ theme:
 nav:
   - Design:
       - CnuasGPU: CnuasGPU_Design.md
+      - CnuasGPU as a Soft-GPU: CnuasGPU_SoftGPU.md
       - CnuasGPU Host Character Device: CnuasGPU_Host_CharDev.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
 
