@@ -34,6 +34,7 @@ theme:
 
 nav:
   - Design:
+      - CnuasLink Switch (GPU fabric): CnuasLink_Switch_Design.md
       - CnuasGPU: CnuasGPU_Design.md
       - CnuasGPU as a Soft-GPU: CnuasGPU_SoftGPU.md
       - CnuasGPU Host Character Device: CnuasGPU_Host_CharDev.md

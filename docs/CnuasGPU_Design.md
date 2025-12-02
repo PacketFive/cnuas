@@ -394,6 +394,7 @@ on `--gpus` flag.
 ## 8. Multi-GPU and CnuasLink
 
 The CnuasLink fabric is described in detail in
+[CnuasLink Switch Design](CnuasLink_Switch_Design.md).
 
 Summary as it relates to CnuasGPU:
 
