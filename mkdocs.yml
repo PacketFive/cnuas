@@ -41,6 +41,7 @@ nav:
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Reference:
       - Build System: Cnuas_Build_System.md
+      - CI Strategy: Cnuas_CI_Strategy.md
 
 markdown_extensions:
   - admonition
