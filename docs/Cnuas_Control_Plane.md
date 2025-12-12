@@ -356,3 +356,305 @@ GET /api/ports/0/ecn
 
 ---
 
+## 4. Forwarding Table Commands
+
+### 4.1 `fdb_add`, Add Static MAC FDB Entry
+
+Add a static entry to the MAC forwarding database.
+
+**Request:**
+```json
+{"cmd": "fdb_add", "mac": "02:00:00:00:00:01", "vlan": 100, "port": 0}
+```
+
+**Parameters:**
+
+| Parameter | Type | Required | Values | Description |
+|---|---|---|---|---|
+| `mac` | string | Yes | `XX:XX:XX:XX:XX:XX` | MAC address |
+| `vlan` | integer | Yes | 0, 4094 (0 = untagged) | VLAN ID |
+| `port` | integer | Yes | 0, 8 | Egress port number |
+
+**Response:**
+```json
+{"status": "ok", "mac": "02:00:00:00:00:01", "vlan": 100, "port": 0, "type": "static"}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli fdb add --mac 02:00:00:00:00:01 --vlan 100 --port 0
+```
+
+**Web UI equivalent:**
+```
+POST /api/fdb
+Body: {"mac": "02:00:00:00:00:01", "vlan": 100, "port": 0}
+```
+
+---
+
+### 4.2 `fdb_del`, Delete MAC FDB Entry
+
+Remove a MAC forwarding database entry (static or learned).
+
+**Request:**
+```json
+{"cmd": "fdb_del", "mac": "02:00:00:00:00:01", "vlan": 100}
+```
+
+**Parameters:**
+
+| Parameter | Type | Required | Values | Description |
+|---|---|---|---|---|
+| `mac` | string | Yes | `XX:XX:XX:XX:XX:XX` | MAC address |
+| `vlan` | integer | Yes | 0, 4094 | VLAN ID |
+
+**Response:**
+```json
+{"status": "ok", "mac": "02:00:00:00:00:01", "vlan": 100, "deleted": true}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli fdb del --mac 02:00:00:00:00:01 --vlan 100
+```
+
+**Web UI equivalent:**
+```
+DELETE /api/fdb
+Body: {"mac": "02:00:00:00:00:01", "vlan": 100}
+```
+
+---
+
+### 4.3 `fdb_dump`, Dump MAC Forwarding Database
+
+List all entries in the MAC forwarding database.
+
+**Request:**
+```json
+{"cmd": "fdb_dump"}
+```
+
+**Response:**
+```json
+{
+    "status": "ok",
+    "entries": [
+        {"mac": "02:00:00:00:00:01", "vlan": 100, "port": 0, "type": "static", "age": 0},
+        {"mac": "02:00:00:00:00:02", "vlan": 100, "port": 1, "type": "learned", "age": 45},
+        {"mac": "02:00:00:00:00:05", "vlan": 0,   "port": 3, "type": "learned", "age": 12}
+    ],
+    "count": 3
+}
+```
+
+**Entry fields:**
+
+| Field | Description |
+|---|---|
+| `type` | `"static"` (manually added) or `"learned"` (auto-discovered from source MAC) |
+| `age` | Seconds since last seen (learned entries only; static entries always 0) |
+
+**CLI equivalent:**
+```bash
+cnuas-cli fdb show
+cnuas-cli fdb show --json
+```
+
+**CLI output (table format):**
+```
+MAC                VLAN  PORT  TYPE     AGE
+─────────────────  ────  ────  ───────  ───
+02:00:00:00:00:01  100   0     static   -
+02:00:00:00:00:02  100   1     learned  45s
+02:00:00:00:00:05  0     3     learned  12s
+
+3 entries
+```
+
+**Web UI equivalent:**
+```
+GET /api/fdb
+```
+
+---
+
+### 4.4 `lft_add`, Add IB LID Forwarding Table Entry
+
+Add a static entry to the InfiniBand LID forwarding table.
+
+**Request:**
+```json
+{"cmd": "lft_add", "dlid": 1, "port": 0}
+```
+
+**Parameters:**
+
+| Parameter | Type | Required | Values | Description |
+|---|---|---|---|---|
+| `dlid` | integer | Yes | 1, 65535 | Destination LID |
+| `port` | integer | Yes | 0, 7 | Egress fabric port number |
+
+**Response:**
+```json
+{"status": "ok", "dlid": 1, "port": 0}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli lft add --dlid 1 --port 0
+```
+
+**Web UI equivalent:**
+```
+POST /api/lft
+Body: {"dlid": 1, "port": 0}
+```
+
+---
+
+### 4.5 `lft_del`, Delete IB LFT Entry
+
+**Request:**
+```json
+{"cmd": "lft_del", "dlid": 1}
+```
+
+**Response:**
+```json
+{"status": "ok", "dlid": 1, "deleted": true}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli lft del --dlid 1
+```
+
+**Web UI equivalent:**
+```
+DELETE /api/lft
+Body: {"dlid": 1}
+```
+
+---
+
+### 4.6 `lft_dump`, Dump IB LID Forwarding Table
+
+**Request:**
+```json
+{"cmd": "lft_dump"}
+```
+
+**Response:**
+```json
+{
+    "status": "ok",
+    "entries": [
+        {"dlid": 1, "port": 0},
+        {"dlid": 2, "port": 1},
+        {"dlid": 10, "port": 6}
+    ],
+    "count": 3
+}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli lft show
+```
+
+**CLI output (table format):**
+```
+DLID  PORT
+────  ────
+1     0
+2     1
+10    6
+
+3 entries
+```
+
+**Web UI equivalent:**
+```
+GET /api/lft
+```
+
+---
+
+## 5. Telemetry Commands
+
+### 5.1 `telemetry_dump`, Dump All Port Counters
+
+Retrieve all telemetry counters for all ports in a single response.
+
+**Request:**
+```json
+{"cmd": "telemetry_dump"}
+```
+
+**Response:**
+```json
+{
+    "status": "ok",
+    "ports": [
+        {
+            "port": 0, "role": "FABRIC",
+            "rx_frames": 15432, "tx_frames": 15100,
+            "rx_bytes": 4523100, "tx_bytes": 4418000,
+            "rx_drops": 3, "tx_drops": 0,
+            "pfc_pause_sent": 12, "pfc_pause_received": 8,
+            "ecn_marked": 42, "classify_errors": 0,
+            "queues": [
+                {"priority": 0, "occupancy": 1024, "buffer_size": 65536},
+                {"priority": 3, "occupancy": 48000, "buffer_size": 65536},
+                ...
+            ]
+        },
+        ...
+    ],
+    "fdb_entries": 42,
+    "lft_entries": 8
+}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli telemetry show
+cnuas-cli telemetry show --json
+```
+
+**Web UI equivalent:**
+```
+GET /api/telemetry
+WebSocket /ws/telemetry    → Real-time streaming (polled every 1s)
+```
+
+---
+
+### 5.2 `telemetry_clear`, Reset All Counters
+
+Reset all port telemetry counters to zero.
+
+**Request:**
+```json
+{"cmd": "telemetry_clear"}
+```
+
+**Response:**
+```json
+{"status": "ok", "cleared": true}
+```
+
+**CLI equivalent:**
+```bash
+cnuas-cli telemetry clear
+```
+
+**Web UI equivalent:**
+```
+POST /api/telemetry/clear
+```
+
+---
+
