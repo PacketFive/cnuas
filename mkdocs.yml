@@ -40,6 +40,7 @@ nav:
       - CnuasGPU Host Character Device: CnuasGPU_Host_CharDev.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Reference:
+      - Control Plane: Cnuas_Control_Plane.md
       - Build System: Cnuas_Build_System.md
       - CI Strategy: Cnuas_CI_Strategy.md
 
