@@ -33,6 +33,7 @@ theme:
     repo: fontawesome/brands/github
 
 nav:
+  - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Design:
       - CnuasLink Switch (GPU fabric): CnuasLink_Switch_Design.md
       - CnuasGPU: CnuasGPU_Design.md
