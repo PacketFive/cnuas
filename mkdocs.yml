@@ -44,6 +44,7 @@ nav:
       - Control Plane: Cnuas_Control_Plane.md
       - Build System: Cnuas_Build_System.md
       - CI Strategy: Cnuas_CI_Strategy.md
+      - Deployment: Cnuas_Deployment.md
 
 markdown_extensions:
   - admonition
