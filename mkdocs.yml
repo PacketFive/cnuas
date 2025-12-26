@@ -40,6 +40,7 @@ nav:
       - CnuasGPU as a Soft-GPU: CnuasGPU_SoftGPU.md
       - CnuasGPU Host Character Device: CnuasGPU_Host_CharDev.md
       - Driver & Userspace: Cnuas_Driver_Design.md
+      - Facility Twin (OpenUSD): Cnuas_Facility_Twin_Design.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Reference:
       - Control Plane: Cnuas_Control_Plane.md

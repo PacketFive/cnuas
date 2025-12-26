@@ -176,3 +176,5 @@ python3 facility/scripts/render_plan.py --out docs/assets/facility
 
 ## Where to read further
 
+- [Facility Twin design](Cnuas_Facility_Twin_Design.md), how the generator and
+  the power model work
