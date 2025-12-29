@@ -185,5 +185,6 @@ actually runs, and the rootfs then fails to assemble.
 
 The management topology, fidelity tiers, and how these BMCs wire into the QEMU
 blades are described in
+[`docs/Cnuas_OCP_Rack_Management_Design.md`](../../docs/Cnuas_OCP_Rack_Management_Design.md).
 The Renode satellite microcontrollers the RMC and switch BMCs talk to over
 sideband buses are in [`../renode`](../renode).

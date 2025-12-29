@@ -178,3 +178,5 @@ python3 facility/scripts/render_plan.py --out docs/assets/facility
 
 - [Facility Twin design](Cnuas_Facility_Twin_Design.md), how the generator and
   the power model work
+- [OCP Rack Management design](Cnuas_OCP_Rack_Management_Design.md), the ORv3
+  power shelf the telemetry comes from
