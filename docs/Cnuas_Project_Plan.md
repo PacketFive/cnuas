@@ -74,6 +74,7 @@ The [FPGA epic (#51)](https://github.com/PacketFive/CnuasGPU/issues/51) on
 board tests → release**, with no delivery dates. Functional simulation,
 synthesis, bitstreams and board validation remain future work, not completed
 implementation awaiting only release/legal review. See the
+[roadmap FPGA acceptance gates](Cnuas_Roadmap.md#epic-2a-cnuasgpu-fpga-ip-polarfire-soc-icicle-kit).
 
 The closed [historical skeleton task (#24)](https://github.com/PacketFive/CnuasGPU/issues/24)
 was superseded, not evidence of functional RTL completion. Its historical

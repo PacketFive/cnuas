@@ -309,3 +309,4 @@ The generator is tested without a GPU and without a renderer.
 | Workload profiles driving the shelf |
 
 Planned extensions to the twin are carried in the
+[Cnuas Roadmap](Cnuas_Roadmap.md).

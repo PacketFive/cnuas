@@ -440,4 +440,5 @@ The agent advertises `CNUAS_FPGA=1`; fpga-tagged jobs land here.
 ## 13. Deferred decisions
 
 Decisions that remain open for this component are carried in the
+[Cnuas Roadmap](Cnuas_Roadmap.md).
 
