@@ -499,6 +499,7 @@ The supplied profile is deliberately analytic and uncalibrated. Its output is
 a deterministic virtual-time estimate, not a prediction of physical hardware.
 A target profile can be called calibrated only after fitting named hardware
 measurements and reporting error on held-out workloads. See the
+[timing model design](Cnuas_Timing_Model.md).
 
 ### Epic 11, Deferred design decisions
 

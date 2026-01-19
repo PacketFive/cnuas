@@ -23,6 +23,7 @@ target and reporting error on measurements that were not used for fitting.
 The MkDocs site has a dedicated [Calibrated Virtual Time](../docs/timing/index.md)
 section:
 
+- [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
 
 ## Run
 

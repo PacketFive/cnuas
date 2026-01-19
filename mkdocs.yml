@@ -45,6 +45,8 @@ nav:
       - OCP Rack Management (BMC/Redfish): Cnuas_OCP_Rack_Management_Design.md
       - Facility Twin (OpenUSD): Cnuas_Facility_Twin_Design.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
+  - Calibrated Virtual Time:
+      - Architecture and Algorithm: Cnuas_Timing_Model.md
   - Reference:
       - Control Plane: Cnuas_Control_Plane.md
       - Programmability (CLI & REST API): Cnuas_Programmability.md
