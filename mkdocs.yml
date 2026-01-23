@@ -37,6 +37,7 @@ nav:
   - Roadmap: Cnuas_Roadmap.md
   - Project Plan: Cnuas_Project_Plan.md
   - Design:
+      - System Topology: Cnuas_Topology.md
       - CnuasLink Switch (GPU fabric): CnuasLink_Switch_Design.md
       - CnuasGPU: CnuasGPU_Design.md
       - CnuasGPU as a Soft-GPU: CnuasGPU_SoftGPU.md

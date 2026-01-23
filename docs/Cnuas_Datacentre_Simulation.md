@@ -180,3 +180,4 @@ python3 facility/scripts/render_plan.py --out docs/assets/facility
   the power model work
 - [OCP Rack Management design](Cnuas_OCP_Rack_Management_Design.md), the ORv3
   power shelf the telemetry comes from
+- [System Topology](Cnuas_Topology.md), the emulated rack in detail
