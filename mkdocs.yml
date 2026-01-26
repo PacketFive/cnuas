@@ -54,6 +54,7 @@ nav:
       - Build System: Cnuas_Build_System.md
       - CI Strategy: Cnuas_CI_Strategy.md
       - Deployment: Cnuas_Deployment.md
+      - VM Lifecycle: Cnuas_VM_Lifecycle.md
   - Guides:
       - RoCE & IB HowTo: Cnuas_RoCE_IB_HowTo.md
 
