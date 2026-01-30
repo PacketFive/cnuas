@@ -36,6 +36,7 @@ nav:
   - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Roadmap: Cnuas_Roadmap.md
   - Project Plan: Cnuas_Project_Plan.md
+  - Validation Matrix: Cnuas_Validation_Matrix.md
   - Design:
       - System Topology: Cnuas_Topology.md
       - CnuasLink Switch (GPU fabric): CnuasLink_Switch_Design.md
