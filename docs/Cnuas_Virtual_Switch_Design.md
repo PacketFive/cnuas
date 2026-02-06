@@ -750,3 +750,453 @@ This section provides a summary of the management API. The control plane documen
 
 ---
 
+## 11. Management Interfaces, Web UI & CLI
+
+Both the Web UI and CLI are **clients of the management socket API** defined in §10. They translate user actions into JSON commands sent over `/var/run/cnuas/mgmt.sock`, keeping the C switch daemon free of any UI concerns.
+
+```mermaid
+flowchart TB
+    CLI["cnuas-cli<br/>Python"] -->|JSON over UNIX<br/>domain socket| SW["cnuas-vswitchd<br/>mgmt.sock control plane"]
+    WEB["cnuas-webui<br/>Python + React/HTML"] -->|JSON over UNIX<br/>domain socket| SW
+    classDef blue fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
+    classDef green fill:#dcfce7,stroke:#166534,color:#14532d
+    class CLI,WEB blue
+    class SW green
+```
+
+### 11.1 CLI, `cnuas-cli`
+
+A **Python command-line tool** for managing the switch from the terminal. It connects to the management UNIX socket via `asyncio`, sends JSON commands, and pretty-prints the responses.
+
+#### 11.1.1 Python Toolchain
+
+| Tool | Purpose |
+|---|---|
+| **Typer** | CLI framework (type-hint driven, auto-generates `--help`) |
+| **asyncio** | Async I/O for non-blocking socket communication |
+| **Pydantic** | Data validation & serialization for API request/response models |
+| **Rich** | Terminal formatting (tables, syntax highlighting, progress bars) |
+| **Ruff** | Linting & formatting (replaces flake8, black, isort) |
+| **Poetry** | Dependency management & packaging |
+| **pytest + pytest-asyncio** | Testing (async-aware) |
+| **mypy** | Static type checking |
+
+All Python code uses **strict static typing**, no `Any` types, all function signatures fully annotated.
+
+#### 11.1.2 Command Structure
+
+The CLI uses a `<resource> <action> [options]` pattern inspired by `ip` and `mlxconfig`:
+
+```bash
+# Port management
+cnuas-cli port status                          # Show all ports
+cnuas-cli port status 0                        # Show port 0 details
+cnuas-cli port set-mode 0 STRICT_ETH           # Set port 0 to Ethernet-only
+cnuas-cli port set-mode 2 AUTO                 # Set port 2 to auto-detect
+cnuas-cli port link-up 0                       # Administratively bring port 0 up
+cnuas-cli port link-down 0                     # Administratively bring port 0 down
+
+# DCB - Priority Flow Control
+cnuas-cli pfc enable 0 --priorities 3,4        # Enable PFC on port 0, priorities 3 and 4
+cnuas-cli pfc disable 0 --priorities 0,1,2,5,6,7
+cnuas-cli pfc status 0                         # Show PFC state per priority
+
+# DCB - Enhanced Transmission Selection
+cnuas-cli ets set 0 \
+    --prio-tc 0:0,1:0,2:0,3:3,4:3,5:0,6:0,7:7 \
+    --tc-bw 0:50,3:50 \
+    --tc-tsa 0:ets,3:ets,7:strict
+cnuas-cli ets status 0                         # Show ETS config on port 0
+
+# DCB - ECN
+cnuas-cli ecn set 0 --enable --threshold 32768 --probability 10
+cnuas-cli ecn status 0
+
+# Forwarding tables
+cnuas-cli fdb show                             # Dump MAC forwarding database
+cnuas-cli fdb add --mac 02:00:00:00:00:01 --vlan 100 --port 0
+cnuas-cli fdb del --mac 02:00:00:00:00:01 --vlan 100
+cnuas-cli lft show                             # Dump IB LID forwarding table
+cnuas-cli lft add --dlid 1 --port 0
+
+# Telemetry
+cnuas-cli telemetry show                       # Dump all port counters
+cnuas-cli telemetry clear                      # Reset all counters
+
+# Global
+cnuas-cli --socket /path/to/mgmt.sock ...      # Override default socket path
+```
+
+#### 11.1.3 Output Formatting
+
+The CLI outputs human-readable tables by default and supports `--json` for machine-readable output:
+
+```bash
+$ cnuas-cli port status
+PORT  ROLE     MODE        LINK   RX-FRAMES  TX-FRAMES  RX-DROPS  PFC-TX  ECN-MARK
+────  ───────  ──────────  ─────  ─────────  ─────────  ────────  ──────  ────────
+0     FABRIC   AUTO        UP         15432      15100         3      12        42
+1     FABRIC   AUTO        UP          8210       8190         0       0         0
+2     FABRIC   STRICT_IB   UP          4500       4500         0       0         0
+3     FABRIC   AUTO        DOWN           0          0         0       0         0
+4     FABRIC   AUTO        DOWN           0          0         0       0         0
+5     FABRIC   AUTO        DOWN           0          0         0       0         0
+6     FABRIC   AUTO        UP          2100       2050         1       2         0
+7     FABRIC   AUTO        UP          2100       2040         0       3         0
+8     UPLINK   STRICT_ETH  UP         50000      49800        10       -         -
+9     CONSOLE  -           -              -          -         -       -         -
+
+$ cnuas-cli port status 0 --json
+{"status": "ok", "port": 0, "role": "FABRIC", "link_state": "UP", ...}
+```
+
+### 11.2 Web UI, `cnuas-webui`
+
+A **browser-based dashboard** for visual switch management. It provides real-time port status, DCB configuration, forwarding table inspection, and live telemetry visualization.
+
+#### 11.2.1 Architecture
+
+The Web UI is a **Python backend (FastAPI) + Next.js/React frontend (TypeScript)**:
+
+```mermaid
+flowchart TB
+    subgraph BROWSER["Browser"]
+        FE["Frontend<br/>Next.js + React + TS"]
+        DASH["Dashboard + DCB panels<br/>FDB/LFT + telemetry"]
+        TOPO["Topology diagram<br/>React Flow"]
+        FE --- DASH
+        FE --- TOPO
+    end
+    FE -->|REST API + WebSocket| BE["cnuas-webui backend<br/>Python FastAPI"]
+    BE --> API["Translate REST to<br/>JSON mgmt commands"]
+    BE --> WS["WebSocket proxy<br/>real-time telemetry"]
+    BE --> MODELS["Pydantic models<br/>request/response"]
+    BE -->|UNIX socket| SW["cnuas-vswitchd<br/>mgmt.sock"]
+    BE --> URL["Default URL<br/>localhost:8080"]
+    classDef blue fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
+    classDef green fill:#dcfce7,stroke:#166534,color:#14532d
+    classDef amber fill:#fef3c7,stroke:#b45309,color:#78350f
+    class FE,DASH,TOPO blue
+    class BE,API,WS,MODELS amber
+    class SW,URL green
+```
+
+#### 11.2.2 Technology Stack
+
+**Backend (Python):**
+
+| Tool | Purpose |
+|---|---|
+| **FastAPI** | Async REST API + WebSocket proxy |
+| **Uvicorn** | ASGI server |
+| **Pydantic** | Request/response validation (shared models with CLI) |
+| **asyncio** | Non-blocking mgmt.sock communication |
+| **Poetry** | Dependency management (shared `pyproject.toml` with CLI) |
+| **Ruff** | Linting & formatting |
+| **pytest + httpx** | API integration testing |
+
+**Frontend (TypeScript):**
+
+| Tool | Purpose |
+|---|---|
+| **Next.js 14+** | React framework (App Router, SSR/SSG) |
+| **React 18+** | UI component library |
+| **TypeScript** | Static typing |
+| **Recharts** | Telemetry charts (time-series, gauges) |
+| **React Flow** | Topology diagram (TOR-to-TOR visualization) |
+| **Tailwind CSS** | Utility-first styling |
+| **SWR / React Query** | Data fetching & cache (REST polling + WebSocket) |
+| **shadcn/ui** | Accessible UI components (tables, forms, dialogs) |
+
+- The Web UI is a **separate process** from the switch daemon, clean separation of concerns
+- The FastAPI backend and Next.js frontend can be developed independently
+- Next.js can be deployed as a static export (`next export`) or server-rendered
+- Students can study the REST→UNIX-socket proxy pattern
+
+#### 11.2.3 REST API Endpoints
+
+The Web UI backend exposes REST endpoints that map 1:1 to the management socket JSON commands:
+
+| Method | Endpoint | Maps to mgmt cmd | Description |
+|---|---|---|---|
+| `GET` | `/api/ports` | `port_status` (all) | List all 10 ports with status |
+| `GET` | `/api/ports/{id}` | `port_status` | Single port details |
+| `PUT` | `/api/ports/{id}/mode` | `set_port_mode` | Set port mode |
+| `PUT` | `/api/ports/{id}/link` | `set_link_state` | Set link state |
+| `GET` | `/api/ports/{id}/pfc` | (query) | Get PFC status for port |
+| `PUT` | `/api/ports/{id}/pfc` | `set_pfc` | Configure PFC |
+| `GET` | `/api/ports/{id}/ets` | (query) | Get ETS config for port |
+| `PUT` | `/api/ports/{id}/ets` | `set_ets` | Configure ETS |
+| `GET` | `/api/ports/{id}/ecn` | (query) | Get ECN config for port |
+| `PUT` | `/api/ports/{id}/ecn` | `set_ecn` | Configure ECN |
+| `GET` | `/api/fdb` | `fdb_dump` | Dump MAC FDB |
+| `POST` | `/api/fdb` | `fdb_add` | Add FDB entry |
+| `DELETE` | `/api/fdb` | `fdb_del` | Delete FDB entry |
+| `GET` | `/api/lft` | `lft_dump` | Dump IB LFT |
+| `POST` | `/api/lft` | `lft_add` | Add LFT entry |
+| `GET` | `/api/telemetry` | `telemetry_dump` | All port counters |
+| `WebSocket` | `/ws/telemetry` | `telemetry_dump` (polled) | Real-time telemetry stream |
+
+#### 11.2.4 Dashboard Pages
+
+| Page | Description |
+|---|---|
+| **Overview** | Visual 10-port switch front panel. Each port shows link state (green/red LED), role badge, mode, and live RX/TX sparklines. |
+| **Port Detail** | Single-port deep dive: DCB config (PFC/ETS/ECN), queue occupancy gauges, per-priority counters. |
+| **Forwarding Tables** | Searchable/sortable tables for MAC FDB and IB LFT. Add/delete entries inline. |
+| **Telemetry** | Real-time charts (via WebSocket): frame rates, byte throughput, PFC PAUSE events, ECN marks. Time-series with configurable window. |
+| **Topology** | Shows TOR-to-TOR interconnect (when ISL ports are active). Visualizes which ports connect to VMs vs. ISLs. |
+
+#### 11.2.5 Startup
+
+```bash
+# Start the Web UI (connects to switch management socket)
+cnuas-webui --socket /var/run/cnuas/mgmt.sock --listen 0.0.0.0:8080
+
+# Or with defaults
+cnuas-webui   # → http://localhost:8080, socket at /var/run/cnuas/mgmt.sock
+```
+
+---
+
+## 12. Threading & Concurrency
+
+**Decision: Single-threaded.**
+
+All I/O (data plane + control plane) is multiplexed on a single `epoll` event loop. This avoids:
+- Mutexes on forwarding tables
+- Race conditions in PFC state machines
+- Complexity that detracts from the educational goal
+
+**Queue processing** (PFC thresholds, ETS scheduling, ECN marking) is performed inline during the `classify_and_forward()` path. Since this is a software emulation at modest traffic rates, this is acceptable.
+
+If performance becomes a concern in future versions, the data plane could be separated to a dedicated thread with lock-free queues.
+
+---
+
+## 13. Directory Structure
+
+```
+cnuas/
+├── AGENT_CONTEXT.md
+├── mkdocs.yml                              ← MkDocs configuration
+├── pyproject.toml                          ← Poetry: shared Python workspace (CLI + WebUI backend)
+├── ruff.toml                               ← Ruff linter/formatter config
+├── docs/
+│   ├── index.md                            ← Documentation home page
+│   ├── Cnuas_Virtual_Switch_Design.md     ← Switch architecture & design
+│   └── Cnuas_Control_Plane.md             ← Control plane reference (CLI, WebUI, API)
+├── switch/
+│   ├── Makefile
+│   ├── src/
+│   │   ├── main.c                          ← Entry point, argument parsing, daemonize
+│   │   ├── switch.c / switch.h             ← Core switch struct, init/teardown
+│   │   ├── epoll_loop.c / epoll_loop.h     ← Event loop, connection management
+│   │   ├── classifier.c / classifier.h     ← Frame classification (ETH vs IB)
+│   │   ├── eth_pipeline.c / eth_pipeline.h ← Ethernet/RoCEv2 forwarding, FDB
+│   │   ├── ib_pipeline.c / ib_pipeline.h   ← InfiniBand LRH forwarding, LFT
+│   │   ├── pfc.c / pfc.h                   ← Priority Flow Control logic
+│   │   ├── ets.c / ets.h                   ← Enhanced Transmission Selection
+│   │   ├── ecn.c / ecn.h                   ← ECN marking logic
+│   │   ├── mgmt.c / mgmt.h                ← Management socket, JSON command handler
+│   │   ├── otel.c / otel.h                ← OpenTelemetry OTLP exporter (port 9)
+│   │   └── protocol.h                      ← Wire format structs (Ethernet, LRH, PFC frame)
+│   └── include/
+│       └── cnuas_common.h                 ← Shared constants, macros, port role definitions
+├── cli/
+│   ├── cnuas_cli/
+│   │   ├── __init__.py
+│   │   ├── main.py                         ← Typer app entry point
+│   │   ├── commands/
+│   │   │   ├── __init__.py
+│   │   │   ├── port.py                     ← port status/set-mode/link-up/link-down
+│   │   │   ├── pfc.py                      ← pfc enable/disable/status
+│   │   │   ├── ets.py                      ← ets set/status
+│   │   │   ├── ecn.py                      ← ecn set/status
+│   │   │   ├── fdb.py                      ← fdb show/add/del
+│   │   │   ├── lft.py                      ← lft show/add/del
+│   │   │   └── telemetry.py                ← telemetry show/clear
+│   │   ├── client.py                       ← Async management socket client
+│   │   └── models.py                       ← Pydantic models (shared with webui)
+│   └── tests/
+│       └── test_cli.py                     ← CLI command tests
+├── webui/
+│   ├── backend/
+│   │   ├── cnuas_webui/
+│   │   │   ├── __init__.py
+│   │   │   ├── app.py                      ← FastAPI application
+│   │   │   ├── routes/
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── ports.py                ← /api/ports endpoints
+│   │   │   │   ├── dcb.py                  ← /api/ports/{id}/pfc,ets,ecn
+│   │   │   │   ├── tables.py               ← /api/fdb, /api/lft endpoints
+│   │   │   │   └── telemetry.py            ← /api/telemetry + /ws/telemetry
+│   │   │   ├── client.py                   ← Async mgmt socket client
+│   │   │   └── models.py                   ← Pydantic models (shared with CLI)
+│   │   └── tests/
+│   │       └── test_webui_api.py           ← REST API integration tests
+│   └── frontend/
+│       ├── package.json                    ← Node.js dependencies
+│       ├── tsconfig.json                   ← TypeScript configuration
+│       ├── tailwind.config.ts              ← Tailwind CSS config
+│       ├── next.config.js                  ← Next.js configuration
+│       ├── public/                         ← Static assets
+│       └── src/
+│           ├── app/
+│           │   ├── layout.tsx              ← Root layout (navigation, theme)
+│           │   ├── page.tsx                ← Overview dashboard (10-port panel)
+│           │   ├── port/[id]/page.tsx      ← Port detail page
+│           │   ├── tables/page.tsx         ← FDB / LFT table viewer
+│           │   ├── telemetry/page.tsx      ← Real-time telemetry charts
+│           │   └── topology/page.tsx       ← TOR-to-TOR topology diagram
+│           ├── components/
+│           │   ├── port-panel.tsx           ← Port status card with LED indicator
+│           │   ├── pfc-config.tsx           ← PFC configuration form
+│           │   ├── ets-config.tsx           ← ETS configuration form
+│           │   ├── ecn-config.tsx           ← ECN configuration form
+│           │   ├── fdb-table.tsx            ← MAC FDB data table
+│           │   ├── lft-table.tsx            ← IB LFT data table
+│           │   └── telemetry-chart.tsx      ← Time-series chart component
+│           ├── hooks/
+│           │   ├── use-telemetry-ws.ts      ← WebSocket telemetry hook
+│           │   └── use-switch-api.ts        ← REST API data fetching hook
+│           └── lib/
+│               ├── api-client.ts            ← Typed API client
+│               └── types.ts                 ← TypeScript types (mirrors Pydantic models)
+├── tests/
+│   ├── conftest.py                         ← pytest fixtures (switch spawn, endpoint helpers)
+│   ├── test_eth_forwarding.py              ← Ethernet L2 forwarding tests
+│   ├── test_ib_forwarding.py               ← InfiniBand LID routing tests
+│   ├── test_classification.py              ← AUTO mode classification tests
+│   ├── test_pfc.py                         ← PFC PAUSE generation & honoring
+│   ├── test_ets.py                         ← ETS bandwidth scheduling
+│   ├── test_ecn.py                         ← ECN marking behavior
+│   ├── test_mgmt_api.py                    ← Management API JSON commands
+│   ├── test_uplink.py                      ← Uplink port (port 8) Ethernet-only tests
+│   ├── test_tor_aggregation.py             ← TOR-to-TOR inter-switch link tests
+│   ├── test_otel.py                        ← OpenTelemetry telemetry export tests
+│   └── endpoint.py                         ← Mock endpoint process (connects to port socket)
+├── deploy/
+│   ├── Dockerfile                          ← Multi-stage build (C switch + Python + Next.js)
+│   ├── docker-entrypoint.sh                ← Container entrypoint (process supervisor)
+│   ├── docker-compose.yml                  ← Full 2-rack lab + observability stack
+│   ├── flatcar/
+│   │   └── cnuas-vswitch.service          ← systemd unit for Flatcar Container Linux
+│   ├── lxc/
+│   │   └── cnuas-vswitch.conf             ← LXC container configuration
+│   ├── otel-collector-config.yaml          ← OTel Collector pipeline config
+│   └── prometheus.yml                      ← Prometheus scrape config
+└── qemu/                                   ← QEMU submodule (Cnuas RoCE-IB-vNIC device)
+```
+
+---
+
+## 14. Python Test Strategy
+
+### 14.1 Mock Endpoint Process
+
+The `endpoint.py` module provides a class that acts as a virtual NIC endpoint:
+
+```python
+class MockEndpoint:
+    """Connects to a switch port via UNIX SOCK_SEQPACKET socket."""
+
+    def connect(self, sock_path: str) -> None: ...
+    def send_eth_frame(self, dst_mac, src_mac, payload, vlan_id=None, pcp=0) -> None: ...
+    def send_rocev2_frame(self, dst_mac, src_mac, dst_ip, src_ip, payload, ecn=0b10) -> None: ...
+    def send_ib_frame(self, dlid, slid, payload) -> None: ...
+    def send_pfc_pause(self, priority_enable_vector, times) -> None: ...
+    def recv_frame(self, timeout=1.0) -> bytes: ...
+    def close(self) -> None: ...
+```
+
+### 14.2 Test Fixture Pattern
+
+```python
+@pytest.fixture
+def switch_daemon(tmp_path):
+    """Spawns cnuas-vswitchd with the fixed 10-port layout, yields, then tears down."""
+    proc = subprocess.Popen(["./switch/build/cnuas-vswitchd",
+                             "--run-dir", str(tmp_path)])
+    yield proc
+    proc.terminate()
+    proc.wait()
+
+@pytest.fixture
+def fabric_endpoints(switch_daemon, tmp_path):
+    """Creates and connects mock endpoints to fabric ports 0-7."""
+    eps = []
+    for i in range(8):
+        ep = MockEndpoint()
+        ep.connect(str(tmp_path / f"port_{i}.sock"))
+        eps.append(ep)
+    yield eps
+    for ep in eps:
+        ep.close()
+
+@pytest.fixture
+def uplink_endpoint(switch_daemon, tmp_path):
+    """Creates and connects a mock endpoint to uplink port 8."""
+    ep = MockEndpoint()
+    ep.connect(str(tmp_path / "port_8.sock"))
+    yield ep
+    ep.close()
+```
+
+### 14.3 Example Test Cases
+
+```python
+def test_eth_unicast_forwarding(fabric_endpoints):
+    """Endpoint 0 sends to Endpoint 1's MAC → only Endpoint 1 receives."""
+
+def test_eth_broadcast_flood(fabric_endpoints):
+    """Broadcast frame from Endpoint 0 → all other fabric endpoints receive."""
+
+def test_ib_lid_routing(fabric_endpoints):
+    """IB frame with DLID=2 → only the endpoint on the port mapped to LID 2."""
+
+def test_auto_mode_classification(fabric_endpoints):
+    """Port in AUTO mode correctly classifies Ethernet vs IB frames."""
+
+def test_pfc_pause_halts_traffic(fabric_endpoints):
+    """PFC PAUSE on priority 3 → switch stops forwarding priority-3 frames."""
+
+def test_ecn_marking_on_congestion(fabric_endpoints):
+    """When queue depth exceeds threshold, RoCEv2 packets get CE-marked."""
+
+def test_ets_bandwidth_allocation(fabric_endpoints):
+    """TC3 gets ~50% bandwidth, TC0 gets ~50% under contention."""
+
+def test_uplink_eth_only(fabric_endpoints, uplink_endpoint):
+    """Uplink port 8 forwards only Ethernet; IB frames are dropped."""
+
+def test_uplink_no_pfc(fabric_endpoints, uplink_endpoint):
+    """PFC PAUSE frames are not generated on uplink port 8."""
+
+def test_tor_to_tor_forwarding(fabric_endpoints):
+    """Two switch instances: frame from switch A port 0 reaches switch B port 0 via ISL."""
+
+def test_otel_metrics_export(switch_daemon):
+    """After traffic, OpenTelemetry metrics are exported to an OTLP collector mock."""
+
+def test_cli_port_status(switch_daemon):
+    """cnuas-cli port status returns formatted table of all 10 ports."""
+
+def test_cli_set_port_mode(switch_daemon, fabric_endpoints):
+    """cnuas-cli port set-mode 0 STRICT_IB changes port mode and is reflected in status."""
+
+def test_cli_json_output(switch_daemon):
+    """cnuas-cli port status --json returns valid JSON matching mgmt API schema."""
+
+def test_webui_rest_ports(switch_daemon):
+    """GET /api/ports returns JSON array of all 10 ports with correct roles."""
+
+def test_webui_rest_set_pfc(switch_daemon, fabric_endpoints):
+    """PUT /api/ports/0/pfc configures PFC and GET reflects the change."""
+
+def test_webui_websocket_telemetry(switch_daemon, fabric_endpoints):
+    """WebSocket /ws/telemetry streams real-time counter updates."""
+```
+
+---
+
