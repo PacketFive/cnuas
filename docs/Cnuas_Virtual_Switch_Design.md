@@ -1200,3 +1200,450 @@ def test_webui_websocket_telemetry(switch_daemon, fabric_endpoints):
 
 ---
 
+## 15. OpenTelemetry Observability (Port 9, Console)
+
+Port 9 is the **Console port**, a dedicated observability channel that exports switch telemetry in **OpenTelemetry (OTel)** format. It does not carry data-plane traffic.
+
+### 15.1 Export Protocol
+
+The switch exports telemetry using **OTLP (OpenTelemetry Protocol)** over HTTP:
+
+- The endpoint is set with the `--otel-endpoint` command line flag and
+  defaults to `http://localhost:4318`.
+- The protocol is OTLP over HTTP with JSON encoding, which is simpler to
+  implement in C than gRPC and protobuf.
+- The export interval is configurable and defaults to 10 seconds.
+
+### 15.2 Metrics Exported
+
+All metrics use the `cnuas.switch.` namespace prefix.
+
+#### 15.2.1 Per-Port Counters (Gauge/Counter)
+
+| Metric Name | Type | Unit | Description |
+|---|---|---|---|
+| `cnuas.switch.port.rx_frames` | Counter | `{frames}` | Total frames received |
+| `cnuas.switch.port.tx_frames` | Counter | `{frames}` | Total frames transmitted |
+| `cnuas.switch.port.rx_bytes` | Counter | `By` | Total bytes received |
+| `cnuas.switch.port.tx_bytes` | Counter | `By` | Total bytes transmitted |
+| `cnuas.switch.port.rx_drops` | Counter | `{frames}` | Frames dropped on ingress |
+| `cnuas.switch.port.tx_drops` | Counter | `{frames}` | Frames dropped on egress |
+| `cnuas.switch.port.link_state` | Gauge | | 1 = UP, 0 = DOWN |
+
+#### 15.2.2 DCB Metrics
+
+| Metric Name | Type | Unit | Description |
+|---|---|---|---|
+| `cnuas.switch.port.pfc.pause_sent` | Counter | `{frames}` | PFC PAUSE frames sent |
+| `cnuas.switch.port.pfc.pause_received` | Counter | `{frames}` | PFC PAUSE frames received |
+| `cnuas.switch.port.pfc.paused` | Gauge | | 1 = priority currently paused, 0 = flowing |
+| `cnuas.switch.port.ecn.marked` | Counter | `{packets}` | Packets marked with CE |
+| `cnuas.switch.port.queue.occupancy` | Gauge | `By` | Current queue depth per priority |
+| `cnuas.switch.port.queue.buffer_size` | Gauge | `By` | Max queue capacity per priority |
+
+#### 15.2.3 Forwarding Table Metrics
+
+| Metric Name | Type | Unit | Description |
+|---|---|---|---|
+| `cnuas.switch.fdb.entries` | Gauge | `{entries}` | Current MAC FDB entry count |
+| `cnuas.switch.lft.entries` | Gauge | `{entries}` | Current IB LFT entry count |
+| `cnuas.switch.classify_errors` | Counter | `{frames}` | Frames that failed classification |
+
+#### 15.2.4 Resource Attributes
+
+Each metric export includes these OTel resource attributes:
+
+```json
+{
+    "service.name": "cnuas-vswitchd",
+    "service.version": "0.1.0",
+    "cnuas.switch.id": "<switch-uuid>",
+    "cnuas.switch.role": "tor"
+}
+```
+
+Per-metric attributes:
+
+```json
+{
+    "port.id": 0,
+    "port.role": "fabric",
+    "port.mode": "AUTO",
+    "priority": 3          // (for per-priority metrics like PFC, queue occupancy)
+}
+```
+
+### 15.3 Implementation Approach
+
+The switch uses a lightweight **OTLP/HTTP JSON exporter** implemented in C:
+
+1. A `timerfd` fires every N seconds (export interval)
+2. The timer handler collects all port stats into an OTLP JSON metrics payload
+3. The payload is sent via HTTP POST to the configured OTLP endpoint
+4. HTTP is handled with `libcurl` (widely available, simple API)
+
+```c
+struct otel_exporter {
+    char        endpoint[256];      /* OTLP HTTP endpoint URL */
+    int         timer_fd;           /* timerfd for periodic export */
+    uint32_t    interval_sec;       /* Export interval in seconds */
+    char        switch_id[64];      /* Switch UUID for resource attributes */
+};
+```
+
+### 15.4 Collector Integration
+
+The exported OTel data can be consumed by any OpenTelemetry-compatible backend:
+
+```mermaid
+flowchart TB
+    SW["cnuas-vswitchd<br/>Port 9"] -->|OTLP/HTTP JSON| COL["OTel Collector<br/>otel-collector or Grafana Alloy"]
+    COL --> PROM["Prometheus<br/>dashboards"]
+    COL --> JAEGER["Jaeger<br/>traces"]
+    classDef blue fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
+    classDef green fill:#dcfce7,stroke:#166534,color:#14532d
+    classDef indigo fill:#e0e7ff,stroke:#3730a3,color:#1e1b4b
+    class SW blue
+    class COL indigo
+    class PROM,JAEGER green
+```
+
+For testing, pytest tests can spin up a simple HTTP server that accepts OTLP JSON payloads and asserts on the metric values.
+
+---
+
+## 16. Deployment
+
+### 16.0 Host Filesystem (Default)
+
+The **default deployment** runs all components directly on the host filesystem, no containers required:
+
+```bash
+# Build the switch daemon
+cd switch && make
+
+# Run the switch daemon
+./build/cnuas-vswitchd --run-dir /var/run/cnuas
+
+# Run the CLI (separate terminal)
+cnuas-cli port status
+
+# Run the Web UI (separate terminal)
+cnuas-webui --socket /var/run/cnuas/mgmt.sock --listen 0.0.0.0:8080
+```
+
+Host-native deployment is the simplest option for development, single-machine labs, and debugging with `gdb`. All UNIX sockets, binaries, and config files live directly on the host filesystem.
+
+### 16.1 Container Deployment (Optional)
+
+In addition to host-native deployment, the switch stack can run in containerized environments. We support three container runtimes: **Docker**, **Flatcar Container Linux**, and **LXC**.
+
+#### 16.1.1 Container Architecture
+
+Each Cnuas TOR switch runs as a **single container** containing all three processes:
+
+```mermaid
+flowchart TB
+    subgraph C["Container<br/>Docker / Flatcar / LXC"]
+        SW["cnuas-vswitchd<br/>PID 1 or supervised"]
+        DP["C daemon<br/>data + control plane"]
+        SW --- DP
+        SW -->|mgmt.sock| UI["cnuas-webui<br/>FastAPI on :8080"]
+        SW -->|mgmt.sock| CLI["cnuas-cli<br/>Python"]
+        VOL1["/var/run/cnuas<br/>ports + mgmt sockets"]
+        VOL2["/etc/cnuas<br/>configuration files"]
+        SW --- VOL1
+        SW --- VOL2
+    end
+    VOL1 --> P0["port_0.sock"]
+    VOL1 --> P7["port_7.sock"]
+    VOL1 --> P8["port_8.sock"]
+    SW --> OTEL[":4318<br/>OTel"]
+    P0 & P7 & P8 & OTEL --> HOST["Bind-mounted or shared<br/>with host or containers"]
+    classDef blue fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
+    classDef green fill:#dcfce7,stroke:#166534,color:#14532d
+    classDef amber fill:#fef3c7,stroke:#b45309,color:#78350f
+    class SW,DP blue
+    class UI,CLI green
+    class VOL1,VOL2,P0,P7,P8,OTEL,HOST amber
+```
+
+#### 16.1.2 UNIX Socket Sharing Across Container Boundaries
+
+The switch's UNIX domain sockets must be accessible to VM processes (QEMU/RoCE-IB-vNIC) or other switch containers running on the same host. This is achieved by **bind-mounting the socket directory**:
+
+```bash
+# Docker: mount the socket directory as a shared volume
+docker run -v /var/run/cnuas-switch-a:/var/run/cnuas cnuas-vswitch
+
+# The QEMU VM process (on host or in another container) accesses:
+#   /var/run/cnuas-switch-a/port_0.sock
+```
+
+For **TOR-to-TOR** (two switch containers connected via ISL):
+
+```bash
+# Shared ISL directory between two switch containers
+mkdir -p /var/run/cnuas-isl
+
+# Switch A: ports 6-7 sockets go to the shared ISL directory
+docker run \
+    -v /var/run/cnuas-a:/var/run/cnuas \
+    -v /var/run/cnuas-isl:/var/run/cnuas-isl \
+    -e CNUAS_ISL_SOCK_DIR=/var/run/cnuas-isl \
+    cnuas-vswitch --switch-id switch-a
+
+# Switch B: connects to the same ISL sockets
+docker run \
+    -v /var/run/cnuas-b:/var/run/cnuas \
+    -v /var/run/cnuas-isl:/var/run/cnuas-isl \
+    -e CNUAS_ISL_SOCK_DIR=/var/run/cnuas-isl \
+    cnuas-vswitch --switch-id switch-b
+```
+
+#### 16.1.3 Dockerfile
+
+```dockerfile
+# Multi-stage build: compile C switch, then package with Python tools
+FROM debian:bookworm-slim AS builder
+
+RUN apt-get update && apt-get install -y \
+    gcc make libjansson-dev libcurl4-openssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY switch/ /build/switch/
+WORKDIR /build/switch
+RUN make clean && make
+
+# Runtime image
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y \
+    libjansson4 libcurl4 \
+    python3 python3-pip python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install switch daemon
+COPY --from=builder /build/switch/build/cnuas-vswitchd /usr/local/bin/
+
+# Install CLI
+COPY cli/ /opt/cnuas/cli/
+RUN pip3 install --break-system-packages -r /opt/cnuas/cli/requirements.txt
+RUN ln -s /opt/cnuas/cli/cnuas_cli.py /usr/local/bin/cnuas-cli
+
+# Install Web UI
+COPY webui/ /opt/cnuas/webui/
+RUN pip3 install --break-system-packages -r /opt/cnuas/webui/requirements.txt
+
+# Runtime directories
+RUN mkdir -p /var/run/cnuas /etc/cnuas
+
+EXPOSE 8080 4318
+
+# Entrypoint script manages all three processes
+COPY deploy/docker-entrypoint.sh /usr/local/bin/
+ENTRYPOINT ["docker-entrypoint.sh"]
+```
+
+#### 16.1.4 Container Entrypoint
+
+The entrypoint script starts all processes and handles graceful shutdown:
+
+```bash
+#!/bin/bash
+set -e
+
+# Start switch daemon
+cnuas-vswitchd \
+    --run-dir /var/run/cnuas \
+    --otel-endpoint "${CNUAS_OTEL_ENDPOINT:-http://localhost:4318}" \
+    --switch-id "${CNUAS_SWITCH_ID:-$(hostname)}" &
+SWITCH_PID=$!
+
+# Wait for management socket to be ready
+while [ ! -S /var/run/cnuas/mgmt.sock ]; do sleep 0.1; done
+
+# Start Web UI (optional, skip if CNUAS_NO_WEBUI is set)
+if [ -z "$CNUAS_NO_WEBUI" ]; then
+    python3 /opt/cnuas/webui/app.py \
+        --socket /var/run/cnuas/mgmt.sock \
+        --listen "${CNUAS_WEBUI_LISTEN:-0.0.0.0:8080}" &
+    WEBUI_PID=$!
+fi
+
+# Handle signals for graceful shutdown
+trap 'kill $SWITCH_PID $WEBUI_PID 2>/dev/null; wait' SIGTERM SIGINT
+
+wait $SWITCH_PID
+```
+
+#### 16.1.5 Flatcar Container Linux
+
+Flatcar uses **systemd** natively. The switch is deployed as a systemd unit that pulls and runs the container image:
+
+```ini
+# /etc/systemd/system/cnuas-vswitch.service
+[Unit]
+Description=Cnuas Virtual TOR Switch
+After=network-online.target
+Requires=docker.service
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=5
+
+ExecStartPre=-/usr/bin/docker pull ghcr.io/packetfive/cnuas-vswitch:latest
+ExecStart=/usr/bin/docker run --rm --name cnuas-vswitch \
+    -v /var/run/cnuas:/var/run/cnuas \
+    -v /etc/cnuas:/etc/cnuas:ro \
+    -p 8080:8080 \
+    -e CNUAS_SWITCH_ID=%H \
+    -e CNUAS_OTEL_ENDPOINT=http://otel-collector:4318 \
+    ghcr.io/packetfive/cnuas-vswitch:latest
+ExecStop=/usr/bin/docker stop cnuas-vswitch
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Flatcar's immutable filesystem makes container-based deployment the natural choice. Configuration goes in `/etc/cnuas/` (writable) and is bind-mounted into the container.
+
+#### 16.1.6 LXC
+
+For LXC, the switch runs as a **system container** providing a full lightweight Linux environment:
+
+```bash
+# Create and configure the LXC container
+lxc-create -n cnuas-vswitch -t download -- -d debian -r bookworm -a amd64
+
+# Share socket directory with host
+echo "lxc.mount.entry = /var/run/cnuas var/run/cnuas none bind,create=dir 0 0" \
+    >> /var/lib/lxc/cnuas-vswitch/config
+
+# Start the container
+lxc-start -n cnuas-vswitch
+
+# Inside the container: install and run the switch
+lxc-attach -n cnuas-vswitch -- /usr/local/bin/cnuas-vswitchd --run-dir /var/run/cnuas
+```
+
+LXC shares the host kernel, so UNIX domain sockets work seamlessly via bind mounts, no network namespace translation needed.
+
+#### 16.1.7 Environment Variables
+
+All container configuration is driven by environment variables (12-factor style):
+
+| Variable | Default | Description |
+|---|---|---|
+| `CNUAS_SWITCH_ID` | `$(hostname)` | Unique switch identifier (used in OTel resource attributes) |
+| `CNUAS_OTEL_ENDPOINT` | `http://localhost:4318` | OTLP collector endpoint |
+| `CNUAS_WEBUI_LISTEN` | `0.0.0.0:8080` | Web UI listen address |
+| `CNUAS_NO_WEBUI` | (unset) | Set to disable Web UI process |
+| `CNUAS_ISL_SOCK_DIR` | (unset) | Override directory for ISL port sockets (TOR-to-TOR) |
+| `CNUAS_RUN_DIR` | `/var/run/cnuas` | Runtime directory for sockets |
+| `CNUAS_LOG_LEVEL` | `info` | Log verbosity: `debug`, `info`, `warn`, `error` |
+
+#### 16.1.8 Docker Compose, Full Lab Topology
+
+A complete two-rack lab with observability stack:
+
+```yaml
+# docker-compose.yml
+version: "3.8"
+
+volumes:
+  switch-a-sockets:
+  switch-b-sockets:
+  isl-sockets:
+
+services:
+  # --- Switches ---
+  switch-a:
+    build: .
+    environment:
+      CNUAS_SWITCH_ID: switch-a
+      CNUAS_OTEL_ENDPOINT: http://otel-collector:4318
+      CNUAS_ISL_SOCK_DIR: /var/run/cnuas-isl
+    volumes:
+      - switch-a-sockets:/var/run/cnuas
+      - isl-sockets:/var/run/cnuas-isl
+    ports:
+      - "8080:8080"   # Web UI Switch A
+
+  switch-b:
+    build: .
+    environment:
+      CNUAS_SWITCH_ID: switch-b
+      CNUAS_OTEL_ENDPOINT: http://otel-collector:4318
+      CNUAS_ISL_SOCK_DIR: /var/run/cnuas-isl
+    volumes:
+      - switch-b-sockets:/var/run/cnuas
+      - isl-sockets:/var/run/cnuas-isl
+    ports:
+      - "8081:8080"   # Web UI Switch B
+
+  # --- Observability ---
+  otel-collector:
+    image: otel/opentelemetry-collector:latest
+    ports:
+      - "4318:4318"   # OTLP HTTP
+    volumes:
+      - ./deploy/otel-collector-config.yaml:/etc/otelcol/config.yaml
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: cnuas
+```
+
+---
+
+## 17. Build System
+
+The switch daemon will use a simple `Makefile` with GNU C flags:
+
+```makefile
+CC      = gcc
+CFLAGS  = -std=gnu11 -Wall -Wextra -Wpedantic -g -O0
+LDFLAGS = -ljansson -lcurl   # JSON parsing + HTTP for OTel export
+```
+
+- **`-std=gnu11`**, GNU C11, consistent with Linux kernel style
+- **`-g -O0`**, debug symbols, no optimization (educational tool)
+- **`-ljansson`**, [Jansson](https://github.com/akheron/jansson) for JSON parsing (lightweight C JSON library)
+- **`-lcurl`**, [libcurl](https://curl.se/libcurl/) for OTLP/HTTP metric export
+
+---
+
+## 18. Open Design Questions
+
+1. **FDB aging:** Should the MAC FDB age out entries after a timeout, or only flush on link-down? (Suggest: configurable timer, default 300s)
+2. **Buffer model:** Should per-priority queue sizes be configurable at startup or only via the management API? (Suggest: CLI args for defaults, management API for runtime changes)
+3. **Logging:** `syslog`, `stderr`, or a custom log file? (Suggest: `stderr` for educational visibility, with a `--log-level` flag)
+4. **IB Subnet Manager emulation:** Should the switch include a minimal SM that assigns LIDs, or is static LFT configuration via management API sufficient for v1? (Suggest: static LFT for v1)
+5. **ISL LAG:** Should inter-switch link aggregation (ports 6, 7 bonded) be in v1 scope? (Suggest: defer to v2; use independent ISL links with static entries for v1)
+6. **OTel traces:** Should the switch emit per-frame traces (span per frame forwarding decision) in addition to metrics? (Suggest: metrics-only for v1, traces for v2 debugging mode)
+7. **Web UI authentication:** Should the Web UI require login credentials? (Suggest: no auth for v1, it's a local educational tool. Add optional basic auth for v2)
+8. **Starlark DSL for lab orchestration (v2):** Use Python Starlark as a declarative DSL for defining multi-switch lab topologies (switches, VMs, ISLs, DCB policies). Would generate Docker Compose + JSON management commands from a single `.star` file. (Suggest: defer to v2, v1 uses direct CLI/API configuration for single-switch setups)
+
+### Resolved Decisions
+
+| Decision | Choice |
+|---|---|
+| Python CLI framework | **Typer** (with asyncio, Pydantic, Rich) |
+| Python tooling | **Poetry** (packaging), **Ruff** (linting), **mypy** (type checking) |
+| Web UI frontend | **Next.js + React + TypeScript** |
+| Web UI charting | **Recharts** (telemetry), **React Flow** (topology) |
+| Web UI styling | **Tailwind CSS + shadcn/ui** |
+| Documentation | **MkDocs Material** |
+| Deployment default | **Host filesystem** (containers are optional) |
