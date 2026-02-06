@@ -99,6 +99,7 @@ path NCCL would take in a real cluster.
 The wire-level mechanics of the inter-TOR link (FDB learning via
 gratuitous ARP, IB Subnet-Administration traffic, etc.) are
 covered in
+[Cnuas Virtual Switch Design §1.2](Cnuas_Virtual_Switch_Design.md#12-tor-to-tor-aggregation-ocp-rack-interconnect).
 
 ### 2.4 Logical View (same topology, no chassis)
 

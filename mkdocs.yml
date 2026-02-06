@@ -39,6 +39,7 @@ nav:
   - Validation Matrix: Cnuas_Validation_Matrix.md
   - Design:
       - System Topology: Cnuas_Topology.md
+      - Virtual Switch (RoCE/IB): Cnuas_Virtual_Switch_Design.md
       - CnuasLink Switch (GPU fabric): CnuasLink_Switch_Design.md
       - CnuasGPU: CnuasGPU_Design.md
       - CnuasGPU as a Soft-GPU: CnuasGPU_SoftGPU.md
