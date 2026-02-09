@@ -53,6 +53,7 @@ nav:
   - Reference:
       - Control Plane: Cnuas_Control_Plane.md
       - Programmability (CLI & REST API): Cnuas_Programmability.md
+      - REST API (Swagger UI): api/index.md
       - Version Pinning: Cnuas_Version_Pinning.md
       - Build System: Cnuas_Build_System.md
       - CI Strategy: Cnuas_CI_Strategy.md
