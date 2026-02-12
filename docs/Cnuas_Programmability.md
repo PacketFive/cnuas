@@ -197,6 +197,7 @@ Start the service and browse the interactive OpenAPI docs.
     hosts the live schema in two interactive browsers:
 
     * [Swagger UI](api/index.md), expand endpoints, schemas, and Try it out.
+    * Raw schema, [`openapi.json`](api/openapi.json).
 
     A running service additionally serves Swagger UI at `/docs`, ReDoc at
     `/redoc`, and the schema at `/openapi.json`.
