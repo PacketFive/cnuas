@@ -6,7 +6,7 @@
 # Usage:
 #   vagrant up
 #   vagrant ssh
-#   # Inside: switch is running, VMs boot via scripts/boot-vm-612.sh
+#   # Inside: switch is running, VMs boot via scripts/boot-vm-619.sh
 
 Vagrant.configure("2") do |config|
   config.vm.box = "ubuntu/noble64"

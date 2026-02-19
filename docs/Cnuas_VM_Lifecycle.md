@@ -23,7 +23,7 @@ That works for the original author and nobody else. Phase 6.2 replaces
 it with a proper VM lifecycle pipeline:
 
 1. **A golden image** (`cnuas-vm-vX.Y.Z.qcow2`) with all Cnuas
-   userspace `.deb`s installed plus a pinned `6.12.0-cnuas+` kernel
+   userspace `.deb`s installed plus a pinned `6.19.0-cnuas+` kernel
    and its pre-built `.ko` modules (`cnuasgpu`, `cnuas_net`, `cnuas_ib`),
    cloud-init configured for SSH-from-host.
 2. **A Python tooling package** (`cnuas-tools`) with a Typer CLI that
@@ -50,7 +50,7 @@ multi-kernel support (see §13.2).
 | G3 | Tooling is **pure-Python** (Poetry-managed). External CLI tools (`virsh`, `qemu-img`, `virt-customize`, `genisoimage`) are wrapped through a single `run()` helper so a future libvirt-native engine is a drop-in replacement. |
 | G4 | The same code path is used by humans and by CI (ADO pipelines). The pipelines just call the same Typer subcommands. |
 | G5 | Versioning: every artefact (`.deb`, `.qcow2`) is stamped with a semantic version + git SHA + manifest. |
-| G6 | The guest runs **one** known kernel, `6.12.0-cnuas+` from the in-tree `linux/` submodule. Users don't build kernels; users don't run DKMS; users don't see "module verification failed" surprises. See §13. |
+| G6 | The guest runs **one** known kernel, `6.19.0-cnuas+` from the in-tree `linux/` submodule. Users don't build kernels; users don't run DKMS; users don't see "module verification failed" surprises. See §13. |
 
 ### Non-goals (now)
 
@@ -80,7 +80,7 @@ flowchart TB
         T3 -->|"&rarr;"| B3["virsh (subprocess)"]
     end
 
-    ART["<b>out/</b><br/>cnuas-libcnuasrt_0.2.0_amd64.deb<br/>cnuas-gpu-modules_0.2.0_amd64.deb<br/>cnuas-nic-modules_0.1.0_amd64.deb<br/>cnuas-vswitchd_0.1.0_amd64.deb<br/>cnuas-cli_0.1.0_all.deb &bull; cnuas-link-cli_0.1.0_all.deb<br/><b>out/kernel/</b> linux-image / headers / libc-dev + config<br/><b>out/</b> cnuas-vm-v0.2.0.qcow2 (+ .sha256, .manifest.json)<br/>~2.6 GB sparsified, 6.12.0-cnuas+ pre-installed"]
+    ART["<b>out/</b><br/>cnuas-libcnuasrt_0.2.0_amd64.deb<br/>cnuas-gpu-modules_0.2.0_amd64.deb<br/>cnuas-nic-modules_0.1.0_amd64.deb<br/>cnuas-vswitchd_0.1.0_amd64.deb<br/>cnuas-cli_0.1.0_all.deb &bull; cnuas-link-cli_0.1.0_all.deb<br/><b>out/kernel/</b> linux-image / headers / libc-dev + config<br/><b>out/</b> cnuas-vm-v0.2.0.qcow2 (+ .sha256, .manifest.json)<br/>~2.6 GB sparsified, 6.19.0-cnuas+ pre-installed"]
 
     subgraph DOM["libvirt domain - qemu+kvm, q35, host-passthrough, 4 vCPU / 4 GB"]
         D1["disk: backing-store overlay<br/>cnuas-vm-v0.2.0.qcow2 (RO) &larr; vm-a/disk.qcow2 (RW overlay)"]
@@ -364,8 +364,8 @@ module level.
 
 | Target | What it ships | Build engine | Layer |
 |---|---|---|---|
-| `cnuas-linux-image` | `linux-image-6.12.0-cnuas+`, `linux-headers-6.12.0-cnuas+`, `linux-libc-dev` | `make x86_64_defconfig` + `merge_config.sh configs/cnuas.config` + `make bindeb-pkg` | kernel |
-| `cnuas-gpu-modules` | pre-built `cnuasgpu.ko` under `/lib/modules/6.12.0-cnuas+/extra/cnuas/` + modules-load.d | out-of-tree `make M=...` against `linux/` | kernel module |
+| `cnuas-linux-image` | `linux-image-6.19.0-cnuas+`, `linux-headers-6.19.0-cnuas+`, `linux-libc-dev` | `make x86_64_defconfig` + `merge_config.sh configs/cnuas.config` + `make bindeb-pkg` | kernel |
+| `cnuas-gpu-modules` | pre-built `cnuasgpu.ko` under `/lib/modules/6.19.0-cnuas+/extra/cnuas/` + modules-load.d | out-of-tree `make M=...` against `linux/` | kernel module |
 | `cnuas-nic-modules` | pre-built `cnuas_net.ko` + `cnuas_ib.ko` + modules-load.d | same | kernel module |
 | `cnuas-libcnuasrt` | `libcnuasdev.so.0`, `libcnuasrt.so.0`, headers (compute backend archive is statically linked) | existing Makefile under `src/cnuasgpu/lib/` | userspace lib |
 | `cnuas-vswitchd` | switch daemon binary + systemd unit | existing Makefile under `src/cnuasswitch/switch/` | service |
@@ -380,7 +380,7 @@ clearly distinct from the larger kernel artefacts.
 
 Cnuas pins guest VMs to a single Linux kernel built from the `linux/`
 submodule of the Cnuas repo. The submodule is at
-`PacketFive/linux@cnuas-v6.12.0`, upstream Linux v6.12 plus exactly
+`PacketFive/linux@cnuas-v6.19.0`, upstream Linux v6.19 plus exactly
 one Cnuas-specific patch:
 
 ```diff
@@ -408,7 +408,7 @@ The kernel `.config` is reproducible:
 `configs/cnuas.config` is ~70 lines of explicit `CONFIG_*=y/m` covering
 KVM-guest virtio, networking, RDMA, ext4, cgroups+namespaces, BTF, and
 `CONFIG_LOCALVERSION="-cnuas"`. The resolved final `.config` is
-shipped at `out/kernel/config-6.12.0-cnuas` so users on other
+shipped at `out/kernel/config-6.19.0-cnuas` so users on other
 distributions can use it as a baseline.
 
 Build invocation:
@@ -416,22 +416,22 @@ Build invocation:
 ```bash
 make -C linux \
     -j$(nproc) \
-    KDEB_PKGVERSION=6.12.0-cnuas.1 \
+    KDEB_PKGVERSION=6.19.0-cnuas.1 \
     bindeb-pkg
 ```
 
 `ccache` is auto-used when present (`CC="ccache gcc"`). Cold build on
 a 12-core box is ~8, 12 minutes; warm `ccache` rebuild is ~30 seconds.
-Output: `linux-image-6.12.0-cnuas+_*.deb` (~16 MB),
-`linux-headers-6.12.0-cnuas+_*.deb` (~9.5 MB),
+Output: `linux-image-6.19.0-cnuas+_*.deb` (~16 MB),
+`linux-headers-6.19.0-cnuas+_*.deb` (~9.5 MB),
 `linux-libc-dev_*.deb` (~1.5 MB).
 
 **The `+` suffix on the kernel release** is appended by mainline
 `scripts/setlocalversion` whenever HEAD is not at an upstream
-`vX.Y` tag. Our submodule tip is one commit past `v6.12`, so the
+`vX.Y` tag. Our submodule tip is one commit past `v6.19`, so the
 script appends `+`, this is the canonical "modified upstream tree"
 marker and we embrace it. `uname -r` inside the guest reads
-`6.12.0-cnuas+`.
+`6.19.0-cnuas+`.
 
 ### 5.3 Kernel-module packages (binary, not DKMS)
 
@@ -452,12 +452,12 @@ target the flow is:
    `Module.symvers`, i.e. `pkg build cnuas-linux-image` was run first).
 2. `make -C linux M=<driver_src_dir> modules -j$(nproc)`.
 3. Stage the resulting `.ko`(s) under
-   `/lib/modules/6.12.0-cnuas+/extra/cnuas/<name>.ko`.
+   `/lib/modules/6.19.0-cnuas+/extra/cnuas/<name>.ko`.
 4. Drop a `/etc/modules-load.d/<deb_name>.conf` listing the modules to
    autoload at boot.
 5. Generate `DEBIAN/control` with
-   `Depends: linux-image-6.12.0-cnuas+ | linux-image-extra`.
-6. `postinst` runs `depmod -a 6.12.0-cnuas+`; `prerm` does the same.
+   `Depends: linux-image-6.19.0-cnuas+ | linux-image-extra`.
+6. `postinst` runs `depmod -a 6.19.0-cnuas+`; `prerm` does the same.
 
 A **future DKMS path** is documented as a follow-on: when we want to
 support users on non-Cnuas kernels, we add a parallel set of targets
@@ -528,7 +528,7 @@ packages:
     - cloud-init
     - kmod
   cnuas:
-    # Kernel first so module .debs find /lib/modules/6.12.0-cnuas+/.
+    # Kernel first so module .debs find /lib/modules/6.19.0-cnuas+/.
     - cnuas-linux-image          # 3 .debs (image, headers, libc-dev)
     - cnuas-gpu-modules        # cnuasgpu.ko (loads at boot via modules-load.d)
     - cnuas-nic-modules        # cnuas_net.ko + cnuas_ib.ko
@@ -562,9 +562,9 @@ udev:
     rule: 'KERNEL=="cnuasgpu[0-9]*", MODE="0660", GROUP="cnuas"'
 
 post_install:
-  - echo "Cnuas golden image (kernel 6.12.0-cnuas+)" > /etc/motd
+  - echo "Cnuas golden image (kernel 6.19.0-cnuas+)" > /etc/motd
   - mkdir -p /run/cnuas
-  # Remove the stock Ubuntu 6.8 kernel; we boot 6.12.0-cnuas+ only.
+  # Remove the stock Ubuntu 6.8 kernel; we boot 6.19.0-cnuas+ only.
   - apt-get -y purge 'linux-image-6.8*' 'linux-headers-6.8*' 'linux-modules-6.8*' 'linux-image-generic' || true
   - update-grub2 || update-grub || true
 ```
@@ -628,7 +628,7 @@ Manifest format (`cnuas_tools.image.manifest`):
     "url": "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img",
     "sha256": null
   },
-  "kernel_version": "6.12.0-cnuas+",
+  "kernel_version": "6.19.0-cnuas+",
   "components": {
     "cnuas-cli":                   {"version": "0.1.0",         "deb_sha256": "..."},
     "cnuas-gpu-modules":         {"version": "0.2.0",         "deb_sha256": "..."},
@@ -636,9 +636,9 @@ Manifest format (`cnuas_tools.image.manifest`):
     "cnuas-nic-modules":         {"version": "0.1.0",         "deb_sha256": "..."},
     "cnuas-libcnuasrt":             {"version": "0.2.0",         "deb_sha256": "..."},
     "cnuas-vswitchd":              {"version": "0.1.0",         "deb_sha256": "..."},
-    "linux-headers-6.12.0-cnuas+": {"version": "6.12.0-cnuas.1","deb_sha256": "..."},
-    "linux-image-6.12.0-cnuas+":   {"version": "6.12.0-cnuas.1","deb_sha256": "..."},
-    "linux-libc-dev":               {"version": "6.12.0-cnuas.1","deb_sha256": "..."}
+    "linux-headers-6.19.0-cnuas+": {"version": "6.19.0-cnuas.1","deb_sha256": "..."},
+    "linux-image-6.19.0-cnuas+":   {"version": "6.19.0-cnuas.1","deb_sha256": "..."},
+    "linux-libc-dev":               {"version": "6.19.0-cnuas.1","deb_sha256": "..."}
   },
   "image_sha256": "ee3a779796ef6006a096c0ec60d05975c412fa6eecb1915bbeb2742bef..."
 }
@@ -652,7 +652,7 @@ achieve this by:
 - Pinning the base image sha256 in the recipe (mandatory for releases;
   optional during development).
 - Pinning the linux/ submodule to a specific commit (currently
-  `PacketFive/linux@cnuas-v6.12.0`).
+  `PacketFive/linux@cnuas-v6.19.0`).
 - Disabling `unattended-upgrades`, `apt-daily.timer`, etc., before
   package install so dpkg runs deterministically.
 - Calling `virt-sparsify` to normalize qcow2 metadata.
@@ -884,7 +884,7 @@ Decisions that remain open for this component are carried in the
 
 ## 13. Kernel pinning (Phase 6.2f rationale)
 
-Cnuas pins guest VMs to a single Linux kernel, `6.12.0-cnuas+`, 
+Cnuas pins guest VMs to a single Linux kernel, `6.19.0-cnuas+`, 
 built from the in-tree `linux/` submodule. This is a deliberate
 trade-off:
 
@@ -898,8 +898,8 @@ trade-off:
 
 ### 13.1 The Cnuas kernel patch
 
-PacketFive/linux@cnuas-v6.12.0 is upstream
-`v6.12` plus this single patch:
+PacketFive/linux@cnuas-v6.19.0 (commit `84d11a07`) is upstream
+`v6.19` plus this single patch:
 
 ```diff
 --- a/include/uapi/rdma/ib_user_ioctl_verbs.h
@@ -925,7 +925,7 @@ If/when we want to support non-Cnuas kernels, the migration is:
    producing source-only `.debs`. Same for `cnuas-nic-dkms`.
 2. The recipe gains an optional `package_set:` field selecting either
    `pinned` (current default) or `dkms` (multi-kernel).
-3. The image-build pipeline either installs `linux-image-6.12.0-cnuas+
+3. The image-build pipeline either installs `linux-image-6.19.0-cnuas+
    + cnuas-*-modules` (pinned) or `dkms + build-essential +
    linux-headers-generic + cnuas-*-dkms` (dkms).
 4. The two paths can coexist in a single image with appropriate

@@ -202,8 +202,8 @@ Loaded-module tests run in a throwaway VM, avoiding Secure Boot and host kernel
 changes:
 
 ```bash
-KDIR=out/work/kbuild612 \
-KERNEL=out/work/kbuild612/arch/x86/boot/bzImage \
+KDIR=out/work/kbuild619 \
+KERNEL=out/work/kbuild619/arch/x86/boot/bzImage \
   src/cnuasgpu/scripts/run-hostdev-vm.sh
 ```
 

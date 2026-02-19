@@ -253,7 +253,7 @@ step_8_build_drivers() {
     echo "Option B: Cross-build on host with matching headers:"
     echo "  make KDIR=/path/to/linux-headers-\$(VM_KERNEL_VERSION)"
     echo ""
-    echo "Note: Our out-of-tree modules target kernel 6.12."
+    echo "Note: Our out-of-tree modules target kernel 6.19."
     echo "Ubuntu 24.04 ships kernel ~6.8. If APIs differ,"
     echo "build inside the VM against its installed headers."
 }

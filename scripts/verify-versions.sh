@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-EXPECTED_LINUX_TAG="v6.12"
+EXPECTED_LINUX_TAG="v6.19"
 EXPECTED_QEMU_TAG="cnuas-v0.1.0"
 
 echo "=== Cnuas Submodule Version Check ==="

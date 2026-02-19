@@ -15,7 +15,7 @@ Both are pinned to specific commits that the kernel modules and vNIC device have
 
 | Submodule | Tag | Commit |
 |---|---|---|
-| `linux` | `v6.12` | `adc218676eef` |
+| `linux` | `v6.19` | `05f7e89ab973` |
 | `qemu` | `cnuas-v0.1.0` | `507169f516` |
 
 ## How Submodule Pinning Works
@@ -49,7 +49,7 @@ When you need to bump kernel or QEMU version:
 # Update submodule
 cd linux
 git fetch origin
-git checkout v6.13      # or new commit
+git checkout v6.20      # or new commit
 cd ..
 
 # Test thoroughly
@@ -57,7 +57,7 @@ cd ..
 
 # Commit the new SHA
 git add linux
-git commit -m "Bump linux submodule to v6.13"
+git commit -m "Bump linux submodule to v6.20"
 git push
 ```
 
@@ -80,7 +80,7 @@ git push
 
 Setting `branch = master` in `.gitmodules` enables `git submodule update --remote`, which silently moves submodule pointers to upstream HEAD on each invocation. This is **dangerous** for kernel and QEMU because:
 
-- Kernel APIs change between minor versions (our modules target 6.12 specifically)
+- Kernel APIs change between minor versions (our modules target 6.19 specifically)
 - QEMU device APIs change frequently (we hit this with `Property` array, `class_init` signature)
 - A surprise upstream change can break the entire build
 

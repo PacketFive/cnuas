@@ -2,9 +2,9 @@
 
 For users who want a single-kernel, no-DKMS deployment (which is the
 default Cnuas posture pre-USENIX), we ship pre-built .ko files as a
-plain binary .deb that depends on the matching ``linux-image-6.12.0-cnuas``.
+plain binary .deb that depends on the matching ``linux-image-6.19.0-cnuas``.
 
-The .ko files live at ``/lib/modules/6.12.0-cnuas/extra/<module>.ko``.
+The .ko files live at ``/lib/modules/6.19.0-cnuas/extra/<module>.ko``.
 A modules-load.d snippet wires them to load at boot. depmod runs in
 postinst so modprobe picks them up immediately.
 
@@ -32,12 +32,12 @@ log = get_logger(__name__)
 #: Background on the `+` suffix:
 #:   scripts/setlocalversion in mainline Linux appends a literal '+'
 #:   when HEAD is NOT at an upstream "vX.Y" / "vX.Y.Z" tag. Our linux/
-#:   submodule tip is the upstream v6.12 commit plus one Cnuas patch
-#:   (RDMA_DRIVER_CNUAS), so by definition we're "past" v6.12 and the
+#:   submodule tip is the upstream v6.19 commit plus one Cnuas patch
+#:   (RDMA_DRIVER_CNUAS), so by definition we're "past" v6.19 and the
 #:   '+' is unavoidable without forking the script. We embrace it as
 #:   the canonical "modified upstream tree" marker - `uname -r` inside
-#:   the guest will read `6.12.0-cnuas+`.
-CNUAS_KERNEL_RELEASE = "6.12.0-cnuas+"
+#:   the guest will read `6.19.0-cnuas+`.
+CNUAS_KERNEL_RELEASE = "6.19.0-cnuas+"
 
 
 @dataclass(frozen=True)

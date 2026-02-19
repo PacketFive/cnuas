@@ -355,7 +355,7 @@ Superproject: `PacketFive/cnuas` (`@@VERSION:cnuas@@`)
 |---|---|---|
 | ✅ Available | VM lifecycle CLI (`vm up/down/ssh/console/lab`) | 6.2e |
 | ✅ Available | Package + image build subcommands | 6.2c, 6.2d |
-| ✅ Available | Kernel port to v6.12 + binary `.ko`/`.deb` packaging | 6.2f |
+| ✅ Available | Kernel port to v6.19 + binary `.ko`/`.deb` packaging | 6.2f |
 | ✅ Available | Deployment tooling |, |
 | 📋 Planned | Self-hosted apt repository with signing key, and `deploy install --from-dir` |, |
 | ✅ Available | Repo split into per-component submodules |, |

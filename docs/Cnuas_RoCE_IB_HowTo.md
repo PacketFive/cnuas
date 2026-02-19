@@ -4,7 +4,7 @@ A step-by-step guide for using the Cnuas Virtual AI HPC Infrastructure to run RD
 
 ## Prerequisites
 
-- Linux kernel 6.12 (included as submodule)
+- Linux kernel 6.19 (included as submodule)
 - QEMU with Cnuas RoCE-IB-vNIC (included as submodule)
 - rdma-core (`libibverbs`, `ibverbs-utils`, `perftest`)
 - Cnuas virtual switch built and running

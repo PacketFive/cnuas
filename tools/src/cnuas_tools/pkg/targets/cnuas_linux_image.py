@@ -2,13 +2,13 @@
 
 Produces the standard Debian kernel triple:
 
-  - linux-image-6.12.0-cnuas_*.deb           (kernel + modules, ~80 MB)
-  - linux-headers-6.12.0-cnuas_*.deb         (headers for out-of-tree builds, ~15 MB)
+  - linux-image-6.19.0-cnuas_*.deb           (kernel + modules, ~80 MB)
+  - linux-headers-6.19.0-cnuas_*.deb         (headers for out-of-tree builds, ~15 MB)
   - linux-libc-dev_*.deb                       (uapi headers, ~5 MB)
 
 The kernel itself is configured from `make x86_64_defconfig` overlaid with
 `configs/cnuas.config` from this package. Local-version suffix is `-cnuas`
-so the kernel release is `6.12.0-cnuas`. Built once per release.
+so the kernel release is `6.19.0-cnuas`. Built once per release.
 
 Output lands in ``<repo>/out/kernel/`` (separate from the other component
 .debs which live in ``<repo>/out/``) so users can keep them clearly
@@ -27,7 +27,7 @@ from cnuas_tools.run import run, which
 log = get_logger(__name__)
 
 
-#: Cnuas kernel local-version suffix. Result: 6.12.0-cnuas.
+#: Cnuas kernel local-version suffix. Result: 6.19.0-cnuas.
 KERNEL_LOCALVERSION = "-cnuas"
 
 #: Apt packages required on the build host. We don't auto-install them - the
@@ -53,13 +53,13 @@ class CnuasLinuxImageTarget(Target):
     """Build the kernel and ship it as Debian packages."""
 
     name = "cnuas-linux-image"
-    description = "Cnuas-pinned Linux 6.12 kernel (image + headers + libc-dev)"
+    description = "Cnuas-pinned Linux 6.19 kernel (image + headers + libc-dev)"
 
     @property
     def version(self) -> str:
         # Debian package version. Independent of upstream kernel SUBLEVEL
         # so we can rebuild with the same kernel sources.
-        return "6.12.0-cnuas"
+        return "6.19.0-cnuas"
 
     @property
     def architecture(self) -> str:
@@ -151,7 +151,7 @@ class CnuasLinuxImageTarget(Target):
                 f"-j{jobs}",
                 # KDEB_PKGVERSION sets the .deb's "version-revision".
                 # We always tack on -cnuas<ver> so re-builds are clear.
-                "KDEB_PKGVERSION=6.12.0-cnuas.1",
+                "KDEB_PKGVERSION=6.19.0-cnuas.1",
                 "bindeb-pkg",
             ],
             env=env,
@@ -160,7 +160,7 @@ class CnuasLinuxImageTarget(Target):
 
         # bindeb-pkg dumps .debs into the parent dir of kdir.
         parent = kdir.parent
-        debs = sorted(parent.glob("linux-*_6.12.0-cnuas.1_*.deb"))
+        debs = sorted(parent.glob("linux-*_6.19.0-cnuas.1_*.deb"))
         if not debs:
             raise FileNotFoundError(
                 f"no kernel .debs produced under {parent} "
@@ -193,7 +193,7 @@ class CnuasLinuxImageTarget(Target):
 
         # Also ship the resolved .config so users on other distros can use
         # it as a starting point.
-        config_dst = kout / "config-6.12.0-cnuas"
+        config_dst = kout / "config-6.19.0-cnuas"
         shutil.copy2(kdir / ".config", config_dst)
         log.info("kernel: shipped %s", config_dst)
 

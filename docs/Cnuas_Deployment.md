@@ -56,7 +56,7 @@ users who don't want the whole stack.
 
 Coherence between component releases is the user's responsibility,
 enforced via the `compat.json` kernel-version check.  If you mix
-CnuasNIC v0.2 (built for kernel 6.12) with a kernel from a different
+CnuasNIC v0.2 (built for kernel 6.19) with a kernel from a different
 bundle, the deploy CLI refuses; if you override that with
 `--ignore-kernel`, `modprobe` itself will refuse, which is fine but
 less ergonomic.
@@ -142,7 +142,7 @@ Two flavours, distinguished by `"kind"`:
   "schema": 1,
   "kind": "bundle",
   "release": "v0.3.0",
-  "kernel_version": "6.12.0-cnuas+",
+  "kernel_version": "6.19.0-cnuas+",
   "qemu_tag": "cnuas-qemu-v0.2.0",
   "components": {
     "cnuasnic":    {"version": "0.1.0"},
@@ -168,7 +168,7 @@ Two flavours, distinguished by `"kind"`:
   "kind": "component",
   "component": "cnuasnic",
   "version": "0.1.0",
-  "kernel_version": "6.12.0-cnuas+",
+  "kernel_version": "6.19.0-cnuas+",
   "qemu_tag": "cnuas-qemu-v0.2.0",
   "cnuas_min": "0.3.0",
   "assets": [

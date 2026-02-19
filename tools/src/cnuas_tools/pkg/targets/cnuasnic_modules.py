@@ -28,7 +28,7 @@ class CnuasNicModulesTarget(Target):
             description="CnuasNIC virtual NIC + IB driver (pre-built)",
             long_description=(
                 "PacketFive CnuasNIC kernel modules, compiled against the "
-                "matching Cnuas-pinned Linux 6.12.0-cnuas kernel.\n"
+                "matching Cnuas-pinned Linux 6.19.0-cnuas kernel.\n"
                 "\n"
                 "Provides:\n"
                 "  cnuas_net.ko - Ethernet/RoCE virtual NIC bound to the "

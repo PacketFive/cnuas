@@ -27,15 +27,15 @@ if [ ! -f "$LINUX_DIR/arch/x86/boot/bzImage" ]; then
     exit 1
 fi
 
-if [ ! -d "/tmp/modules-6.12/lib/modules/6.12.0" ]; then
-    echo "ERROR: Modules not found at /tmp/modules-6.12. Run:"
-    echo "  cd $LINUX_DIR && make modules_install INSTALL_MOD_PATH=/tmp/modules-6.12"
+if [ ! -d "/tmp/modules-6.19/lib/modules/6.19.0" ]; then
+    echo "ERROR: Modules not found at /tmp/modules-6.19. Run:"
+    echo "  cd $LINUX_DIR && make modules_install INSTALL_MOD_PATH=/tmp/modules-6.19"
     exit 1
 fi
 
-echo "Booting $VM_NAME with kernel 6.12..."
+echo "Booting $VM_NAME with kernel 6.19..."
 echo "  bzImage: $LINUX_DIR/arch/x86/boot/bzImage"
-echo "  Modules: /tmp/modules-6.12/lib/modules/6.12.0"
+echo "  Modules: /tmp/modules-6.19/lib/modules/6.19.0"
 echo "  vNIC:    $RUN_DIR/port_$PORT.sock"
 echo "  SSH:     ssh -p $SSH_PORT cnuas@localhost"
 if [ "$CNUASGPU_COUNT" -gt 0 ]; then

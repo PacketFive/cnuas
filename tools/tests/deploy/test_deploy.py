@@ -44,7 +44,7 @@ def test_gpu_component_provides_both_kernel_backends() -> None:
 def test_compat_bundle_roundtrip() -> None:
     obj = compat.CompatBundle(
         release="v0.3.0",
-        kernel_version="6.12.0-cnuas+",
+        kernel_version="6.19.0-cnuas+",
         qemu_tag="cnuas-qemu-v0.2.0",
         components={"cnuasnic": "0.1.0", "cnuasgpu": "0.2.0"},
         assets=[compat.AssetSpec("a.deb", "deadbeef" * 8, 100)],
@@ -66,7 +66,7 @@ def test_compat_component_roundtrip() -> None:
     obj = compat.CompatComponent(
         component="cnuasnic",
         version="0.1.0",
-        kernel_version="6.12.0-cnuas+",
+        kernel_version="6.19.0-cnuas+",
         qemu_tag="cnuas-qemu-v0.2.0",
         cnuas_min="0.3.0",
         assets=[compat.AssetSpec("a.deb", "ab" * 32, 50)],

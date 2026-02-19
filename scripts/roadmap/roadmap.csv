@@ -104,7 +104,7 @@ CnuasLink: GPU Fabric Interconnect,Collective offload end-to-end,Planned,,Packet
 CnuasLink: GPU Fabric Interconnect,Bandwidth / latency modelling,Planned,,PacketFive/CnuasLink
 Platform Tooling & VM Lifecycle,VM lifecycle CLI,Available,6.2e,PacketFive/cnuas
 Platform Tooling & VM Lifecycle,Package + image build subcommands,Available,6.2c-6.2d,PacketFive/cnuas
-Platform Tooling & VM Lifecycle,Kernel port to v6.12 + binary packaging,Available,6.2f,PacketFive/cnuas
+Platform Tooling & VM Lifecycle,Kernel port to v6.19 + binary packaging,Available,6.2f,PacketFive/cnuas
 Platform Tooling & VM Lifecycle,Deployment tooling,Available,,PacketFive/cnuas
 Platform Tooling & VM Lifecycle,Self-hosted apt repository and offline install,Planned,,PacketFive/cnuas
 Platform Tooling & VM Lifecycle,Repo split into submodules,Available,,PacketFive/cnuas

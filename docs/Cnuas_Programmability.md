@@ -125,7 +125,7 @@ $ cnuas system versions
 │ cnuasswitch │ v0.1.0-4-g1700b86            │
 │ cnuasgpu    │ v0.2.0-3-g4104982            │
 │ cnuaslink   │ v0.1.0                       │
-│ kernel      │ cnuas-v6.12.0                │
+│ kernel      │ cnuas-v6.19.0                │
 │ qemu        │ cnuas-qemu-v0.1.0-2-g6b326b4 │
 └─────────────┴──────────────────────────────┘
 ```
