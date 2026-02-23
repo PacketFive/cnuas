@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 720"
+     font-family="Inter, Segoe UI, sans-serif" font-size="11">
+
+  <!-- ============================================================
+       Cnuas Single Rack (front view).
+       Conceptual mapping:
+         - "TOR" 1U at top   = cnuas-vswitchd  (CnuasSwitch)
+         - "Spine" 1U        = cnuasgpu-link-switchd (CnuasLink, NVSwitch-equiv)
+         - Mgmt 1U           = host bare-metal (runs the daemons; has real GPU)
+         - 8x 2U "blades"    = guest VMs (each has CnuasNIC + CnuasGPU)
+         - 2U PSU at bottom  = host power infrastructure
+       Visual encoding:
+         - Solid green LED on every component = "running"
+         - Blue port = CnuasSwitch fabric (RoCE/IB)
+         - Pink port = CnuasLink fabric  (GPU peer)
+       ============================================================ -->
+
+  <defs>
+    <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#1f1f1f"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+  </defs>
+
+  <!-- title -->
+  <text x="230" y="20" text-anchor="middle" font-size="14" font-weight="700"
+        fill="#111">Cnuas, Single Rack (front view)</text>
+
+  <!-- rack frame -->
+  <rect x="30" y="40" width="380" height="660" fill="url(#chassis)"
+        stroke="#000" stroke-width="2" rx="6"/>
+  <!-- top mounting strip -->
+  <rect x="40" y="48" width="360" height="14" fill="#111" rx="2"/>
+  <text x="46" y="59" fill="#999" font-size="10">Cnuas-R1 · 42U</text>
+
+  <!-- ============== TOR: CnuasSwitch (1U) ============== -->
+  <rect x="40" y="70" width="360" height="32" fill="url(#bezel)"
+        stroke="#000" rx="3"/>
+  <text x="50" y="90" fill="#dbeafe" font-weight="700">CnuasSwitch · cnuas-vswitchd</text>
+  <text x="50" y="100" fill="#9ca3af" font-size="9">TOR · 10 ports · DCB (PFC/ETS/ECN) · FDB</text>
+  <!-- LED + port row -->
+  <circle cx="385" cy="86" r="3" fill="#22c55e"/>
+  <g fill="#3b82f6">
+    <rect x="180" y="93" width="8" height="5" rx="1"/>
+    <rect x="190" y="93" width="8" height="5" rx="1"/>
+    <rect x="200" y="93" width="8" height="5" rx="1"/>
+    <rect x="210" y="93" width="8" height="5" rx="1"/>
+    <rect x="220" y="93" width="8" height="5" rx="1"/>
+    <rect x="230" y="93" width="8" height="5" rx="1"/>
+    <rect x="240" y="93" width="8" height="5" rx="1"/>
+    <rect x="250" y="93" width="8" height="5" rx="1"/>
+  </g>
+  <rect x="265" y="93" width="8" height="5" fill="#fde047" rx="1"/>
+  <rect x="275" y="93" width="8" height="5" fill="#a3a3a3" rx="1"/>
+
+  <!-- ============== CnuasLink switch (1U) ============== -->
+  <rect x="40" y="108" width="360" height="32" fill="url(#bezel)"
+        stroke="#000" rx="3"/>
+  <text x="50" y="128" fill="#fbcfe8" font-weight="700">CnuasLink · cnuasgpu-link-switchd</text>
+  <text x="50" y="138" fill="#9ca3af" font-size="9">NVSwitch-equivalent · 8 GPU peer ports</text>
+  <circle cx="385" cy="124" r="3" fill="#22c55e"/>
+  <g fill="#ec4899">
+    <rect x="200" y="131" width="8" height="5" rx="1"/>
+    <rect x="210" y="131" width="8" height="5" rx="1"/>
+    <rect x="220" y="131" width="8" height="5" rx="1"/>
+    <rect x="230" y="131" width="8" height="5" rx="1"/>
+    <rect x="240" y="131" width="8" height="5" rx="1"/>
+    <rect x="250" y="131" width="8" height="5" rx="1"/>
+    <rect x="260" y="131" width="8" height="5" rx="1"/>
+    <rect x="270" y="131" width="8" height="5" rx="1"/>
+  </g>
+
+  <!-- ============== Management server (1U) ============== -->
+  <rect x="40" y="146" width="360" height="32" fill="url(#bezel)"
+        stroke="#000" rx="3"/>
+  <text x="50" y="166" fill="#fde68a" font-weight="700">Management host · cnuas1</text>
+  <text x="50" y="176" fill="#9ca3af" font-size="9">Bare-metal Ubuntu 24.04 · RTX 5050 · CUDA 13 · daemons live here</text>
+  <circle cx="385" cy="162" r="3" fill="#22c55e"/>
+
+  <!-- ============== VM blades (8x 2U) ============== -->
+  <g>
+    <!-- vm-a -->
+    <rect x="40" y="186" width="360" height="50" fill="url(#bezel)"
+          stroke="#000" rx="3"/>
+    <text x="50" y="206" fill="#e5e7eb" font-weight="700">vm-a</text>
+    <text x="50" y="220" fill="#9ca3af" font-size="9">QEMU guest · Ubuntu 24.04 · cnuas_net + cnuas_ib + cnuasgpu</text>
+    <text x="50" y="231" fill="#9ca3af" font-size="9">enp0s3 = 10.42.0.1 · GID ::ffff:10.42.0.1 · QPN 1..N</text>
+    <circle cx="385" cy="200" r="3" fill="#22c55e"/>
+    <!-- ports: blue (CnuasSwitch) + pink (CnuasLink) -->
+    <rect x="330" y="223" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <text x="348" y="228" fill="#3b82f6" font-size="8">NIC</text>
+    <rect x="368" y="223" width="14" height="6" fill="#ec4899" rx="1"/>
+    <text x="386" y="228" fill="#ec4899" font-size="8" text-anchor="end" font-style="italic">GPU</text>
+  </g>
+
+  <g>
+    <!-- vm-b -->
+    <rect x="40" y="240" width="360" height="50" fill="url(#bezel)"
+          stroke="#000" rx="3"/>
+    <text x="50" y="260" fill="#e5e7eb" font-weight="700">vm-b</text>
+    <text x="50" y="274" fill="#9ca3af" font-size="9">QEMU guest · identical stack</text>
+    <text x="50" y="285" fill="#9ca3af" font-size="9">enp0s3 = 10.42.0.2 · GID ::ffff:10.42.0.2 · QPN 1..N</text>
+    <circle cx="385" cy="254" r="3" fill="#22c55e"/>
+    <rect x="330" y="277" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <text x="348" y="282" fill="#3b82f6" font-size="8">NIC</text>
+    <rect x="368" y="277" width="14" height="6" fill="#ec4899" rx="1"/>
+    <text x="386" y="282" fill="#ec4899" font-size="8" text-anchor="end" font-style="italic">GPU</text>
+  </g>
+
+  <!-- vm-c..vm-h (compact rows) -->
+  <g font-size="10">
+    <rect x="40" y="294" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="316" fill="#e5e7eb" font-weight="700">vm-c</text>
+    <text x="100" y="316" fill="#9ca3af" font-size="9">10.42.0.3 · idle</text>
+    <circle cx="385" cy="312" r="3" fill="#22c55e"/>
+    <rect x="330" y="319" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="319" width="14" height="6" fill="#ec4899" rx="1"/>
+
+    <rect x="40" y="334" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="356" fill="#e5e7eb" font-weight="700">vm-d</text>
+    <text x="100" y="356" fill="#9ca3af" font-size="9">10.42.0.4 · idle</text>
+    <circle cx="385" cy="352" r="3" fill="#22c55e"/>
+    <rect x="330" y="359" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="359" width="14" height="6" fill="#ec4899" rx="1"/>
+
+    <rect x="40" y="374" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="396" fill="#e5e7eb" font-weight="700">vm-e</text>
+    <text x="100" y="396" fill="#9ca3af" font-size="9">10.42.0.5 · idle</text>
+    <circle cx="385" cy="392" r="3" fill="#22c55e"/>
+    <rect x="330" y="399" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="399" width="14" height="6" fill="#ec4899" rx="1"/>
+
+    <rect x="40" y="414" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="436" fill="#e5e7eb" font-weight="700">vm-f</text>
+    <text x="100" y="436" fill="#9ca3af" font-size="9">10.42.0.6 · idle</text>
+    <circle cx="385" cy="432" r="3" fill="#9ca3af"/>
+    <rect x="330" y="439" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="439" width="14" height="6" fill="#ec4899" rx="1"/>
+
+    <rect x="40" y="454" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="476" fill="#e5e7eb" font-weight="700">vm-g</text>
+    <text x="100" y="476" fill="#9ca3af" font-size="9">10.42.0.7 · idle</text>
+    <circle cx="385" cy="472" r="3" fill="#9ca3af"/>
+    <rect x="330" y="479" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="479" width="14" height="6" fill="#ec4899" rx="1"/>
+
+    <rect x="40" y="494" width="360" height="36" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="50" y="516" fill="#e5e7eb" font-weight="700">vm-h</text>
+    <text x="100" y="516" fill="#9ca3af" font-size="9">10.42.0.8 · idle</text>
+    <circle cx="385" cy="512" r="3" fill="#9ca3af"/>
+    <rect x="330" y="519" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <rect x="368" y="519" width="14" height="6" fill="#ec4899" rx="1"/>
+  </g>
+
+  <!-- empty 4U cabling area -->
+  <g>
+    <rect x="40" y="540" width="360" height="80" fill="#181818"
+          stroke="#000" stroke-dasharray="3 3" rx="3"/>
+    <text x="220" y="585" fill="#666" text-anchor="middle" font-style="italic">
+      cable management / 4U expansion bay
+    </text>
+  </g>
+
+  <!-- PSU 2U -->
+  <rect x="40" y="624" width="360" height="62" fill="url(#bezel)"
+        stroke="#000" rx="3"/>
+  <text x="50" y="648" fill="#a3e635" font-weight="700">Power · 2x 1600W (1+1)</text>
+  <circle cx="55" cy="668" r="4" fill="#22c55e"/>
+  <text x="65" y="672" fill="#a3e635" font-size="9">PSU 1 OK</text>
+  <circle cx="155" cy="668" r="4" fill="#22c55e"/>
+  <text x="165" y="672" fill="#a3e635" font-size="9">PSU 2 OK</text>
+
+  <!-- legend (outside rack) -->
+  <g transform="translate(0, 700)">
+    <rect x="40" y="-8" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <text x="60" y="-2" fill="#111" font-size="10">CnuasSwitch (RoCEv2/IB) port</text>
+    <rect x="220" y="-8" width="14" height="6" fill="#ec4899" rx="1"/>
+    <text x="240" y="-2" fill="#111" font-size="10">CnuasLink (GPU peer) port</text>
+  </g>
+</svg>
