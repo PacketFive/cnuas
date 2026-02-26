@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740"
+     font-family="Inter, Segoe UI, sans-serif" font-size="11">
+
+  <!-- Cnuas Two-Rack (front view).
+       Two ORv3 racks side by side, peered via a yellow inter-TOR
+       cable.  CnuasLink stays rack-local.  Rack frames drawn inline
+       (no <symbol>/<use>) to avoid phantom renders. -->
+
+  <defs>
+    <linearGradient id="chassis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#1f1f1f"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#101010"/>
+    </linearGradient>
+  </defs>
+
+  <!-- title -->
+  <text x="450" y="22" text-anchor="middle" font-size="14" font-weight="700"
+        fill="#111">Cnuas, Two-Rack TOR Aggregation (OCP ORv3)</text>
+
+  <!-- inter-TOR label up top, away from the cable -->
+  <text x="450" y="40" text-anchor="middle" fill="#a16207"
+        font-size="11" font-weight="700">inter-TOR fabric link (RoCE/IB)</text>
+  <text x="450" y="54" text-anchor="middle" fill="#6b7280" font-size="9">
+    vm-a* ⇄ vm-b* cross-rack traffic
+  </text>
+
+  <!-- =================== RACK A =================== -->
+  <g transform="translate(20, 70)">
+    <!-- frame -->
+    <rect x="0" y="0" width="380" height="600" fill="url(#chassis)"
+          stroke="#000" stroke-width="2" rx="6"/>
+    <rect x="10" y="8" width="360" height="14" fill="#111" rx="2"/>
+    <text x="16" y="19" fill="#999" font-size="10">Cnuas-R1 · ORv3 · 24 OU</text>
+
+    <!-- CnuasSwitch A (1 OU) -->
+    <rect x="10" y="30" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="48" fill="#dbeafe" font-weight="700">CnuasSwitch A · cnuas-vswitchd</text>
+    <text x="20" y="59" fill="#9ca3af" font-size="9">TOR · 10 ports · DCB · FDB-learning</text>
+    <circle cx="355" cy="46" r="3" fill="#22c55e"/>
+    <!-- inter-TOR port on the rack-B-facing edge -->
+    <rect x="338" y="55" width="10" height="6" fill="#fde047" rx="1"/>
+
+    <!-- CnuasLink A (1 OU) -->
+    <rect x="10" y="66" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="84" fill="#fbcfe8" font-weight="700">CnuasLink A · cnuasgpu-link-switchd</text>
+    <text x="20" y="95" fill="#9ca3af" font-size="9">rack-local GPU peer fabric</text>
+    <circle cx="355" cy="82" r="3" fill="#22c55e"/>
+
+    <!-- Mgmt host (1 OU) -->
+    <rect x="10" y="102" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="120" fill="#fde68a" font-weight="700">Mgmt host · cnuas1</text>
+    <text x="20" y="131" fill="#9ca3af" font-size="9">runs CnuasSwitch A + CnuasLink A daemons</text>
+    <circle cx="355" cy="118" r="3" fill="#22c55e"/>
+
+    <!-- 8 VM blades (2 OU each) -->
+    <g font-size="10">
+      <g transform="translate(0,140)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a0</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.0.1</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,178)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a1</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.0.2</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,216)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a2</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.0.3</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,254)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a3</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.0.4</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,292)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a4</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.0.5 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,330)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a5</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.0.6 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,368)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a6</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.0.7 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,406)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-a7</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.0.8 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+    </g>
+
+    <!-- cable bay (4 OU) -->
+    <rect x="10" y="446" width="360" height="78" fill="#181818"
+          stroke="#000" stroke-dasharray="3 3" rx="3"/>
+    <text x="190" y="490" fill="#666" text-anchor="middle" font-style="italic" font-size="10">
+      cable management
+    </text>
+
+    <!-- PSU (2 OU) -->
+    <rect x="10" y="528" width="360" height="62" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="552" fill="#a3e635" font-weight="700">Power · 2x 1600W (1+1)</text>
+    <circle cx="25" cy="572" r="4" fill="#22c55e"/>
+    <text x="35" y="576" fill="#a3e635" font-size="9">PSU 1</text>
+    <circle cx="95" cy="572" r="4" fill="#22c55e"/>
+    <text x="105" y="576" fill="#a3e635" font-size="9">PSU 2</text>
+  </g>
+
+  <!-- =================== RACK B =================== -->
+  <g transform="translate(500, 70)">
+    <!-- frame -->
+    <rect x="0" y="0" width="380" height="600" fill="url(#chassis)"
+          stroke="#000" stroke-width="2" rx="6"/>
+    <rect x="10" y="8" width="360" height="14" fill="#111" rx="2"/>
+    <text x="16" y="19" fill="#999" font-size="10">Cnuas-R2 · ORv3 · 24 OU</text>
+
+    <rect x="10" y="30" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="48" fill="#dbeafe" font-weight="700">CnuasSwitch B · cnuas-vswitchd</text>
+    <text x="20" y="59" fill="#9ca3af" font-size="9">TOR · 10 ports · DCB · FDB-learning</text>
+    <circle cx="355" cy="46" r="3" fill="#22c55e"/>
+    <rect x="32" y="55" width="10" height="6" fill="#fde047" rx="1"/>
+
+    <rect x="10" y="66" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="84" fill="#fbcfe8" font-weight="700">CnuasLink B · cnuasgpu-link-switchd</text>
+    <text x="20" y="95" fill="#9ca3af" font-size="9">rack-local (no inter-rack GPU cable)</text>
+    <circle cx="355" cy="82" r="3" fill="#22c55e"/>
+
+    <rect x="10" y="102" width="360" height="32" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="120" fill="#fde68a" font-weight="700">Mgmt host · cnuas2</text>
+    <text x="20" y="131" fill="#9ca3af" font-size="9">runs CnuasSwitch B + CnuasLink B daemons</text>
+    <circle cx="355" cy="118" r="3" fill="#22c55e"/>
+
+    <g font-size="10">
+      <g transform="translate(0,140)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b0</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.1.1</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,178)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b1</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.1.2</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,216)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b2</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.1.3</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,254)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b3</text>
+        <text x="70" y="21" fill="#9ca3af" font-size="9">10.42.1.4</text>
+        <circle cx="355" cy="17" r="3" fill="#22c55e"/>
+        <rect x="305" y="24" width="10" height="5" fill="#3b82f6" rx="1"/>
+        <rect x="320" y="24" width="10" height="5" fill="#ec4899" rx="1"/>
+      </g>
+      <g transform="translate(0,292)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b4</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.1.5 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,330)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b5</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.1.6 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,368)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b6</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.1.7 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+      <g transform="translate(0,406)">
+        <rect x="10" y="0" width="360" height="34" fill="url(#bezel)" stroke="#000" rx="3"/>
+        <text x="20" y="21" fill="#e5e7eb" font-weight="700">vm-b7</text>
+        <text x="70" y="21" fill="#6b7280" font-size="9">10.42.1.8 · idle</text>
+        <circle cx="355" cy="17" r="3" fill="#9ca3af"/>
+      </g>
+    </g>
+
+    <rect x="10" y="446" width="360" height="78" fill="#181818"
+          stroke="#000" stroke-dasharray="3 3" rx="3"/>
+    <text x="190" y="490" fill="#666" text-anchor="middle" font-style="italic" font-size="10">
+      cable management
+    </text>
+
+    <rect x="10" y="528" width="360" height="62" fill="url(#bezel)" stroke="#000" rx="3"/>
+    <text x="20" y="552" fill="#a3e635" font-weight="700">Power · 2x 1600W (1+1)</text>
+    <circle cx="25" cy="572" r="4" fill="#22c55e"/>
+    <text x="35" y="576" fill="#a3e635" font-size="9">PSU 1</text>
+    <circle cx="95" cy="572" r="4" fill="#22c55e"/>
+    <text x="105" y="576" fill="#a3e635" font-size="9">PSU 2</text>
+  </g>
+
+  <!-- inter-TOR cable arc between TOR-A's right port and TOR-B's left port -->
+  <!-- Rack A TOR yellow port is at translate(20,70) + (343,58) = (363, 128)
+       Rack B TOR yellow port is at translate(500,70) + (37,58)  = (537, 128) -->
+  <path d="M 363,128 C 410,90 490,90 537,128"
+        stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- legend -->
+  <g transform="translate(0, 712)">
+    <rect x="40" y="-8" width="14" height="6" fill="#3b82f6" rx="1"/>
+    <text x="60" y="-2" fill="#111" font-size="10">CnuasSwitch (RoCE/IB) port</text>
+    <rect x="240" y="-8" width="14" height="6" fill="#ec4899" rx="1"/>
+    <text x="260" y="-2" fill="#111" font-size="10">CnuasLink (GPU peer) port</text>
+    <rect x="440" y="-8" width="14" height="6" fill="#fde047" rx="1"/>
+    <text x="460" y="-2" fill="#111" font-size="10">Inter-TOR fabric port</text>
+    <circle cx="650" cy="-5" r="3" fill="#22c55e"/>
+    <text x="660" y="-2" fill="#111" font-size="10">active</text>
+    <circle cx="710" cy="-5" r="3" fill="#9ca3af"/>
+    <text x="720" y="-2" fill="#111" font-size="10">idle</text>
+  </g>
+</svg>
