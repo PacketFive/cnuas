@@ -60,6 +60,7 @@ nav:
       - CI Strategy: Cnuas_CI_Strategy.md
       - Deployment: Cnuas_Deployment.md
       - VM Lifecycle: Cnuas_VM_Lifecycle.md
+      - Logo assets: assets/logo/README.md
   - Guides:
       - RoCE & IB HowTo: Cnuas_RoCE_IB_HowTo.md
 
