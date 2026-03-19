@@ -1,0 +1,44 @@
+graph G {
+  // Set output to SVG and background to transparent
+  graph [bgcolor="transparent", ratio=fill, size="10,10"];
+  node [shape=circle, width=0.1, height=0.1, color="#10B981", style=filled, label="", penwidth=2]; // Body nodes
+  edge [color="#10B981", penwidth=2, splines=false]; // Straight lines
+
+  // Define nodes and their approximate grid positions [x,y] for the acorn shape
+  // Note: Adjust the grid values to match the exact pattern of nodes.
+
+  // --- Cap Area ---
+  // (We'll use a different color or attribute later in Inkscape for the cap)
+  
+  // --- Body Area ---
+  B1 [pos="2.0,8.0!"]; B2 [pos="3.5,8.0!"]; B3 [pos="5.0,8.0!"];
+  B4 [pos="6.5,8.0!"]; B5 [pos="8.0,8.0!"];
+  
+  B6 [pos="2.5,6.5!"]; B7 [pos="4.0,6.5!"]; B8 [pos="6.0,6.5!"];
+  B9 [pos="7.5,6.5!"];
+  
+  B10 [pos="3.0,5.0!"]; B11 [pos="5.0,5.0!"]; B12 [pos="7.0,5.0!"];
+  
+  B13 [pos="4.0,3.5!"]; B14 [pos="6.0,3.5!"];
+  
+  B15 [pos="5.0,2.0!"]; // Bottom tip
+
+  // Define Edges (Connectivity)
+  // --- Create the mesh network ---
+  B1 -- B6; B2 -- B7; B3 -- B7; B4 -- B8; B5 -- B9;
+  
+  B6 -- B10; B7 -- B10; B7 -- B11; B8 -- B11; B9 -- B12;
+  
+  B10 -- B13; B11 -- B13; B11 -- B14; B12 -- B14;
+  
+  B13 -- B15; B14 -- B15;
+  
+  // Add some internal connections to form polygons
+  B6 -- B7; B7 -- B8; B8 -- B9;
+  B10 -- B11; B11 -- B12;
+  B13 -- B14;
+  
+  B7 -- B11; B8 -- B11;
+  B11 -- B13; B11 -- B14;
+
+}
