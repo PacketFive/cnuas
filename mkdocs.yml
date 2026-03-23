@@ -29,6 +29,7 @@ theme:
     - search.highlight
     - content.code.copy
     - content.tabs.link
+  logo: assets/logo/cnuas-logo-mark.png
   favicon: assets/logo/cnuas-favicon.png
   icon:
     repo: fontawesome/brands/github
