@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <!-- Definitions for clean styling and gradients -->
+  <defs>
+    <!-- Cap Gradients (Vibrant Digital Blues) -->
+    <linearGradient id="blue-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0052D4" />
+      <stop offset="100%" stop-color="#4364F7" />
+    </linearGradient>
+    <linearGradient id="blue-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4364F7" />
+      <stop offset="100%" stop-color="#6FB1FC" />
+    </linearGradient>
+    
+    <!-- Body Gradients (Emerald Greens) -->
+    <linearGradient id="emerald-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="emerald-grad-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+    <linearGradient id="emerald-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+  </defs>
+
+  <g id="logo-mark" transform="translate(0, 10)">
+    <!-- 1. THE STEM -->
+    <polygon points="400,160 415,120 440,110 425,160" fill="url(#blue-right)" />
+    <polygon points="400,160 385,120 415,120" fill="url(#blue-left)" />
+
+    <!-- 2. THE BLUE GEOMETRIC CAP (Triangular Facets) -->
+    <!-- Left Wing -->
+    <polygon points="400,220 290,290 340,360" fill="#003B95" />
+    <polygon points="400,220 340,360 400,360" fill="url(#blue-left)" />
+    <polygon points="290,290 295,360 340,360" fill="#002D75" />
+    
+    <!-- Right Wing -->
+    <polygon points="400,220 400,360 460,360" fill="url(#blue-right)" />
+    <polygon points="400,220 460,360 510,290" fill="#2B82F6" />
+    <polygon points="510,290 460,360 505,360" fill="#6FB1FC" />
+
+    <!-- Upper Center Crown -->
+    <polygon points="400,160 340,220 400,220" fill="#0047AB" />
+    <polygon points="400,160 400,220 460,220" fill="#1E90FF" />
+    <polygon points="400,160 290,290 340,220" fill="#002255" />
+    <polygon points="400,160 460,220 510,290" fill="#4B9CD3" />
+
+    <!-- 3. THE NODE-NETWORK BODY (Aggregation Emerald Greens) -->
+    <!-- Background solid facets to give depth -->
+    <polygon points="295,360 400,360 320,480" fill="url(#emerald-grad-2)" opacity="0.9" />
+    <polygon points="400,360 505,360 480,480" fill="#024C38" opacity="0.9" />
+    <polygon points="420,480 400,660 500,530" fill="url(#emerald-grad-2)" />
+    <polygon points="380,480 400,660 300,530" fill="#023426" />
+
+    <!-- Foreground crisp polygonal connections -->
+    <polygon points="320,480 380,480 350,560" fill="url(#emerald-grad-1)" stroke="#022C22" stroke-width="4" />
+    <polygon points="380,480 440,440 420,530" fill="url(#emerald-light)" stroke="#022C22" stroke-width="4" />
+    <polygon points="420,530 480,480 460,580" fill="url(#emerald-grad-1)" stroke="#022C22" stroke-width="4" />
+    <polygon points="350,560 400,660 420,530" fill="url(#emerald-grad-1)" stroke="#022C22" stroke-width="4" />
+    <polygon points="420,530 400,660 460,580" fill="url(#emerald-grad-2)" stroke="#022C22" stroke-width="4" />
+
+    <!-- Connected Outer Nodes Structure -->
+    <polyline points="295,360 310,430 320,480 300,530 350,560 400,660" 
+              fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="505,360 490,430 480,480 500,530 460,580 400,660" 
+              fill="none" stroke="#34D399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="320,480 380,480 420,530 350,560" 
+              fill="none" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    <polyline points="480,480 440,440 380,480" 
+              fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- 4. LOGO NETWORK INTERSECTING NODES (Circular Junctions) -->
+    <circle cx="320" cy="480" r="12" fill="#10B981" stroke="#022C22" stroke-width="3" />
+    <circle cx="380" cy="480" r="14" fill="#34D399" stroke="#022C22" stroke-width="3" />
+    <circle cx="440" cy="440" r="12" fill="#6EE7B7" stroke="#022C22" stroke-width="3" />
+    <circle cx="480" cy="480" r="12" fill="#10B981" stroke="#022C22" stroke-width="3" />
+    <circle cx="350" cy="560" r="14" fill="#6EE7B7" stroke="#022C22" stroke-width="3" />
+    <circle cx="420" cy="530" r="16" fill="#A7F3D0" stroke="#022C22" stroke-width="4" />
+    <circle cx="460" cy="580" r="12" fill="#34D399" stroke="#022C22" stroke-width="3" />
+    <circle cx="400" cy="660" r="18" fill="#10B981" stroke="#022C22" stroke-width="4" />
+    
+    <!-- Outer accent nodes floating just off-grid to show virtual clustering -->
+    <circle cx="280" cy="400" r="8" fill="#0052D4" opacity="0.8" />
+    <circle cx="520" cy="420" r="8" fill="#10B981" opacity="0.8" />
+  </g>
+</svg>
