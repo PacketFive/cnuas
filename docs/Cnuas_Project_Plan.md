@@ -89,6 +89,7 @@ and the download share:
 
 | File | Purpose |
 |---|---|
+| `docs/assets/roadmap/cnuas-project-plan.json` | Timestamp, source and per-status counts |
 
 Because the PDF is a conversion of the embedded SVG rather than a second
 drawing, the download and the graphic on screen cannot drift apart. The

@@ -1,0 +1,17 @@
+{
+  "generated": "2026-09-13 18:19 UTC",
+  "generated_iso": "2026-09-13T18:19:27+00:00",
+  "source": "the GitHub project board",
+  "project_url": "https://github.com/orgs/PacketFive/projects/7",
+  "epics": 14,
+  "tasks": 187,
+  "counts": {
+    "Available": 101,
+    "In Progress": 8,
+    "Planned": 72,
+    "Blocked": 6
+  },
+  "width": 1564,
+  "height": 3186,
+  "pdf": true
+}
