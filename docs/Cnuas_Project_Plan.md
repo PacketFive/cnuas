@@ -89,6 +89,7 @@ and the download share:
 
 | File | Purpose |
 |---|---|
+| `docs/assets/roadmap/cnuas-project-plan.svg` | The graphic embedded above |
 | `docs/assets/roadmap/cnuas-project-plan.pdf` | The download, converted from the same SVG |
 | `docs/assets/roadmap/cnuas-project-plan.json` | Timestamp, source and per-status counts |
 
