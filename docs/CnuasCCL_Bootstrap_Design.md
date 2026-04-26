@@ -7,6 +7,7 @@ title: CnuasCCL Rank Bootstrap Design
 | Item | Value |
 |---|---|
 | Status | Design proposal, no implementation, awaiting a decision |
+| Component | [CnuasCCL](datasheets/CnuasCCL_Datasheet.md) |
 | Roadmap | Epic 8, milestone 8.2 |
 | Blocks | CnuasCCL v0.1 |
 

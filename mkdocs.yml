@@ -67,6 +67,8 @@ nav:
   - Datasheets:
       - Software:
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
+      - Preview:
+          - CnuasCCL: datasheets/CnuasCCL_Datasheet.md
   - Guides:
       - RoCE & IB HowTo: Cnuas_RoCE_IB_HowTo.md
 
