@@ -22,7 +22,7 @@ CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),SM wire-format + kernel SMI grou
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),LRH-aware RX dispatcher,Available,I6,PacketFive/CnuasNIC
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),End-to-end test gate,Available,I7,PacketFive/CnuasNIC
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),NCCL / UCX build+link gates,Available,,PacketFive/CnuasNIC
-CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),DMA-BUF MR import and I/O-safe CnuasGPU BAR access,Planned,PM2,PacketFive/CnuasNIC
+CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),DMA-BUF MR import and I/O-safe CnuasGPU BAR access,In Progress,PM2,PacketFive/CnuasNIC
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Userspace verbs fast path,Planned,H5,PacketFive/CnuasNIC
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),Native IB LRH-only TX path for RC QPs,Planned,H1.5,PacketFive/CnuasNIC
 CnuasNIC: RDMA NIC (RoCEv2 + native InfiniBand),SA path-record responder on QP1,Planned,I5f-SA,PacketFive/CnuasNIC
@@ -50,8 +50,8 @@ CnuasGPU: Virtual GPU + Runtime,CnuasIR interpreter and kernel launch API,Availa
 CnuasGPU: Virtual GPU + Runtime,Host device backend for standalone Soft-GPU,Available,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,Vectorised activations for AVX2 and AVX-512,Available,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,ggml backend libggml-cnuas.so for llama.cpp and Ollama,Available,,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,Lifetime-safe allocation and subrange DMA-BUF export,Planned,PM1,PacketFive/CnuasGPU
-CnuasGPU: Virtual GPU + Runtime,libcnuaspeermem export and standard verbs registration API,Planned,PM3,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,Lifetime-safe allocation and subrange DMA-BUF export,Available,PM1,PacketFive/CnuasGPU
+CnuasGPU: Virtual GPU + Runtime,libcnuaspeermem export and standard verbs registration API,Available,PM3,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,Tile/accumulate primitive exposing the TTU,Planned,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,TVP (Tile Vector Processor) lanes,Available,,PacketFive/CnuasGPU
 CnuasGPU: Virtual GPU + Runtime,CCP (Cluster Control Processor) command processor,Available,,PacketFive/CnuasGPU
@@ -72,7 +72,7 @@ Interconnect Research: CXL before UALink,CXL specification and device-profile as
 Interconnect Research: CXL before UALink,CXL guest enumeration and scoped memory-interaction prototype,Planned,CXL2,PacketFive/cnuas
 Interconnect Research: CXL before UALink,CXL reproducible acceptance evidence and fidelity boundaries,Planned,CXL3,PacketFive/cnuas
 Interconnect Research: CXL before UALink,UALink accelerator-peer attachment after CXL research,Planned,,PacketFive/CnuasGPU
-Cnuas Peer Memory,Guest CnuasGPU to CnuasNIC RDMA transfer validation,Planned,PM4,PacketFive/cnuas
+Cnuas Peer Memory,Guest CnuasGPU to CnuasNIC RDMA transfer validation,In Progress,PM4,PacketFive/cnuas
 CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Experimental FPGA design and interface assessment,In Progress,6.5-design,PacketFive/CnuasGPU
 CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,FPGA RTL implementation and staged validation,Planned,6.5,PacketFive/CnuasGPU
 CnuasGPU FPGA IP: PolarFire SoC Icicle Kit,Board preparation and Linux on the U54 cores,Planned,6.5.0,PacketFive/CnuasGPU
