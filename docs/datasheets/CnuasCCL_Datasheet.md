@@ -122,6 +122,7 @@ constraints and section 7 records how the envelope resolves each of them.
 | Requirement | Status |
 |---|---|
 | Reduction arithmetic | Implemented for the shipped element wise kernels |
+| Kernel launch for user written reductions | Not implemented, see [CnuasCC](CnuasCC_Datasheet.md) |
 | Ring and tree algorithm selection | Round robin unicast in v0.2; the membership table leaves ring, tree and recursive doubling open for later selection without a second allgather |
 | Rank discovery and bootstrap | Implemented, milestone 8.2b, decisions in section 7 of the [bootstrap design](../CnuasCCL_Bootstrap_Design.md) |
 | In band collectives over CnuasLink | Implemented, v0.2, milestone 8.2d |

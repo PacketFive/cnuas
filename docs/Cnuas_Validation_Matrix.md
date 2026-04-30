@@ -303,6 +303,7 @@ stack. Some are now implemented and appear with their tests in section 3 above;
 the rest have no code and therefore no tests. They are listed together so that
 the gap is explicit rather than implied. Each has a datasheet recording the
 specified design and what is built:
+[cnuascc](datasheets/CnuasCC_Datasheet.md),
 [CnuasCCL](datasheets/CnuasCCL_Datasheet.md),
 [CnuasSHMEM](datasheets/CnuasSHMEM_Datasheet.md), and the
 
