@@ -387,6 +387,7 @@ Roadmap milestone 8.2a has since closed that gap. CnuasDev now exports
 `cnuasdev_link_recv`, plus a frame layer in `cnuaslink_frame.h` that
 carries no device dependency and is therefore tested on the build host. The
 transport is described in section 2a of the
+[CnuasDev datasheet](datasheets/CnuasDev_Datasheet.md).
 
 Nothing in that work presumed an answer to the questions in section 7. The
 transport moves frames between named identifiers and takes no view on how a rank

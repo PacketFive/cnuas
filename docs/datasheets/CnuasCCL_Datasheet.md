@@ -126,6 +126,7 @@ constraints and section 7 records how the envelope resolves each of them.
 | Ring and tree algorithm selection | Round robin unicast in v0.2; the membership table leaves ring, tree and recursive doubling open for later selection without a second allgather |
 | Rank discovery and bootstrap | Implemented, milestone 8.2b, decisions in section 7 of the [bootstrap design](../CnuasCCL_Bootstrap_Design.md) |
 | In band collectives over CnuasLink | Implemented, v0.2, milestone 8.2d |
+| Userspace CnuasLink transport | Implemented, `cnuasdev_link_*` in the [CnuasDev datasheet](CnuasDev_Datasheet.md) section 2a, roadmap milestone 8.2a |
 
 v0.2 is not blocked on the compiler, and is not built on it. The compiler is
 required only to widen the library to reductions the caller writes; the fixed

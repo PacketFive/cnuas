@@ -66,6 +66,7 @@ nav:
       - Media assets: assets/media/README.md
   - Datasheets:
       - Software:
+          - CnuasDev: datasheets/CnuasDev_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
       - Preview:
           - CnuasCC: datasheets/CnuasCC_Datasheet.md
