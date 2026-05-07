@@ -66,6 +66,8 @@ nav:
       - Logo assets: assets/logo/README.md
       - Media assets: assets/media/README.md
   - Datasheets:
+      - Hardware:
+          - CnuasGPU: datasheets/CnuasGPU_Datasheet.md
       - Software:
           - CnuasDev: datasheets/CnuasDev_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
