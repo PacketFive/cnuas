@@ -275,6 +275,7 @@ because activation in place is the normal case in an inference graph.
 
 The CnuasIR object header carries an ISA level for this: `0x0001` is the
 current subset at SEW 32, and `0x0002` adds f16 and bf16. See the
+[CnuasIR datasheet](CnuasIR_Datasheet.md).
 
 ### 4.4.1 Training acceleration formats
 

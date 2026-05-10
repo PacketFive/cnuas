@@ -73,6 +73,7 @@ nav:
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
       - Preview:
           - CnuasCC: datasheets/CnuasCC_Datasheet.md
+          - CnuasIR: datasheets/CnuasIR_Datasheet.md
           - CnuasCCL: datasheets/CnuasCCL_Datasheet.md
   - Guides:
       - RoCE & IB HowTo: Cnuas_RoCE_IB_HowTo.md

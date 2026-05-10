@@ -110,6 +110,7 @@ change how a kernel is written.
 | Component | Function | Status |
 |---|---|---|
 | `libcnuasccrt` | Device side runtime, formatted output, mathematics and synchronisation | Not implemented |
+| CnuasIR | Target instruction set | [Preview](CnuasIR_Datasheet.md) |
 
 ## 6. What this unblocks
 

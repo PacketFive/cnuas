@@ -304,6 +304,7 @@ the rest have no code and therefore no tests. They are listed together so that
 the gap is explicit rather than implied. Each has a datasheet recording the
 specified design and what is built:
 [cnuascc](datasheets/CnuasCC_Datasheet.md),
+[CnuasIR](datasheets/CnuasIR_Datasheet.md),
 [CnuasCCL](datasheets/CnuasCCL_Datasheet.md),
 [CnuasSHMEM](datasheets/CnuasSHMEM_Datasheet.md), and the
 
