@@ -68,6 +68,7 @@ nav:
   - Datasheets:
       - Hardware:
           - CnuasGPU: datasheets/CnuasGPU_Datasheet.md
+          - CnuasLink: datasheets/CnuasLink_Datasheet.md
       - Software:
           - CnuasDev: datasheets/CnuasDev_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md

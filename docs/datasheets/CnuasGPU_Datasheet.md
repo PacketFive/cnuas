@@ -509,6 +509,7 @@ sequenceDiagram
 | BAR2 | 4 KB per-context doorbell pages |
 | Char device | `/dev/cnuasgpu0`, `/dev/cnuasgpu1`, … Absent in Soft-GPU mode, where `libcnuasdev` serves allocations from a host arena instead |
 | ggml backend | `libggml-cnuas.so`, loaded by ggml-based applications through `GGML_BACKEND_PATH` (Soft-GPU mode) |
+| GPU fabric | CnuasLink endpoint (see [CnuasLink](CnuasLink_Datasheet.md)) |
 | RDMA peer memory | DMA-BUF allocation export plus CnuasNIC `reg_user_mr_dmabuf`; QEMU PCIe mode only |
 
 ## 11. Software support

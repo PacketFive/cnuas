@@ -121,6 +121,7 @@ constraints and section 7 records how the envelope resolves each of them.
 
 | Requirement | Status |
 |---|---|
+| CnuasLink transport between accelerators | Implemented, see [CnuasLink](CnuasLink_Datasheet.md) |
 | Reduction arithmetic | Implemented for the shipped element wise kernels |
 | Kernel launch for user written reductions | Not implemented, see [CnuasCC](CnuasCC_Datasheet.md) |
 | Ring and tree algorithm selection | Round robin unicast in v0.2; the membership table leaves ring, tree and recursive doubling open for later selection without a second allgather |
