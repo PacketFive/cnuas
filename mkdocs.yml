@@ -67,6 +67,7 @@ nav:
       - Media assets: assets/media/README.md
   - Datasheets:
       - Hardware:
+          - CnuasNIC: datasheets/CnuasNIC_Datasheet.md
           - CnuasGPU: datasheets/CnuasGPU_Datasheet.md
           - CnuasLink: datasheets/CnuasLink_Datasheet.md
       - Software:

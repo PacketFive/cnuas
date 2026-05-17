@@ -99,6 +99,7 @@ on every frame.
 | Item | Specified value |
 |---|---|
 | Primary transport | CnuasLink, accelerator to accelerator |
+| Fallback transport | RDMA network through [CnuasNIC](CnuasNIC_Datasheet.md) |
 
 v0.2 defines an injectable `cnuasccl_link_transport` (`send`, `recv`,
 `local_gpu` plus a caller owned `context`) that the library uses for every
