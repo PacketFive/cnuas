@@ -109,6 +109,7 @@ flowchart TB
 cnuas/
   tools/
     pyproject.toml                 # Poetry; details in §4.2
+    poetry.lock                    # checked in
     README.md
     .pre-commit-config.yaml
 
