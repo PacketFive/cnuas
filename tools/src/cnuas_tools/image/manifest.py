@@ -7,7 +7,7 @@ versions append rather than rename.
     {
       "name":         "cnuas-vm",
       "version":      "0.2.0",
-      "built_at":     "2024-07-20T22:00:00Z",
+      "built_at":     "2026-05-17T22:00:00Z",
       "host":         "node-dev",
       "git_sha":      "a67c15d…",
       "base_image": {
