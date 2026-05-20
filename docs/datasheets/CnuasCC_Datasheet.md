@@ -111,6 +111,7 @@ change how a kernel is written.
 |---|---|---|
 | `libcnuasccrt` | Device side runtime, formatted output, mathematics and synchronisation | Not implemented |
 | CnuasIR | Target instruction set | [Preview](CnuasIR_Datasheet.md) |
+| Runtime module and launch API | `cnuasModuleLoad`, `cnuasModuleUnload` and `cnuasLaunchKernel` | Implemented, see [CnuasRT](CnuasRT_Datasheet.md); the triple angle bracket launch syntax is not |
 
 ## 6. What this unblocks
 
