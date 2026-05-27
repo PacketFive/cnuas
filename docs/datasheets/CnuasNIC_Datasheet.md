@@ -32,6 +32,7 @@ planning a deployment:
 | Component | Runs on the host with no guest |
 |---|---|
 | [CnuasGPU](CnuasGPU_Datasheet.md) as a Soft-GPU | Yes |
+| [CnuasSwitch](CnuasSwitch_Datasheet.md) | Yes |
 | [CnuasLink](CnuasLink_Datasheet.md) | Yes |
 | **CnuasNIC** | **No** |
 
