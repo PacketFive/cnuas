@@ -74,6 +74,7 @@ nav:
       - Software:
           - CnuasRT: datasheets/CnuasRT_Datasheet.md
           - CnuasDev: datasheets/CnuasDev_Datasheet.md
+          - Control Plane: datasheets/Cnuas_Control_Plane_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
       - Preview:
           - CnuasCC: datasheets/CnuasCC_Datasheet.md
