@@ -100,6 +100,7 @@ on every frame.
 |---|---|
 | Primary transport | CnuasLink, accelerator to accelerator |
 | Fallback transport | RDMA network through [CnuasNIC](CnuasNIC_Datasheet.md) |
+| Doorbell path | The fabric registers at BAR0 offset `0x200` on the accelerator, described in [Kernel Modules](Cnuas_Kernel_Modules_Datasheet.md) |
 
 v0.2 defines an injectable `cnuasccl_link_transport` (`send`, `recv`,
 `local_gpu` plus a caller owned `context`) that the library uses for every

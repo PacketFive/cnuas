@@ -42,6 +42,7 @@ side taking part, which suits irregular and latency sensitive access patterns.
 |---|---|
 | Primary transport | CnuasLink, accelerator to accelerator |
 | Address space | Symmetric heap across participating accelerators, not specified in detail |
+| Underlying path | The accelerator fabric rings described in [Kernel Modules](Cnuas_Kernel_Modules_Datasheet.md) section 5 |
 
 ## 4. Dependencies
 
