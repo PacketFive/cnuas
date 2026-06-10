@@ -118,6 +118,7 @@ change how a kernel is written.
 | Blocked component | Datasheet |
 |---|---|
 | CnuasCCL beyond its first version | [CnuasCCL](CnuasCCL_Datasheet.md) |
+| `cnuas-prof` kernel profiler | [Management Tools](Cnuas_Management_Tools_Datasheet.md) |
 | User written kernels of any kind | This datasheet |
 
 A first CnuasBLAS and a first CnuasCCL are not on this list. Both can be built
