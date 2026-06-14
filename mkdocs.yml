@@ -84,6 +84,7 @@ nav:
           - CnuasIR: datasheets/CnuasIR_Datasheet.md
           - CnuasCCL: datasheets/CnuasCCL_Datasheet.md
           - CnuasSHMEM: datasheets/CnuasSHMEM_Datasheet.md
+          - Math Libraries: datasheets/Cnuas_Math_Libraries_Datasheet.md
   - Guides:
       - RoCE & IB HowTo: Cnuas_RoCE_IB_HowTo.md
 

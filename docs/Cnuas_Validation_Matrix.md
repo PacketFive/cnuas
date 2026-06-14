@@ -307,6 +307,7 @@ specified design and what is built:
 [CnuasIR](datasheets/CnuasIR_Datasheet.md),
 [CnuasCCL](datasheets/CnuasCCL_Datasheet.md),
 [CnuasSHMEM](datasheets/CnuasSHMEM_Datasheet.md), and the
+[mathematics libraries](datasheets/Cnuas_Math_Libraries_Datasheet.md).
 
 | Component | Models | State |
 |---|---|---|

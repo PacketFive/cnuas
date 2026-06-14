@@ -117,6 +117,7 @@ change how a kernel is written.
 
 | Blocked component | Datasheet |
 |---|---|
+| CnuasDNN, CnuasFFT, CnuasSPARSE, CnuasSOLVER, and CnuasBLAS beyond its first version | [Math Libraries](Cnuas_Math_Libraries_Datasheet.md) |
 | CnuasCCL beyond its first version | [CnuasCCL](CnuasCCL_Datasheet.md) |
 | `cnuas-prof` kernel profiler | [Management Tools](Cnuas_Management_Tools_Datasheet.md) |
 | User written kernels of any kind | This datasheet |
