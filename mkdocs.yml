@@ -73,6 +73,7 @@ nav:
           - CnuasGPU: datasheets/CnuasGPU_Datasheet.md
           - CnuasLink: datasheets/CnuasLink_Datasheet.md
       - Software:
+          - Software Stack: datasheets/Cnuas_Software_Stack_Datasheet.md
           - CnuasRT: datasheets/CnuasRT_Datasheet.md
           - CnuasDev: datasheets/CnuasDev_Datasheet.md
           - Kernel Modules: datasheets/Cnuas_Kernel_Modules_Datasheet.md

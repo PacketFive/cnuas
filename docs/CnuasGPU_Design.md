@@ -322,6 +322,7 @@ QEMU cnuasgpu device (PCIe)
 
 This section describes the **target** design. For the API that exists in the
 tree today, see the
+[Cnuas Software Stack Datasheet](datasheets/Cnuas_Software_Stack_Datasheet.md).
 The shipped runtime offers a fixed set of kernels (`cnuasSgemm`,
 `cnuasVectorAddF32`, `cnuasVectorDotF32`, `cnuasVectorScaleF32`), plus
 `cnuasModuleLoad` and `cnuasLaunchKernel`, which run a CnuasIR object on a
