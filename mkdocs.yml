@@ -53,6 +53,7 @@ nav:
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Calibrated Virtual Time:
       - Architecture and Algorithm: Cnuas_Timing_Model.md
+      - Datasheet: datasheets/Cnuas_Timing_Datasheet.md
   - Reference:
       - Control Plane: Cnuas_Control_Plane.md
       - Programmability (CLI & REST API): Cnuas_Programmability.md
@@ -82,6 +83,7 @@ nav:
           - Management Tools: datasheets/Cnuas_Management_Tools_Datasheet.md
           - Facility Twin: datasheets/Cnuas_Facility_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md
+          - Calibrated Virtual Time: datasheets/Cnuas_Timing_Datasheet.md
       - Preview:
           - CnuasCC: datasheets/CnuasCC_Datasheet.md
           - CnuasIR: datasheets/CnuasIR_Datasheet.md

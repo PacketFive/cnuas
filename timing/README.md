@@ -24,6 +24,7 @@ The MkDocs site has a dedicated [Calibrated Virtual Time](../docs/timing/index.m
 section:
 
 - [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
+- [product datasheet](../docs/datasheets/Cnuas_Timing_Datasheet.md).
 
 ## Run
 
