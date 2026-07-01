@@ -80,6 +80,7 @@ nav:
           - Kernel Modules: datasheets/Cnuas_Kernel_Modules_Datasheet.md
           - Cnuas Peer Memory: datasheets/Cnuas_Peer_Memory_Datasheet.md
           - Control Plane: datasheets/Cnuas_Control_Plane_Datasheet.md
+          - Cnuas Tools: datasheets/Cnuas_Tools_Datasheet.md
           - Management Tools: datasheets/Cnuas_Management_Tools_Datasheet.md
           - Facility Twin: datasheets/Cnuas_Facility_Datasheet.md
           - CnuasBMC: datasheets/CnuasBMC_Datasheet.md

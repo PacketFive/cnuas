@@ -87,6 +87,7 @@ This datasheet is the map. Each component has its own datasheet.
 | Guest kernel modules | [Kernel Modules](Cnuas_Kernel_Modules_Datasheet.md) |
 | GPU-memory RDMA registration | [Cnuas Peer Memory](Cnuas_Peer_Memory_Datasheet.md) |
 | Control plane | [Control Plane](Cnuas_Control_Plane_Datasheet.md) |
+| Build and deployment tooling | [Cnuas Tools](Cnuas_Tools_Datasheet.md) |
 | Operator clients | [Management Tools](Cnuas_Management_Tools_Datasheet.md) |
 | Facility twin | [Facility Twin](Cnuas_Facility_Datasheet.md) |
 | Management controllers | [CnuasBMC](CnuasBMC_Datasheet.md) |
