@@ -85,6 +85,7 @@ This datasheet is the map. Each component has its own datasheet.
 | Accelerator runtime | [CnuasRT](CnuasRT_Datasheet.md) |
 | Device library and compute backends | [CnuasDev](CnuasDev_Datasheet.md) |
 | Guest kernel modules | [Kernel Modules](Cnuas_Kernel_Modules_Datasheet.md) |
+| Verbs provider | [Verbs Provider](Cnuas_Verbs_Provider_Datasheet.md) |
 | GPU-memory RDMA registration | [Cnuas Peer Memory](Cnuas_Peer_Memory_Datasheet.md) |
 | Control plane | [Control Plane](Cnuas_Control_Plane_Datasheet.md) |
 | Build and deployment tooling | [Cnuas Tools](Cnuas_Tools_Datasheet.md) |
