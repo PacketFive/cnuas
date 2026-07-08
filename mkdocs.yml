@@ -67,6 +67,7 @@ nav:
       - Logo assets: assets/logo/README.md
       - Media assets: assets/media/README.md
   - Datasheets:
+      - Overview: datasheets/index.md
       - Hardware:
           - Cnuas Platform: datasheets/Cnuas_Platform_Datasheet.md
           - CnuasSwitch: datasheets/CnuasSwitch_Datasheet.md
