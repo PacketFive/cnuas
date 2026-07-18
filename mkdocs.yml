@@ -38,6 +38,7 @@ nav:
   - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Guides:
       - Developer Guide: guides/Cnuas_Developer_Guide.md
+      - Extending Cnuas: guides/Cnuas_Extending_Cnuas.md
       - Custom Data Center Simulation: guides/Cnuas_Data_Center_Simulation_Guide.md
   - Roadmap: Cnuas_Roadmap.md
   - Project Plan: Cnuas_Project_Plan.md
