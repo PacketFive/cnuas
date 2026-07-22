@@ -37,6 +37,7 @@ theme:
 nav:
   - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Guides:
+      - Installation Guide: guides/Cnuas_Installation_Guide.md
       - Developer Guide: guides/Cnuas_Developer_Guide.md
       - Extending Cnuas: guides/Cnuas_Extending_Cnuas.md
       - Custom Data Center Simulation: guides/Cnuas_Data_Center_Simulation_Guide.md

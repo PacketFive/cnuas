@@ -520,6 +520,7 @@ current phase, and a change should not be justified by it.
 | Document | Covers |
 |---|---|
 | [Extending Cnuas](Cnuas_Extending_Cnuas.md) | Adding an emulated component |
+| [Installation Guide](Cnuas_Installation_Guide.md) | Toolchain setup |
 | [Build System](../Cnuas_Build_System.md) | Bazel targets and packaging |
 | [CI Strategy](../Cnuas_CI_Strategy.md) | Agents, caching, branch policy |
 | [Programmability](../Cnuas_Programmability.md) | CLI and REST reference |
