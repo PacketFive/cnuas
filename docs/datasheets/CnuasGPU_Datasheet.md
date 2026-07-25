@@ -171,6 +171,7 @@ realise rather than producing a device the guest cannot map.
 BAR1 is backed by host RAM, so a guest with an 8 GiB device needs a host that
 can carry the guest RAM and the device memory at the same time. Sizing guidance
 is in the
+[Minimum System Requirements](../guides/Cnuas_System_Requirements.md).
 
 The Soft-GPU arena is mapped with `MAP_NORESERVE`, so it is address space
 rather than committed memory and pages are faulted in as buffers are written,

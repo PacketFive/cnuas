@@ -11,6 +11,7 @@ deterministic virtual time, and a telemetry-coupled OpenUSD facility model.
 - Project site: <https://cnuas.io>
 - Documentation: <https://cnuas.io/docs/>
 - Validation matrix: [`docs/Cnuas_Validation_Matrix.md`](docs/Cnuas_Validation_Matrix.md)
+- System requirements: [`docs/guides/Cnuas_System_Requirements.md`](docs/guides/Cnuas_System_Requirements.md)
 
 Unavailable devices or laboratories are reported as explicit gates rather
 than converted into passing results. The supplied timing profile is analytic
