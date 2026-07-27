@@ -149,7 +149,7 @@ bool orv3_psu_init(orv3_psu_t *psu, uint8_t unit_address, uint8_t slot)
      * must be populated for the device to be discovered on the segment. */
     orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_FBPN, 8u, "CNUAS-PSU-ORV3");
     orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_MFR_MODEL, 8u, "CNUAS PS3000");
-    orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_MFR_DATE, 8u, "2024-12-20");
+    orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_MFR_DATE, 8u, "2026-07-26");
     orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_MFR_SERIAL, 16u,
                       "CNUASPSU00000000");
     orv3_store_string(psu->regs, ORV3_PSU_REG_PSU_WORKORDER, 4u, "WO-0001");

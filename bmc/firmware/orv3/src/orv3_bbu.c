@@ -131,7 +131,7 @@ bool orv3_bbu_init(orv3_bbu_t *bbu, uint8_t unit_address)
     orv3_store_string(bbu->regs, ORV3_BBU_REG_MANUFACTURE_NAME, 8u, "Cnuas");
     orv3_store_string(bbu->regs, ORV3_BBU_REG_MANUFACTURE_MODEL, 8u,
                       "CNUAS BBU-11S");
-    orv3_store_string(bbu->regs, ORV3_BBU_REG_MANUFACTURE_DATE, 8u, "2024-12-20");
+    orv3_store_string(bbu->regs, ORV3_BBU_REG_MANUFACTURE_DATE, 8u, "2026-07-26");
     orv3_store_string(bbu->regs, ORV3_BBU_REG_FACEBOOK_PART_NUMBER, 8u,
                       "CNUAS-BBU-ORV3");
 

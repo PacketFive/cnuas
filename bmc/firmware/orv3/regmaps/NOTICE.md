@@ -15,7 +15,7 @@ implementation of Open Rack v3 power-shelf management.
 |---|---|
 | Source | <https://github.com/facebook/openbmc>, branch `helium` |
 | Upstream licence | Apache License 2.0 |
-| Retrieved | 2024-12-20 |
+| Retrieved | 2026-07-26 |
 
 Attribution is retained per Apache-2.0 section 4. These files are treated as
 read-only inputs; do not hand-edit them. Refresh them from upstream with
