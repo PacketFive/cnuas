@@ -221,6 +221,7 @@ grep -o 'avx512[a-z]*' /proc/cpuinfo | sort -u | head
 | Document | Covers |
 |---|---|
 | [Installation Guide](Cnuas_Installation_Guide.md) | Getting the software onto a host |
+| [User Guide](Cnuas_User_Guide.md) | Configuration and day to day operation |
 | [Developer Guide](Cnuas_Developer_Guide.md) | Building, APIs, CI |
 | [CnuasGPU as a Soft-GPU](../CnuasGPU_SoftGPU.md) | Host accelerator design |
 | [CnuasGPU Design](../CnuasGPU_Design.md) | Emulated device design |

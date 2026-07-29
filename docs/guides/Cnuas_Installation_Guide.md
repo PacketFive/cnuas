@@ -384,6 +384,7 @@ suites covers which claim, and how many cases each contributes.
 | Document | Covers |
 |---|---|
 | [Minimum System Requirements](Cnuas_System_Requirements.md) | Sizing a host |
+| [User Guide](Cnuas_User_Guide.md) | Running and configuring Cnuas |
 | [Developer Guide](Cnuas_Developer_Guide.md) | Building, APIs, CI |
 | [Extending Cnuas](Cnuas_Extending_Cnuas.md) | Adding emulated hardware |
 | [Build System](../Cnuas_Build_System.md) | Bazel targets and packaging |

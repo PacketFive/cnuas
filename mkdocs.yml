@@ -39,6 +39,7 @@ nav:
   - Guides:
       - Minimum System Requirements: guides/Cnuas_System_Requirements.md
       - Installation Guide: guides/Cnuas_Installation_Guide.md
+      - User Guide: guides/Cnuas_User_Guide.md
       - Developer Guide: guides/Cnuas_Developer_Guide.md
       - Extending Cnuas: guides/Cnuas_Extending_Cnuas.md
       - Custom Data Center Simulation: guides/Cnuas_Data_Center_Simulation_Guide.md

@@ -521,6 +521,7 @@ current phase, and a change should not be justified by it.
 |---|---|
 | [Extending Cnuas](Cnuas_Extending_Cnuas.md) | Adding an emulated component |
 | [Installation Guide](Cnuas_Installation_Guide.md) | Toolchain setup |
+| [User Guide](Cnuas_User_Guide.md) | Runtime behaviour |
 | [Build System](../Cnuas_Build_System.md) | Bazel targets and packaging |
 | [CI Strategy](../Cnuas_CI_Strategy.md) | Agents, caching, branch policy |
 | [Programmability](../Cnuas_Programmability.md) | CLI and REST reference |
