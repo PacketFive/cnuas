@@ -42,6 +42,7 @@ nav:
       - User Guide: guides/Cnuas_User_Guide.md
       - Developer Guide: guides/Cnuas_Developer_Guide.md
       - Extending Cnuas: guides/Cnuas_Extending_Cnuas.md
+      - RDMA, InfiniBand and RoCE: guides/RDMA_InfiniBand_and_RoCE.md
       - Custom Data Center Simulation: guides/Cnuas_Data_Center_Simulation_Guide.md
   - Roadmap: Cnuas_Roadmap.md
   - Project Plan: Cnuas_Project_Plan.md
