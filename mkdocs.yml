@@ -37,6 +37,7 @@ theme:
 nav:
   - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Guides:
+      - Overview: guides/index.md
       - Minimum System Requirements: guides/Cnuas_System_Requirements.md
       - Installation Guide: guides/Cnuas_Installation_Guide.md
       - User Guide: guides/Cnuas_User_Guide.md
