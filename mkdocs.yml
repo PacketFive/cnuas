@@ -35,6 +35,7 @@ theme:
     repo: fontawesome/brands/github
 
 nav:
+  - Home: index.md
   - Datacentre Simulation: Cnuas_Datacentre_Simulation.md
   - Guides:
       - Overview: guides/index.md
