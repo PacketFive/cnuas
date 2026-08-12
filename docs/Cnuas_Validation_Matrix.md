@@ -123,7 +123,7 @@ run on the CPU backend or on CnuasGPU.
 
 An end to end run under Ollama is recorded here as a manual result rather
 than as a counted case, because it depends on a released third party
-binary and a downloaded model. A released Ollama build
+binary and a downloaded model. Ollama 0.32.9, which ships ggml 0.19.0,
 was started with `GGML_BACKEND_PATH` pointing at `libggml-cnuas.so` and
 with no Cnuas variable set anywhere. `qwen3:0.6b` answers correctly, and
 41 matrix multiplications were measured executing on CnuasGPU during
