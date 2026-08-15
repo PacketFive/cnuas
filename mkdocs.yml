@@ -145,4 +145,5 @@ extra:
 extra_javascript:
   - https://unpkg.com/mermaid@10/dist/mermaid.min.js
   - javascripts/mermaid-init.js
+  - javascripts/project-plan.js
 
