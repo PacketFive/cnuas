@@ -147,3 +147,5 @@ extra_javascript:
   - javascripts/mermaid-init.js
   - javascripts/project-plan.js
 
+extra_css:
+  - stylesheets/cnuas.css
