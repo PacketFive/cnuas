@@ -146,6 +146,7 @@ Detailed architecture and the calibration protocol are in the
 | Resource | Scope |
 |---|---|
 | [Architecture and algorithm](../Cnuas_Timing_Model.md) | Equations, event scheduler and calibration protocol |
+| [Calibration guide](../timing/calibration.md) | Target identity, fitting and held-out validation |
 
 ## 11. Revision history
 

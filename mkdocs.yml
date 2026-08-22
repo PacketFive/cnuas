@@ -63,6 +63,7 @@ nav:
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Calibrated Virtual Time:
       - Architecture and Algorithm: Cnuas_Timing_Model.md
+      - Calibration and Validation: timing/calibration.md
       - Datasheet: datasheets/Cnuas_Timing_Datasheet.md
   - Reference:
       - Control Plane: Cnuas_Control_Plane.md
