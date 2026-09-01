@@ -145,6 +145,7 @@ Detailed architecture and the calibration protocol are in the
 
 | Resource | Scope |
 |---|---|
+| [Documentation overview](../timing/index.md) | Entry point and implementation state |
 | [Concepts and evidence](../timing/concepts.md) | Need, reasoning, evidence classes and design choices |
 | [Architecture and algorithm](../Cnuas_Timing_Model.md) | Equations, event scheduler and calibration protocol |
 | [Calibration guide](../timing/calibration.md) | Target identity, fitting and held-out validation |

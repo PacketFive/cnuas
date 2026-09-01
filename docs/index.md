@@ -115,6 +115,7 @@ Full command and endpoint reference is in
 | [Driver & Userspace Design](Cnuas_Driver_Design.md) | Kernel drivers, libibverbs provider, RDMA stack |
 | [OCP Rack Management Design](Cnuas_OCP_Rack_Management_Design.md) | OpenBMC, Redfish, and the ORV3 power shelf on RS-485 |
 | [Facility Twin Design](Cnuas_Facility_Twin_Design.md) | Procedural OpenUSD campus, TIA-942 rooms, and the campus power model |
+| [Calibrated Virtual Time](timing/index.md) | Deterministic cross-component timing, profiles, queueing, calibration, CLI and Python tools |
 | [Control Plane Reference](Cnuas_Control_Plane.md) | Management API, CLI commands, and Web UI REST API |
 | [Programmability (CLI & REST API)](Cnuas_Programmability.md) | The `cnuas` CLI and REST API for end-to-end control |
 | [Product Roadmap](Cnuas_Roadmap.md) | Feature availability today versus planned, Epics, Tasks, GitHub Projects board |

@@ -62,6 +62,7 @@ nav:
       - Facility Twin (OpenUSD): Cnuas_Facility_Twin_Design.md
       - CnuasCCL Rank Bootstrap: CnuasCCL_Bootstrap_Design.md
   - Calibrated Virtual Time:
+      - Overview: timing/index.md
       - Concepts and Evidence: timing/concepts.md
       - Architecture and Algorithm: Cnuas_Timing_Model.md
       - Calibration and Validation: timing/calibration.md
