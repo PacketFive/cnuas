@@ -150,6 +150,7 @@ Detailed architecture and the calibration protocol are in the
 | [Architecture and algorithm](../Cnuas_Timing_Model.md) | Equations, event scheduler and calibration protocol |
 | [Calibration guide](../timing/calibration.md) | Target identity, fitting and held-out validation |
 | [Worked examples](../timing/examples.md) | NIC, GPU, RS-485, queueing and experiment bundles |
+| [Limits and interpretation](../timing/limitations.md) | Claim boundary and planned work |
 
 ## 11. Revision history
 

@@ -27,6 +27,7 @@ section:
 - [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
 - [calibration and validation](../docs/timing/calibration.md);
 - [worked examples](../docs/timing/examples.md);
+- [limits and interpretation](../docs/timing/limitations.md);
 - [product datasheet](../docs/datasheets/Cnuas_Timing_Datasheet.md).
 
 ## Run

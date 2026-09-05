@@ -28,6 +28,7 @@ performance claim.
 | Understand the scheduler and equations | [Architecture and algorithm](../Cnuas_Timing_Model.md) |
 | Fit a physical target and measure error | [Calibration and validation](calibration.md) |
 | Follow component-specific examples | [Worked examples](examples.md) |
+| Decide what a result permits you to claim | [Limits and interpretation](limitations.md) |
 | Read the product summary | [Datasheet](../datasheets/Cnuas_Timing_Datasheet.md) |
 
 ## What is implemented
