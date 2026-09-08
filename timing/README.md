@@ -25,6 +25,7 @@ section:
 
 - [concepts and evidence](../docs/timing/concepts.md);
 - [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
+- [profiles and pipelines](../docs/timing/profiles.md);
 - [calibration and validation](../docs/timing/calibration.md);
 - [worked examples](../docs/timing/examples.md);
 - [limits and interpretation](../docs/timing/limitations.md);

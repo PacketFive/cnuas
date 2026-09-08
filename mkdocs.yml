@@ -65,6 +65,7 @@ nav:
       - Overview: timing/index.md
       - Concepts and Evidence: timing/concepts.md
       - Architecture and Algorithm: Cnuas_Timing_Model.md
+      - Profiles and Pipelines: timing/profiles.md
       - Calibration and Validation: timing/calibration.md
       - Worked Examples: timing/examples.md
       - Limits and Interpretation: timing/limitations.md
