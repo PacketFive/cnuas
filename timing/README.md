@@ -24,6 +24,7 @@ The MkDocs site has a dedicated [Calibrated Virtual Time](../docs/timing/index.m
 section:
 
 - [concepts and evidence](../docs/timing/concepts.md);
+- [installation and quick start](../docs/timing/quickstart.md);
 - [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
 - [profiles and pipelines](../docs/timing/profiles.md);
 - [calibration and validation](../docs/timing/calibration.md);

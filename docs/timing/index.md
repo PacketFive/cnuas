@@ -25,6 +25,7 @@ performance claim.
 | Goal | Read |
 |---|---|
 | Understand why the model exists | [Concepts and evidence](concepts.md) |
+| Install it and run the example | [Quick start](quickstart.md) |
 | Understand the scheduler and equations | [Architecture and algorithm](../Cnuas_Timing_Model.md) |
 | Create or change component profiles | [Profiles and pipelines](profiles.md) |
 | Fit a physical target and measure error | [Calibration and validation](calibration.md) |

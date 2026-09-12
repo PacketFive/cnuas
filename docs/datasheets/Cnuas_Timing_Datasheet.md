@@ -147,6 +147,7 @@ Detailed architecture and the calibration protocol are in the
 |---|---|
 | [Documentation overview](../timing/index.md) | Entry point and implementation state |
 | [Concepts and evidence](../timing/concepts.md) | Need, reasoning, evidence classes and design choices |
+| [Quick start](../timing/quickstart.md) | Installation and first experiment |
 | [Architecture and algorithm](../Cnuas_Timing_Model.md) | Equations, event scheduler and calibration protocol |
 | [Profiles and pipelines](../timing/profiles.md) | JSON schema, work dimensions, modes and lanes |
 | [Calibration guide](../timing/calibration.md) | Target identity, fitting and held-out validation |

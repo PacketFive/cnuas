@@ -64,6 +64,7 @@ nav:
   - Calibrated Virtual Time:
       - Overview: timing/index.md
       - Concepts and Evidence: timing/concepts.md
+      - Installation and Quick Start: timing/quickstart.md
       - Architecture and Algorithm: Cnuas_Timing_Model.md
       - Profiles and Pipelines: timing/profiles.md
       - Calibration and Validation: timing/calibration.md
