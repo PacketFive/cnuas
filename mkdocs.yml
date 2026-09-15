@@ -68,6 +68,7 @@ nav:
       - Architecture and Algorithm: Cnuas_Timing_Model.md
       - Profiles and Pipelines: timing/profiles.md
       - Calibration and Validation: timing/calibration.md
+      - CLI and Python Reference: timing/reference.md
       - Worked Examples: timing/examples.md
       - Limits and Interpretation: timing/limitations.md
       - Datasheet: datasheets/Cnuas_Timing_Datasheet.md

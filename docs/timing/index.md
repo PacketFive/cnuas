@@ -29,6 +29,7 @@ performance claim.
 | Understand the scheduler and equations | [Architecture and algorithm](../Cnuas_Timing_Model.md) |
 | Create or change component profiles | [Profiles and pipelines](profiles.md) |
 | Fit a physical target and measure error | [Calibration and validation](calibration.md) |
+| Use every CLI command or the Python API | [CLI and Python reference](reference.md) |
 | Follow component-specific examples | [Worked examples](examples.md) |
 | Decide what a result permits you to claim | [Limits and interpretation](limitations.md) |
 | Read the product summary | [Datasheet](../datasheets/Cnuas_Timing_Datasheet.md) |

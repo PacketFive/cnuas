@@ -28,6 +28,7 @@ section:
 - [architecture and algorithm](../docs/Cnuas_Timing_Model.md);
 - [profiles and pipelines](../docs/timing/profiles.md);
 - [calibration and validation](../docs/timing/calibration.md);
+- [CLI and Python reference](../docs/timing/reference.md);
 - [worked examples](../docs/timing/examples.md);
 - [limits and interpretation](../docs/timing/limitations.md);
 - [product datasheet](../docs/datasheets/Cnuas_Timing_Datasheet.md).
