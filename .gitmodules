@@ -1,0 +1,3 @@
+[submodule "src/cnuaslink"]
+	path = src/cnuaslink
+	url = git@github.com:PacketFive/CnuasLink.git
