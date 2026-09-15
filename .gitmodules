@@ -7,3 +7,6 @@
 [submodule "src/cnuasnic"]
 	path = src/cnuasnic
 	url = git@github.com:PacketFive/CnuasNIC.git
+[submodule "src/cnuasgpu"]
+	path = src/cnuasgpu
+	url = git@github.com:PacketFive/CnuasGPU.git
