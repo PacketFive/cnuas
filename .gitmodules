@@ -4,3 +4,6 @@
 [submodule "src/cnuasswitch"]
 	path = src/cnuasswitch
 	url = git@github.com:PacketFive/CnuasSwitch.git
+[submodule "src/cnuasnic"]
+	path = src/cnuasnic
+	url = git@github.com:PacketFive/CnuasNIC.git
