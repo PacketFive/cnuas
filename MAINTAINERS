@@ -1,0 +1,78 @@
+Cnuas maintainership
+=====================
+
+Field definitions
+-----------------
+
+M: Maintainer with merge and release responsibility
+R: Reviewer or GitHub review team
+W: Project or documentation website
+T: Source repository
+F: Maintained file or directory pattern
+
+CNUAS PROJECT GOVERNANCE
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+W: https://cnuas.io/
+T: https://github.com/PacketFive/cnuas.git
+F: .github/
+F: CODE_OF_CONDUCT.md
+F: CONTRIBUTING.md
+F: LICENSE
+F: LICENSES.md
+F: MAINTAINERS
+F: SECURITY.md
+F: SUPPORT.md
+
+CNUAS CONTROL PLANE AND TOOLING
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: cnuas/
+F: scripts/
+F: tests/
+F: tools/
+
+CNUAS DOCUMENTATION AND PUBLICATION
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: docs/
+F: mkdocs.yml
+F: paper/
+F: presentation/
+
+CNUAS BMC AND RACK MANAGEMENT
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: bmc/
+
+CNUAS FACILITY TWIN
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: facility/
+
+CNUAS WEB AND RACK INTERFACES
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: src/webui/
+
+CNUAS PACKAGING AND BUILD
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: BUILD.bazel
+F: MODULE.bazel
+F: packaging/
+F: pyproject.toml
+
+CNUAS TIMING AND VALIDATION
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: timing/
+F: validation/
+
+CNUAS COMPONENT INTEGRATION
+M: Weqaar Janjua <weqaar.janjua@packetfive.com>
+R: @weqaar
+F: src/cnuasgpu
+F: src/cnuaslink
+F: src/cnuasnic
+F: src/cnuasswitch
