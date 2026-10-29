@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-003
-revision: D
+revision: E
 status: Published
 subtitle: Virtual RDMA network adapter, RoCEv2 and native InfiniBand
 ---
@@ -13,6 +13,10 @@ subtitle: Virtual RDMA network adapter, RoCEv2 and native InfiniBand
 | Type | RoCEv2 + native InfiniBand virtual RDMA NIC, guest resident |
 | Version | `@@VERSION:cnuasnic@@` |
 | Repo | PacketFive/CnuasNIC |
+
+> **Virtual device.** There is no CnuasNIC hardware. The QEMU `cnuas-vnic`
+> device model is the device; its PCI identity comes from the QEMU range
+> (`1b36`) reserved for devices that exist only in QEMU.
 
 ## 1. Overview
 
@@ -94,7 +98,7 @@ flowchart TB
 
 | Parameter | Value |
 |---|---|
-| PCI vendor : device ID | `0x1B36` : `0x0015` |
+| PCI vendor : device ID | `0x1B36` : `0x0017` (QEMU range) |
 | Link layers | RoCEv2 (UDP dst 4791), native InfiniBand (LRH+BTH) |
 | Ports per device | 1 (dual `port_immutable` personality) |
 | QP types | RC, UD, SMI (QP0), GSI (QP1) |
@@ -187,7 +191,7 @@ sequenceDiagram
 
 | Interface | Description |
 |---|---|
-| Host bus | QEMU PCIe device (`cnuas-vnic`), advertises PCIe Gen5 x16 |
+| Host bus | QEMU PCIe device (`cnuas-vnic`), advertises an emulated PCIe Gen5 x16 link |
 | Fabric transport | UNIX domain socket to CnuasSwitch (shared fabric) |
 | Kernel netdev | `cnuas_net.ko` (`net_device_ops`) |
 | Kernel RDMA | `cnuas_ib.ko` (`ib_device`) |
@@ -228,3 +232,4 @@ ib_send_bw         # perftest
 | B | 2026-07-05 | Added driver-stack diagram, full verbs table, kernel/userspace feature detail (through I5f) |
 | C | 2026-08-12 | Recorded deployment modes and stated that a guest is required, unlike the other fabric components |
 | D | 2026-08-21 | Added standard DMA-BUF MR registration and the CnuasGPU peer-memory data path |
+| E | 2026-10-29 | Stated that CnuasNIC is a virtual device with no hardware, and updated the PCI device ID to the assigned `0x0017` |

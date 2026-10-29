@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-004
-revision: L
+revision: M
 status: Published
 subtitle: Virtual PCIe AI and ML accelerator, SIMT compute and device memory model
 ---
@@ -10,9 +10,14 @@ subtitle: Virtual PCIe AI and ML accelerator, SIMT compute and device memory mod
 | Item | Value |
 |---|---|
 | Part | `cnuasgpu` |
-| Type | PCIe Gen5 x16 AI and ML accelerator, SIMT, usable as a Soft-GPU on the host or as a QEMU PCIe device |
+| Type | Virtual AI and ML accelerator, SIMT, usable as a Soft-GPU on the host or as a QEMU PCIe device with an emulated PCIe Gen5 x16 link |
 | Version | `@@VERSION:cnuasgpu@@` |
 | Repo | PacketFive/CnuasGPU |
+
+> **Virtual device.** There is no CnuasGPU hardware. The QEMU `cnuasgpu`
+> device model and the Soft-GPU are the device; the PCI identity comes from
+> the QEMU range (`1b36`) reserved for devices that exist only in QEMU. A
+> planned FPGA board (section 5.1) will use its own PCI vendor and device ID.
 
 ## 1. Overview
 
@@ -127,9 +132,8 @@ flowchart TB
 
 | Parameter | Value |
 |---|---|
-| QEMU PCI vendor : device ID | `0x1B36` : `0x0016` |
-| FPGA development vendor : device ID | `0x1AF4` : `0x10F1` |
-| Host bus (emulated device) | PCIe Gen5 x16, 32 GT/s per lane |
+| QEMU PCI vendor : device ID | `0x1B36` : `0x0018` (QEMU range) |
+| Host bus (emulated device) | Emulated PCIe Gen5 x16, 32 GT/s per lane |
 | Execution model | SIMT, 32-thread warps |
 | ISA | CnuasIR (RVV 1.0 subset + tensor opcodes) |
 | Streaming Multiprocessors (SM) | 16 (default configuration) |
@@ -196,7 +200,7 @@ property, so the shape of the part is set at start rather than fixed.
 | Register file | 64 KB per SM, ~1 cycle |
 | On-chip memory | 128 KB L1 and shared per SM, ~30 cycles. 8 MB L2 chip-wide, ~200 cycles |
 | Device memory | HBM model, configurable. 256 MiB default as a PCIe device, 512 MiB as a Soft-GPU, ~500 cycles. BAR1 window 16 MiB to 1 TiB |
-| Host bus | PCIe Gen5 x16, 32 GT/s per lane. Absent as a Soft-GPU |
+| Host bus | Emulated PCIe Gen5 x16, 32 GT/s per lane. Absent as a Soft-GPU |
 | Accelerator fabric | CnuasLink endpoint, 4 lanes, to the CnuasLink switch |
 | Power envelope | Not modelled. The accelerator contributes no figure to rack or facility power |
 | Clock and latency | Cycle counts above are a latency model applied by QEMU clock dilation, not wall time |
@@ -367,6 +371,9 @@ describe only what exists today.
 
 ### 5.1 CnuasGPU FPGA IP
 
+Status: planned, not implemented. The board will identify with its own
+PCI vendor and device ID, not the QEMU `1b36` identity of the emulated device.
+
 The reference target is the Microchip PolarFire SoC on the Icicle Kit, chosen
 because it carries PCIe hard IP and four Linux-capable RISC-V cores on the
 same die, so the board is a whole system rather than a fabric that needs a
@@ -390,7 +397,7 @@ the same list in both places.
 The v0.1 fabric parameters, the RTL module list, the descriptor format and the
 bring-up phases are in the CnuasGPU FPGA design note in the component
 repository. The software above `libcnuasdev` does not change, because the
-board is another device backend.
+board is another device backend; the driver gains the board's PCI ID.
 
 ## 6. Kernel driver features (`cnuasgpu.ko`)
 
@@ -550,3 +557,4 @@ sequenceDiagram
 | J | 2026-08-22 | Made explicit that QEMU PCIe mode creates one `/dev/cnuasgpuN` per bound function and that only Soft-GPU mode lacks the node |
 | K | 2026-08-22 | Documented node-less versus host character-device tradeoffs and clarified that a device node alone does not improve performance |
 | L | 2026-08-22 | Added the implemented `hostdev` backend, its node, configurable memory/sharing/queue capabilities and selection semantics |
+| M | 2026-10-29 | Stated that CnuasGPU is a virtual device with no hardware, updated the PCI device ID to the assigned `0x0018`, and marked the FPGA board as planned with its own PCI ID |

@@ -55,7 +55,7 @@ modules but only the PCI module is automatically loaded in the golden image.
 
 | Parameter | Value |
 |---|---|
-| PCI identity | Vendor `0x1b36`, device `0x0015` |
+| PCI identity | Vendor `0x1b36`, device `0x0017` (QEMU range, virtual device) |
 | Class | Network, other |
 | Register window | BAR0, 4 KiB memory mapped |
 | Maximum frame | 9216 bytes, interface MTU 9202 bytes |
@@ -158,8 +158,7 @@ not load `cnuasgpu.ko`.
 
 | Parameter | Value |
 |---|---|
-| QEMU PCI identity | Vendor `0x1b36`, device `0x0016` |
-| FPGA development identity | Vendor `0x1af4`, device `0x10f1` |
+| QEMU PCI identity | Vendor `0x1b36`, device `0x0018` (QEMU range, virtual device) |
 | Class | Processing accelerator, co-processor |
 | Register window | BAR0, 64 KiB memory mapped |
 | Device memory | BAR1, RAM backed, 256 MiB by default |
