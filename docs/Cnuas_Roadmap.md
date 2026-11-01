@@ -180,7 +180,7 @@ Repo: `PacketFive/CnuasGPU` (`@@VERSION:cnuasgpu@@`)
 | ✅ Available | CnuasIR packer, disassembler and validator tools | 6.4b |
 | ✅ Available | CnuasIR interpreter backend and the kernel launch API | 6.4c |
 | ✅ Available | TVP (Tile Vector Processor) lanes, the elementwise and reduction surface |, |
-| ✅ Available | CCP (Cluster Control Processor), the command processor behind the BAR2 doorbell pages |, |
+| 📋 Planned | CCP (Cluster Control Processor) command processor. The emulated device has none; the FPGA path carries it as RISC-V firmware | 6.5.2 |
 | ✅ Available | LSU (Load Store Unit), operand movement inside the compute primitives |, |
 | 📋 Planned | Tile/accumulate compute primitive, exposing the TTU rather than leaving it implicit inside `sgemm` |, |
 | 📋 Planned | TCP (Tile Control Processor) as an addressable block, with per-tile address generation and loop control rather than ISA facilities only |, |

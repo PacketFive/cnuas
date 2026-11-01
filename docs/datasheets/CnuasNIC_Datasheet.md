@@ -77,7 +77,7 @@ flowchart TB
     PROV["libcnuas-rdmav34.so<br/>(CnuasNIC userspace provider)"]
     IB["cnuas_ib.ko<br/>ib_device driver (L3 / RDMA)"]
     NET["cnuas_net.ko<br/>netdev driver (L2)"]
-    DEV["QEMU cnuas-vnic<br/>PCIe + MMIO + MSI-X"]
+    DEV["QEMU cnuas-vnic<br/>PCIe + MMIO + MSI"]
     SW["CnuasSwitch fabric<br/>(UDS SEQPACKET)"]
 
     APP --> VERBS --> PROV --> IB
@@ -120,7 +120,8 @@ Two kernel modules make up the guest-side device.
 
 - Implements `net_device_ops`: `ndo_open`, `ndo_stop`, `ndo_start_xmit`,
   `ndo_get_stats64`.
-- Owns the PCIe device, MMIO doorbell ring, and MSI-X interrupts.
+- Owns the PCIe device, the MMIO TX doorbell with its single transmit and
+  receive slots, and the MSI (or INTx) interrupt.
 - NAPI receive path; feeds RoCEv2/IB frames to/from the QEMU vNIC over UDS.
 
 ### 4.2 `cnuas_ib.ko`, InfiniBand `ib_device` driver (L3 / RDMA)
@@ -233,3 +234,4 @@ ib_send_bw         # perftest
 | C | 2026-08-12 | Recorded deployment modes and stated that a guest is required, unlike the other fabric components |
 | D | 2026-08-21 | Added standard DMA-BUF MR registration and the CnuasGPU peer-memory data path |
 | E | 2026-10-29 | Stated that CnuasNIC is a virtual device with no hardware, and updated the PCI device ID to the assigned `0x0017` |
+| F | 2026-11-01 | Corrected the interrupt to one MSI vector and the device interface to a single TX doorbell with single transmit and receive slots |

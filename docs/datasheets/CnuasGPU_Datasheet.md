@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-004
-revision: M
+revision: N
 status: Published
 subtitle: Virtual PCIe AI and ML accelerator, SIMT compute and device memory model
 ---
@@ -81,7 +81,8 @@ See [CnuasGPU Soft-GPU](../CnuasGPU_SoftGPU.md).
 ### Key features
 
 - PCIe Gen5 x16 endpoint in the emulated form, no host bus as a Soft-GPU.
-- SIMT execution model with 32-thread warps.
+- SIMT programming model with 32-thread warps in the architectural
+  specification. Kernels execute on host CPU compute backends.
 - Runs as a Soft-GPU in a host process, or as an emulated PCIe device in a guest.
 - Optional `/dev/cnuasgpu_hostN` backend with configurable zero-copy mappings,
   pinned allocations, DMA-BUF sharing, and ordered batched asynchronous queues.
@@ -103,7 +104,7 @@ See [CnuasGPU Soft-GPU](../CnuasGPU_SoftGPU.md).
 
 ```mermaid
 flowchart TB
-    subgraph GPU["cnuasgpu device (default config)"]
+    subgraph GPU["cnuasgpu architectural model (default config)"]
         direction TB
         subgraph SMS["16 x Streaming Multiprocessor (SM)"]
             direction LR
@@ -115,17 +116,16 @@ flowchart TB
         SMS --> L2 --> HBM
         SMS --> LINK
     end
-    subgraph BARS["PCIe BARs"]
+    subgraph BARS["PCIe BARs (emulated device)"]
         direction LR
-        BAR0["BAR0: 64 KB MMIO regs"]
+        BAR0["BAR0: 64 KB MMIO regs<br/>incl. CnuasLink doorbell"]
         BAR1["BAR1: device mem window (64-bit, configurable)"]
-        BAR2["BAR2: 4 KB doorbell pages"]
     end
     BARS --- GPU
     classDef s fill:#fce7f3,stroke:#9d174d,color:#831843
     classDef m fill:#dbeafe,stroke:#1e40af,color:#1e3a8a
     class SM0,SMS s
-    class L2,HBM,LINK,BAR0,BAR1,BAR2 m
+    class L2,HBM,LINK,BAR0,BAR1 m
 ```
 
 ## 3. Functional specifications
@@ -149,13 +149,15 @@ flowchart TB
 | Char device | `/dev/cnuasgpu0`, `/dev/cnuasgpu1`, … |
 | Node creation | One node per successfully probed QEMU CnuasGPU PCI function, created by `cnuasgpu.ko` |
 
-The values above are the architectural specification, in the sense used by the
-[CnuasIR datasheet](CnuasIR_Datasheet.md) section 3. One of them is not yet
-reachable by a caller and is called out here so the table is not read as a
-statement of what software can issue today.
+Apart from the PCI identity, host bus, device memory, CnuasLink endpoint and
+character device rows, the values above are the architectural specification,
+in the sense used by the [CnuasIR datasheet](CnuasIR_Datasheet.md) section 3.
+The emulated device reports the SM count, lanes per SM and tensor size as
+read-only registers. It does not model warps, schedulers, register files,
+caches or their latencies, and kernels execute on host CPU compute backends.
 
-The TTU is one of these. It is present only implicitly, and
-section 4.6 sets out what that means for a caller.
+The TTU is present only implicitly, and section 4.6 sets out what that means
+for a caller.
 
 ### 3.1 Configuring device memory
 
@@ -203,7 +205,7 @@ property, so the shape of the part is set at start rather than fixed.
 | Host bus | Emulated PCIe Gen5 x16, 32 GT/s per lane. Absent as a Soft-GPU |
 | Accelerator fabric | CnuasLink endpoint, 4 lanes, to the CnuasLink switch |
 | Power envelope | Not modelled. The accelerator contributes no figure to rack or facility power |
-| Clock and latency | Cycle counts above are a latency model applied by QEMU clock dilation, not wall time |
+| Clock and latency | Not modelled. The cycle counts above are architectural figures; neither the QEMU device nor the compute backends apply them |
 
 Cycle and capacity figures are the architectural specification in the sense
 used by the [CnuasIR datasheet](CnuasIR_Datasheet.md) section 3. They describe
@@ -223,7 +225,7 @@ same four appear in most inference parts and the vocabulary carries across.
 | TVP (Tile Vector Processor) | 32 lanes per tile | Activation functions and elementwise operations, and the array every primitive in 4.3 runs on | Implemented |
 | TCP (Tile Control Processor) | 1 per tile | Pointer arithmetic, address generation and loop control | Partial. Present as scalar registers, address generation and branches in the CnuasIR ISA, not as a block a caller addresses |
 | LSU (Load Store Unit) | 1 per tile | Moves operands between device memory and the tile | Implemented, inside the primitives |
-| CCP (Cluster Control Processor) | 1 per cluster | Higher-level control. Reads work submission queues from host memory and hands descriptors to tiles | Implemented as the command processor, reached through the doorbell pages |
+| CCP (Cluster Control Processor) | 1 per cluster | Higher-level control. Reads work submission queues from host memory and hands descriptors to tiles | Not implemented. The emulated device has no command processor or work queues; the runtime dispatches kernels to host CPU backends. Planned as firmware on the FPGA RISC-V cores, see 5.1 |
 
 A tile is what the datasheet elsewhere calls a Streaming Multiprocessor, and
 the cluster is the device. Both namings are kept because the SIMT vocabulary
@@ -234,15 +236,16 @@ Chip-wide blocks outside the tile hierarchy.
 
 | Block | Function | Status |
 |---|---|---|
-| Warp scheduler | Issues 32-thread warps, one per tile | Implemented |
+| Warp scheduler | Issues 32-thread warps, one per tile | Architectural. Not modelled; backends run kernels on host CPU threads |
 | SFU (Special Function Unit) | Transcendentals, `sin`, `cos`, `sqrt`, `rcp` | Architectural. The transcendentals inside the activations run on the TVP lanes |
-| Copy engines | DMA, host to device, device to host, device to device | Implemented, 2 engines |
-| MMU | Per-context page tables, discrete addressing | Implemented |
-| Performance counters | Per tile and chip-wide, for `cnuassmi` | Implemented |
+| Copy engines | DMA, host to device, device to host, device to device | Not modelled. The driver copies through the BAR1 window with the CPU |
+| MMU | Per-context page tables, discrete addressing | Not modelled. The driver allocates offsets in the BAR1 window; there are no device page tables |
+| Performance counters | Per tile and chip-wide, for `cnuassmi` | Not modelled. `cnuassmi` reads identity, memory use and link state from the driver's sysfs attributes |
 | CnuasLink controller | Accelerator to accelerator traffic | Implemented |
 
-Blocks marked architectural or partial are described in the specification and
-are not separately addressable by a caller. Making the TTU and the TCP
+Blocks marked architectural, partial, not modelled or not implemented are
+described in the specification and are not separately addressable by a
+caller. Making the TTU and the TCP
 addressable is carried in the [Cnuas Roadmap](../Cnuas_Roadmap.md), and it is
 the same work as giving them RTL on fabric, because a block that no caller can
 name has no interface to implement.
@@ -423,8 +426,10 @@ Single char-device driver (`src/cnuasgpu/driver/cnuasgpu.c`) exposing `/dev/cnua
 - An exported allocation remains live after the original GPU fd closes and is
   reclaimed after its last DMA-BUF closes. Explicit free returns busy while
   exports exist.
-- BAR2 doorbell pages signal work submission; BAR0 holds MMIO control registers.
-- MSI-X interrupts deliver completion and CnuasLink events.
+- BAR0 holds the MMIO control registers, including the CnuasLink TX doorbell
+  at `0x210`. There are no per-context doorbell pages or command rings.
+- One MSI vector, or INTx, delivers the CnuasLink TX-done and RX-available
+  events.
 
 ## 7. Runtime / userspace features
 
@@ -512,9 +517,9 @@ sequenceDiagram
 | Interface | Description |
 |---|---|
 | Host bus | QEMU PCIe device (`cnuasgpu`), a Gen5 x16 endpoint at 32 GT/s per lane. Absent in Soft-GPU mode |
-| BAR0 | 64 KB MMIO control registers |
+| BAR0 | 64 KB MMIO control registers, including the CnuasLink doorbell |
 | BAR1 | Device memory window, 64-bit prefetchable, 16 MiB to 1 TiB, configurable |
-| BAR2 | 4 KB per-context doorbell pages |
+| Interrupts | One MSI vector, or INTx |
 | Char device | `/dev/cnuasgpu0`, `/dev/cnuasgpu1`, … Absent in Soft-GPU mode, where `libcnuasdev` serves allocations from a host arena instead |
 | ggml backend | `libggml-cnuas.so`, loaded by ggml-based applications through `GGML_BACKEND_PATH` (Soft-GPU mode) |
 | GPU fabric | CnuasLink endpoint (see [CnuasLink](CnuasLink_Datasheet.md)) |
@@ -558,3 +563,4 @@ sequenceDiagram
 | K | 2026-08-22 | Documented node-less versus host character-device tradeoffs and clarified that a device node alone does not improve performance |
 | L | 2026-08-22 | Added the implemented `hostdev` backend, its node, configurable memory/sharing/queue capabilities and selection semantics |
 | M | 2026-10-29 | Stated that CnuasGPU is a virtual device with no hardware, updated the PCI device ID to the assigned `0x0018`, and marked the FPGA board as planned with its own PCI ID |
+| N | 2026-11-01 | Corrected the block statuses to match the device model: removed BAR2, marked the CCP not implemented, marked the warp scheduler, copy engines, MMU, performance counters and latency model as not modelled, and replaced MSI-X with one MSI vector |

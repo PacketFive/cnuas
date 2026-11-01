@@ -94,7 +94,7 @@ the fabric implementation and the parts a reader already knows.
 | Block | Status | Where it is today |
 |---|---|---|
 | TVP | Implemented | The 32 vector lanes. Every level 1 primitive, every activation and the softmax run here, and so does the arithmetic inside the matrix multiply |
-| CCP | Implemented | The command processor, reached through the BAR2 doorbell pages |
+| CCP | Not implemented | The emulated device has no command processor; the runtime dispatches kernels to host CPU backends. Planned as firmware on the FPGA RISC-V cores |
 | LSU | Implemented | Inside the primitives, not separately issued |
 | TTU | Architectural | Accumulation into a destination tile happens inside `sgemm`, and the AVX-512 backend blocks with a 16 by 16 `C` tile, but no caller can address a tile register file and `tmma` has no implementation |
 | TCP | Partial | Scalar registers, address generation and branches exist in the CnuasIR ISA and the interpreter executes them. There is no block a caller addresses, and no separate instruction stream per tile |
@@ -156,18 +156,18 @@ alongside PCIe, a role CnuasLink fills today.
 | L2 cache (chip-wide) | 8 MB | ~200 cycles |
 | Device memory (HBM equiv) | Configurable, 256 MiB default | ~500 cycles |
 
-Latency is emulated by QEMU clock dilation, not real wall time, so emulation
-stays fast.
+These sizes and latencies are architectural figures. Neither the QEMU device
+nor the compute backends model the hierarchy or apply the latencies.
 
 ### 3.3 Engines
 
-| Engine | Function |
-|---|---|
-| Command processor | Reads work submission queues from host memory |
-| Copy engines (2) | DMA H2D, D2H, D2D |
-| MMU | Per-context page tables (discrete addressing in v1, UVM in v2) |
-| Performance counters | Per-SM and chip-wide for cnuas-smi / cnuas-dcgm |
-| CnuasLink controller | Inter-GPU traffic to CnuasLink Switch |
+| Engine | Function | Status |
+|---|---|---|
+| Command processor | Reads work submission queues from host memory | Not implemented. Planned as firmware on the FPGA RISC-V cores |
+| Copy engines (2) | DMA H2D, D2H, D2D | Not modelled. The driver copies through the BAR1 window with the CPU |
+| MMU | Per-context page tables (discrete addressing in v1, UVM in v2) | Not modelled. The driver allocates offsets in the BAR1 window |
+| Performance counters | Per-SM and chip-wide for cnuas-smi / cnuas-dcgm | Not modelled. `cnuassmi` reads identity, memory use and link state from sysfs |
+| CnuasLink controller | Inter-GPU traffic to CnuasLink Switch | Implemented, BAR0 TX/RX registers with staging in BAR1 |
 
 ## 4. Programming Model
 
@@ -262,28 +262,37 @@ v1. Driver design leaves room for it (separate VMA class).
 
 | BAR | Size | Purpose |
 |---|---|---|
-| BAR0 | 64 KB | MMIO control registers (doorbell, command queue head/tail, IRQ) |
+| BAR0 | 64 KB | MMIO control registers (identity, geometry, IRQ status and mask, CnuasLink TX/RX and doorbell) |
 | BAR1 | 16 MiB to 1 TiB | Device memory window, 64-bit prefetchable, configurable |
-| BAR2 | 4 KB | Per-context doorbell pages |
+
+Per-context doorbell pages in a separate BAR are a target-design item and are
+not implemented.
 
 ### 6.2 Command Submission
 
-Standard ring buffer in host pinned memory:
+The emulated device has no command ring today. The driver performs host to
+device and device to host copies through the BAR1 window with the CPU, the
+runtime executes kernels on host CPU compute backends, and the only doorbell
+is the CnuasLink TX doorbell.
+
+The target design is a standard ring buffer in host pinned memory:
 
 1. Host driver writes command record (kernel launch, DMA, etc) to ring
 2. Host bumps `tail` register
-3. QEMU emulator picks up command, executes, advances `head`
+3. The command processor picks up the command, executes it, advances `head`
 4. On completion, MSI raised
 
 ### 6.3 IRQ Sources
 
+The device has one MSI vector, or INTx. Two sources are implemented:
+
 | IRQ | Trigger |
 |---|---|
-| `IRQ_DMA_DONE` | Copy engine completed |
-| `IRQ_KERNEL_DONE` | Kernel finished |
-| `IRQ_CNUASLINK_RX` | Frame arrived on CnuasLink port |
-| `IRQ_ERROR` | Page fault, illegal instruction, etc |
-| `IRQ_PERF_OVERFLOW` | Counter overflow (for cnuas-prof) |
+| `IRQ_LINK_TX_DONE` | CnuasLink frame transmitted |
+| `IRQ_LINK_RX_AVAIL` | Frame arrived on CnuasLink port |
+
+Copy-engine, kernel-completion, error and counter-overflow interrupts belong
+to the target design and are not implemented.
 
 ## 7. Software Stack
 
@@ -310,11 +319,11 @@ QEMU cnuasgpu device (PCIe)
 | Responsibility | Detail |
 |---|---|
 | PCIe probe | Match vendor/device IDs |
-| MMIO mapping | Map BAR0, BAR2 |
+| MMIO mapping | Map BAR0 and BAR1 |
 | Char device | `/dev/cnuasgpuN` for userspace ioctl |
 | Memory mgmt | Pin user memory, set up DMA mappings |
 | Context create/destroy | One context per process |
-| Command queue | Per-context ring submission |
+| Command queue | Not implemented; per-context ring submission is target design |
 | IRQ handling | MSI vector → completion event |
 | sysfs | Expose telemetry for cnuas-smi |
 
