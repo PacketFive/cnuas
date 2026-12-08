@@ -25,9 +25,9 @@ A git submodule is pinned to a specific commit SHA, not a branch or tag. When yo
 ### Cloning fresh (gets exact pinned versions)
 
 ```bash
-git clone --recursive git@github.com:PacketFive/cnuas.git
+git clone --recursive https://github.com/PacketFive/cnuas.git
 # OR
-git clone git@github.com:PacketFive/cnuas.git
+git clone https://github.com/PacketFive/cnuas.git
 cd cnuas
 git submodule update --init --recursive
 ```

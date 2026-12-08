@@ -1,12 +1,12 @@
 [submodule "src/cnuaslink"]
 	path = src/cnuaslink
-	url = git@github.com:PacketFive/CnuasLink.git
+	url = https://github.com/PacketFive/CnuasLink.git
 [submodule "src/cnuasswitch"]
 	path = src/cnuasswitch
-	url = git@github.com:PacketFive/CnuasSwitch.git
+	url = https://github.com/PacketFive/CnuasSwitch.git
 [submodule "src/cnuasnic"]
 	path = src/cnuasnic
-	url = git@github.com:PacketFive/CnuasNIC.git
+	url = https://github.com/PacketFive/CnuasNIC.git
 [submodule "src/cnuasgpu"]
 	path = src/cnuasgpu
-	url = git@github.com:PacketFive/CnuasGPU.git
+	url = https://github.com/PacketFive/CnuasGPU.git
