@@ -71,8 +71,8 @@ hca_id: cnuas_ib0
     fw_ver:             0.1.0
     node_guid:          0248:4341:4900:0001
     sys_image_guid:     0248:4341:4900:0001
-    vendor_id:          0x1af4
-    vendor_part_id:     0x10f0
+    vendor_id:          0x1b36
+    vendor_part_id:     0x0017
     hw_ver:             0x1
     phys_port_cnt:      1
         port:   1

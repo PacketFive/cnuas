@@ -362,7 +362,7 @@ Superproject: `PacketFive/cnuas` (`@@VERSION:cnuas@@`)
 | ✅ Available | QEMU fork tagged for consumers |, |
 | ✅ Available | CI strategy (Azure DevOps) | 6.0e |
 | ✅ Available | Build system (Bazel + Make) |, |
-| 📋 Planned | PCI vendor/device ID allocation request to the QEMU project |, |
+| 🚧 In Progress | PCI vendor/device ID allocation request to the QEMU project: submitted, patches pending merge in upstream QEMU |, |
 | ✅ Available | CnuasNIC and CnuasGPU vfio-user device servers for unmodified QEMU 10.1 or later |, |
 | 📋 Planned | Upstreaming tracks 1 to 5 (QEMU aspeed-gpio and CMIS, OpenBMC RFC, QEMU Cnuas devices, Linux drivers) |, |
 

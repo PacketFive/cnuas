@@ -400,8 +400,8 @@ When the Icicle Kit is physically attached to `cnuas2`:
 </hostdev>
 ```
 
-4. Inside the VM: `lspci -nn` should now show `1af4:10f1` (our CnuasGPU IDs
-   as presented by the FPGA bitstream).
+4. Inside the VM: `lspci -nn` should now show the CnuasGPU function with
+   the PCI vendor and device ID of the FPGA board.
 5. `modprobe cnuasgpu` → `/dev/cnuasgpu0` appears → fully software-identical
    to QEMU.
 

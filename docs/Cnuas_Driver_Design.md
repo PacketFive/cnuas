@@ -19,7 +19,7 @@ flowchart TB
         direction TB
         IBCORE["ib_core subsystem"]
         IBKO["cnuas_ib.ko - RDMA provider driver<br/>Implements: ib_device_ops"]
-        NETKO["cnuas_net.ko - Network device driver<br/>Implements: net_device_ops, ethtool_ops<br/>PCI probe: vendor=0x1B36, device=0x0015"]
+        NETKO["cnuas_net.ko - Network device driver<br/>Implements: net_device_ops, ethtool_ops<br/>PCI probe: vendor=0x1B36, device=0x0017"]
         IBCORE --> IBKO --> NETKO
     end
     subgraph QEMU["QEMU"]
@@ -55,7 +55,7 @@ The driver matches our QEMU device by vendor/device ID:
 
 ```c
 static const struct pci_device_id cnuas_pci_ids[] = {
-    { PCI_DEVICE(0x1B36, 0x0015) },
+    { PCI_DEVICE(0x1B36, 0x0017) },
     { 0 },
 };
 ```

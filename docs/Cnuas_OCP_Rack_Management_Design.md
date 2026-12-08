@@ -397,8 +397,9 @@ which matters when a lesson inspects the fabric from the host side. Gen6 is a
 roadmap value; the PolarFire FPGA path stays at its real Gen2 x4.
 
 The emulated blade endpoints identify with QEMU's `0x1b36` vendor ID and the
-device IDs `0x0015` (CnuasNIC) and `0x0016` (CnuasGPU). These IDs are reserved
-for the device models in QEMU's PCI ID registry. The PolarFire development
+device IDs `0x0017` (CnuasNIC) and `0x0018` (CnuasGPU). These IDs are
+submitted for QEMU's PCI ID registry, and the patches are pending merge in
+upstream QEMU. The PolarFire development
 endpoint retains its separate experimental identity and is not represented as
 a QEMU virtual device.
 

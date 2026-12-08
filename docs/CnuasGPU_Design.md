@@ -50,8 +50,8 @@ hardware.
 | Field | Value |
 |---|---|
 | Host bus | PCIe Gen5 x16, 32 GT/s per lane |
-| PCI Vendor ID | `0x1AF4` (Red Hat/Qumranet, emulated; experimental) |
-| PCI Device ID | `0x10F1` (CnuasGPU) |
+| PCI Vendor ID | `0x1B36` (QEMU range for devices that exist only in QEMU) |
+| PCI Device ID | `0x0018` (CnuasGPU) |
 | QEMU device name | `cnuasgpu` |
 | Char device | `/dev/cnuasgpu0`, `/dev/cnuasgpu1`, ... |
 | sysfs class | `/sys/class/cnuasgpu/` |
