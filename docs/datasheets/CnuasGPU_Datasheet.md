@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-004
-revision: N
+revision: O
 status: Published
 subtitle: Virtual PCIe AI and ML accelerator, SIMT compute and device memory model
 ---
@@ -52,8 +52,13 @@ with no PCI function, and the QEMU PCIe device used inside a Cnuas rack.
 | **Soft-GPU (host process)** | `libcnuasdev` arena backend in the calling process | None | No | Linking the runtime or the ggml backend into a host application, including an unmodified local inference server |
 | **Host character device** | Host pages managed by `cnuasgpu_host.ko` | `/dev/cnuasgpu_hostN` | Host kernel module, no guest | Driver-ABI testing, zero-copy mapping, pinned memory, DMA-BUF sharing and asynchronous queues |
 | **QEMU PCIe device** | Emulated `cnuasgpu` PCI function plus `cnuasgpu.ko` in the guest | `/dev/cnuasgpuN`, one per bound PCI function | Yes | Rack deployments, driver development, guest-side software stacks |
+| **vfio-user device server** | `cnuasgpu-vfu` process attached to unmodified QEMU 10.1 or later through `vfio-user-pci`, plus `cnuasgpu.ko` in the guest | `/dev/cnuasgpuN`, one per bound PCI function | Yes | The same uses as the QEMU PCIe device, without the QEMU fork |
 
-Both modes execute the same kernels through the same compute backends, so a
+The vfio-user device server exposes the same register interface as the QEMU
+device model, which remains the reference implementation. Its build, options
+and differences are in `src/cnuasgpu/vfio-user/README.md`.
+
+All modes execute the same kernels through the same compute backends, so a
 result does not depend on which one is in use. Mode selection is automatic and
 is documented in [CnuasDev](CnuasDev_Datasheet.md); it can be forced with
 `CNUAS_DEVICE_BACKEND`.
@@ -166,6 +171,7 @@ Device memory is sized at start and differs by deployment mode.
 | Mode | Setting | Default | Range |
 |---|---|---|---|
 | Emulated device | `-device cnuasgpu,devmem_size=8G` | 256 MiB | 16 MiB to 1 TiB, power of two |
+| vfio-user device server | `cnuasgpu-vfu --devmem-size 8G` | 256 MiB | 16 MiB to 1 TiB, power of two |
 | Soft-GPU | `CNUAS_HOST_ARENA_MB` | 512 MiB | 1 to 1048576 MiB |
 
 The emulated device carries device memory on BAR1, which is 64-bit
@@ -174,7 +180,16 @@ prefetchable. A 32-bit BAR cannot describe a region of 4 GiB or more, so the
 A size outside the range, or one that is not a power of two, fails at device
 realise rather than producing a device the guest cannot map.
 
-BAR1 is backed by host RAM, so a guest with an 8 GiB device needs a host that
+The vfio-user device server carries the same window on BAR2, also 64-bit
+prefetchable, and leaves BAR1 unimplemented. libvfio-user only accepts 64-bit
+BARs at even indices, and a 32-bit BAR1 of 1 GiB or more is left unmapped by
+the q35 firmware because it does not fit below 4 GiB. `cnuasgpu.ko` uses BAR1
+when it is implemented and BAR2 otherwise, so the same driver binds to both.
+The server backs the window with a shared-memory file that QEMU maps directly,
+so guest accesses do not pass through the server, and rejects an invalid size
+at start.
+
+Device memory is backed by host RAM in both forms, so a guest with an 8 GiB device needs a host that
 can carry the guest RAM and the device memory at the same time. Sizing guidance
 is in the
 [Minimum System Requirements](../guides/Cnuas_System_Requirements.md).
@@ -516,9 +531,10 @@ sequenceDiagram
 
 | Interface | Description |
 |---|---|
-| Host bus | QEMU PCIe device (`cnuasgpu`), a Gen5 x16 endpoint at 32 GT/s per lane. Absent in Soft-GPU mode |
+| Host bus | QEMU PCIe device (`cnuasgpu`) or the `cnuasgpu-vfu` vfio-user device server, a Gen5 x16 endpoint at 32 GT/s per lane. Absent in Soft-GPU mode |
 | BAR0 | 64 KB MMIO control registers, including the CnuasLink doorbell |
-| BAR1 | Device memory window, 64-bit prefetchable, 16 MiB to 1 TiB, configurable |
+| BAR1 | Device memory window, 64-bit prefetchable, 16 MiB to 1 TiB, configurable. QEMU device model |
+| BAR2 | The same device memory window on the vfio-user device server, which leaves BAR1 unimplemented |
 | Interrupts | One MSI vector, or INTx |
 | Char device | `/dev/cnuasgpu0`, `/dev/cnuasgpu1`, … Absent in Soft-GPU mode, where `libcnuasdev` serves allocations from a host arena instead |
 | ggml backend | `libggml-cnuas.so`, loaded by ggml-based applications through `GGML_BACKEND_PATH` (Soft-GPU mode) |
@@ -564,3 +580,4 @@ sequenceDiagram
 | L | 2026-08-22 | Added the implemented `hostdev` backend, its node, configurable memory/sharing/queue capabilities and selection semantics |
 | M | 2026-10-29 | Stated that CnuasGPU is a virtual device with no hardware, updated the PCI device ID to the assigned `0x0018`, and marked the FPGA board as planned with its own PCI ID |
 | N | 2026-11-01 | Corrected the block statuses to match the device model: removed BAR2, marked the CCP not implemented, marked the warp scheduler, copy engines, MMU, performance counters and latency model as not modelled, and replaced MSI-X with one MSI vector |
+| O | 2026-12-08 | Added the `cnuasgpu-vfu` vfio-user device server as a deployment mode, with device memory at a 64-bit BAR2 and the driver's BAR1 or BAR2 selection |

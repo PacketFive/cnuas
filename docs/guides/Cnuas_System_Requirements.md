@@ -65,8 +65,9 @@ Add to tier A.
 | RAM | Guest RAM plus GPU device memory plus 2 GiB | 32 GiB |
 | Disk | 30 GiB | 60 GiB |
 
-The emulated CnuasGPU backs BAR1 with host RAM, so the host must carry the
-guest RAM and the device memory at the same time. The tooling default is a
+The emulated CnuasGPU backs its device memory with host RAM, on BAR1 of the
+QEMU device model or BAR2 of the vfio-user device server, so the host must
+carry the guest RAM and the device memory at the same time. The tooling default is a
 4 GiB guest with 4 vCPUs.
 
 | Guest RAM | `devmem_size` | Host RAM to budget |

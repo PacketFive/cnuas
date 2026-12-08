@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-003
-revision: E
+revision: G
 status: Published
 subtitle: Virtual RDMA network adapter, RoCEv2 and native InfiniBand
 ---
@@ -55,6 +55,21 @@ Two clarifications, because both have been misread:
 - A host process can still speak to a switch port directly, which is how the
   fabric is tested without virtual machines. That exercises **CnuasSwitch**, not
   CnuasNIC, and it does not go through the verbs stack.
+
+### Device forms
+
+The PCI function is provided in one of two forms, with the same register
+interface and the same guest drivers:
+
+| Form | What provides the device | QEMU |
+|---|---|---|
+| QEMU device model (`cnuas-vnic`) | The PacketFive QEMU fork; the reference implementation | The fork |
+| vfio-user device server (`cnuasnic-vfu`) | A host process attached through `vfio-user-pci` | Unmodified QEMU 10.1 or later, with shareable guest memory |
+
+The server's build, options and limitations are in
+`src/cnuasnic/vfio-user/README.md`. QEMU posts MMIO writes to a vfio-user
+server, so the guest driver must include the posted-write flush in
+`cnuas_xmit()`.
 
 ### Key features
 
@@ -192,7 +207,7 @@ sequenceDiagram
 
 | Interface | Description |
 |---|---|
-| Host bus | QEMU PCIe device (`cnuas-vnic`), advertises an emulated PCIe Gen5 x16 link |
+| Host bus | QEMU PCIe device (`cnuas-vnic`) or the `cnuasnic-vfu` vfio-user device server, advertises an emulated PCIe Gen5 x16 link |
 | Fabric transport | UNIX domain socket to CnuasSwitch (shared fabric) |
 | Kernel netdev | `cnuas_net.ko` (`net_device_ops`) |
 | Kernel RDMA | `cnuas_ib.ko` (`ib_device`) |
@@ -235,3 +250,4 @@ ib_send_bw         # perftest
 | D | 2026-08-21 | Added standard DMA-BUF MR registration and the CnuasGPU peer-memory data path |
 | E | 2026-10-29 | Stated that CnuasNIC is a virtual device with no hardware, and updated the PCI device ID to the assigned `0x0017` |
 | F | 2026-11-01 | Corrected the interrupt to one MSI vector and the device interface to a single TX doorbell with single transmit and receive slots |
+| G | 2026-12-08 | Added the `cnuasnic-vfu` vfio-user device server as a second device form |

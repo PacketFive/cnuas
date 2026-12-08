@@ -208,6 +208,11 @@ the Cnuas configuration.
 If the binary predates a change to the device sources, rerun `ninja`. An
 incremental rebuild takes about a minute.
 
+CnuasNIC and CnuasGPU are also available as vfio-user device servers, which
+unmodified QEMU 10.1 or later attaches through `vfio-user-pci`. Build and run
+instructions are in `src/cnuasnic/vfio-user/README.md` and
+`src/cnuasgpu/vfio-user/README.md`.
+
 ### 5.2 Build the guest kernel
 
 ```bash
@@ -374,6 +379,7 @@ suites covers which claim, and how many cases each contributes.
 | Arena silently smaller than requested | Value rejected | Read the stderr notice, use 1 to 1048576 MiB |
 | `-device help` shows no Cnuas devices | Stale or wrong QEMU | Rerun `ninja` in `qemu/build` |
 | Guest cannot map BAR1 | Old build without the 64-bit BAR | Rebuild QEMU |
+| `cnuasgpu.ko` fails to probe the vfio-user server | Driver predates the BAR2 fallback | Update `cnuasgpu.ko` |
 | Device realise fails on size | Not a power of two, or out of range | Use a power of two from 16 MiB to 1 TiB |
 | `cnuas` command not found | Virtual environment not active | `source .venv-cnuas/bin/activate` |
 | Submodule directories empty | Cloned without submodules | `git submodule update --init --recursive` |

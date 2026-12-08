@@ -1,6 +1,6 @@
 ---
 docid: DS-CNU-013
-revision: D
+revision: E
 status: Published
 subtitle: Guest kernel modules for the emulated network, RDMA and accelerator devices
 ---
@@ -161,13 +161,13 @@ not load `cnuasgpu.ko`.
 | QEMU PCI identity | Vendor `0x1b36`, device `0x0018` (QEMU range, virtual device) |
 | Class | Processing accelerator, co-processor |
 | Register window | BAR0, 64 KiB memory mapped |
-| Device memory | BAR1, RAM backed, 256 MiB by default |
+| Device memory | BAR1 on the QEMU device model, BAR2 on the vfio-user device server; RAM backed, 256 MiB by default. The module uses BAR1 when it is implemented and BAR2 otherwise |
 | Interrupts | MSI, one vector, interrupt pin 1 |
 | Character device | `/dev/cnuasgpuN` |
 | Sysfs class | `/sys/class/cnuasgpu/` |
 | Sysfs attributes | `gpu_id`, `sm_count`, `devmem_size`, `devmem_used`, `link_up`, `link_rx_ready`, `peer_rdma`, `export_align`, `exports` |
 | Allocator | Page aligned bump pointer; exports retain orphaned allocations until the last DMA-BUF closes |
-| User mapping | `mmap` of BAR1 with write combining |
+| User mapping | `mmap` of the device memory BAR with write combining |
 
 ### Register map, BAR0
 
@@ -254,3 +254,4 @@ ships with every release. See [Deployment](../Cnuas_Deployment.md).
 | B | Added CnuasGPU DMA-BUF export, CnuasNIC DMA-BUF MR import, peer-memory sysfs state and validation gates. |
 | C | Clarified per-PCI-function `/dev/cnuasgpuN` creation and distinguished it from the node-less Soft-GPU backend. |
 | D | Added packaged `cnuasgpu_host.ko`, its configurable features, node and loaded-module validation. |
+| E | Recorded that `cnuasgpu.ko` finds device memory at BAR2 when BAR1 is not implemented, as on the vfio-user device server. |
